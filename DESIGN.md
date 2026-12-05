@@ -332,7 +332,8 @@ one line. A card is a link with no shadow and no fill; its title underlines
 in the room's accent on hover. The order is house, workshop, stories, trips,
 server, the home room's agents card, then the two games: the two spatial pieces
 (the house and the workshop) sit in the obsidian band, then three pairs on the
-ground.
+ground. In one column, on a phone, a `rule` hairline starts each next card,
+so a card's text cannot read as the caption of the picture below it.
 
 The obsidian band runs the full width on `obsidian` in both themes, with
 `obsidian-ink` titles and `obsidian-muted` text; in dark an `obsidian-rule`
