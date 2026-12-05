@@ -2190,6 +2190,21 @@ body.privacy-page {
 
   .show-grid {
     grid-template-columns: minmax(0, 1fr);
+    row-gap: 2.25rem;
+  }
+
+  .show-card {
+    gap: 0.5rem;
+  }
+
+  /* So a card's text cannot read as the caption of the next card's picture. */
+  .show-card + .show-card {
+    padding-top: 2.25rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .landing-band .show-card + .show-card {
+    border-top-color: var(--obsidian-rule);
   }
 
   .project-title {
