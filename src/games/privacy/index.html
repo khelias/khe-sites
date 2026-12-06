@@ -46,6 +46,7 @@
   <p data-i18n-html="controllerBody">The controller is Kaido Henrik Elias, who runs games.khe.ee as a private person. For questions about your data or to use your rights, write to <a href="mailto:kaidoelias@gmail.com">kaidoelias@gmail.com</a>.</p>
 
   <h2 data-i18n="analyticsHeading">Analytics</h2>
+  <p data-i18n="analyticsEdge">Cloudflare counts every request on its servers. From those counts the site owner sees totals only: how often pages were opened, which sites and countries visitors came from and what kinds of devices they used. Nothing is stored on or read from your device for this, and the totals hold no IP addresses.</p>
   <p data-i18n="analyticsBody">If you allow analytics, Cloudflare Web Analytics collects aggregate usage and performance metrics such as visits, page views, top paths, referrers, countries, browser and device types, and page load timing. It sets no cookies and is not used for advertising. You can withdraw your consent at any time with the button below; withdrawing does not affect measurement made before then.</p>
   <button type="button" class="privacy-action" data-analytics-preferences data-i18n="analyticsButton">Analytics choices</button>
 
@@ -77,13 +78,14 @@
   <h2 data-i18n="hostingHeading">Hosting, recipients and transfers</h2>
   <ul>
     <li data-i18n="hostingServer">The site runs on a home server in Estonia, which also serves its fonts and scripts. When it does not answer, Cloudflare shows a copy of the static pages.</li>
-    <li data-i18n="hostingCloudflare">Public access goes through Cloudflare, Inc. (DNS, tunnel, TLS endpoint, bot protection and, with your consent, analytics). Cloudflare sees request data such as IP address, URL and browser user agent. Cloudflare is based in the United States; the transfer relies on its certification under the EU-U.S. Data Privacy Framework.</li>
+    <li data-i18n="hostingCloudflare">Public access goes through Cloudflare, Inc. (DNS, tunnel, TLS endpoint, bot protection, visit counts and, with your consent, analytics). Cloudflare sees request data such as IP address, URL and browser user agent. Cloudflare is based in the United States; the transfer relies on its certification under the EU-U.S. Data Privacy Framework.</li>
     <li data-i18n="hostingLogs">The server's access and error logs record requests, such as the time, requested address, response status and browser details, and may include the IP address. They are kept centrally for 30 days and then deleted.</li>
   </ul>
 
   <h2 data-i18n="basisHeading">Legal bases</h2>
   <ul>
     <li data-i18n="basisAnalytics">Analytics: your consent (GDPR Art. 6(1)(a)).</li>
+    <li data-i18n="basisEdgeCounts">Visit totals: legitimate interest in knowing which pages are read (GDPR Art. 6(1)(f)).</li>
     <li data-i18n="basisHosting">Hosting, Cloudflare's security features, server logs and usage limits: legitimate interest in running the site securely, keeping it available and preventing abuse (GDPR Art. 6(1)(f)).</li>
     <li data-i18n="basisAdventure">AI Adventure: legitimate interest in providing the game that the players start (GDPR Art. 6(1)(f)). Text is sent only when you start or continue a story.</li>
   </ul>
@@ -97,6 +99,7 @@
     <li data-i18n-html="retentionStorage">Browser storage: until you clear it; the <code>khe-view:</code> keys: until you close the tab.</li>
     <li data-i18n="retentionOffline">The games' cache: until a newer version replaces it or you clear the site's data.</li>
     <li data-i18n="retentionAnalytics">Analytics: the site owner sees only aggregate statistics in Cloudflare.</li>
+    <li data-i18n="retentionEdgeCounts">Visit totals: Cloudflare keeps them for about 31 days.</li>
   </ul>
 
   <h2 data-i18n="automatedHeading">Automated decisions</h2>
@@ -122,6 +125,7 @@
       controllerHeading: 'Vastutav töötleja ja kontakt',
       controllerBody: 'Vastutav töötleja on Kaido Henrik Elias, kes peab saiti games.khe.ee eraisikuna. Andmeid puudutavate küsimuste ja oma õiguste kasutamiseks kirjuta aadressil <a href="mailto:kaidoelias@gmail.com">kaidoelias@gmail.com</a>.',
       analyticsHeading: 'Analüütika',
+      analyticsEdge: 'Cloudflare loeb kõik päringud oma serverites kokku. Neist näeb saidi omanik ainult koondarve: mitu korda lehti avati, millistelt saitidelt ja riikidest tuldi ning milliste seadmetüüpidega. Selleks ei salvestata sinu seadmesse midagi ega loeta sealt midagi ning koondarvudes ei ole IP-aadresse.',
       analyticsBody: 'Kui lubad analüütika, kogub Cloudflare Web Analytics koondatud kasutus- ja jõudlusstatistikat, näiteks külastusi, lehevaatamisi, populaarseid aadresse, viitajaid, riike, brauseri- ja seadmetüüpe ning lehe laadimisaega. See ei sea küpsiseid ja seda ei kasutata reklaamiks. Nõusoleku saad igal ajal alloleva nupuga tagasi võtta; see ei mõjuta varem tehtud mõõtmist.',
       analyticsButton: 'Analüütika valikud',
       cookiesHeading: 'Küpsised ja botikaitse',
@@ -144,10 +148,11 @@
       advice: '<strong>Soovitus:</strong> nimede ega muude isikuandmete sisestamine ei ole kohustuslik, mäng töötab ka väljamõeldud nimedega. Sisesta ainult seda, mida kõik laua taga olijad on nõus tehisintellekti teenusepakkujale saatma.',
       hostingHeading: 'Majutus, vastuvõtjad ja edastamine',
       hostingServer: 'Sait töötab koduserveris Eestis ja fondid ning skriptid tulevad sealt. Kui see ei vasta, näitab Cloudflare staatiliste lehtede koopiat.',
-      hostingCloudflare: 'Avalik ligipääs käib läbi ettevõtte Cloudflare, Inc. teenuste (DNS, tunnel, TLS-ühenduse lõpp-punkt, botikaitse ja sinu nõusolekul analüütika). Cloudflare näeb päringu andmeid, näiteks IP-aadressi, URL-i ja brauseri tunnust (user agent). Cloudflare asub Ameerika Ühendriikides; andmete edastamine sinna põhineb Cloudflare\'i sertifitseeringul ELi-USA andmekaitseraamistikus (EU-U.S. Data Privacy Framework).',
+      hostingCloudflare: 'Avalik ligipääs käib läbi ettevõtte Cloudflare, Inc. teenuste (DNS, tunnel, TLS-ühenduse lõpp-punkt, botikaitse, külastuste loendus ja sinu nõusolekul analüütika). Cloudflare näeb päringu andmeid, näiteks IP-aadressi, URL-i ja brauseri tunnust (user agent). Cloudflare asub Ameerika Ühendriikides; andmete edastamine sinna põhineb Cloudflare\'i sertifitseeringul ELi-USA andmekaitseraamistikus (EU-U.S. Data Privacy Framework).',
       hostingLogs: 'Serveri juurdepääsu- ja vealogid talletavad päringute andmeid, näiteks aega, küsitud aadressi, vastuse olekut ja brauseri andmeid, ning võivad sisaldada IP-aadressi. Neid hoitakse keskselt 30 päeva, seejärel need kustutatakse.',
       basisHeading: 'Õiguslikud alused',
       basisAnalytics: 'Analüütika: sinu nõusolek (isikuandmete kaitse üldmääruse ehk IKÜM art 6 lg 1 punkt a).',
+      basisEdgeCounts: 'Külastuste koondarvud: õigustatud huvi teada, milliseid lehti loetakse (IKÜM art 6 lg 1 punkt f).',
       basisHosting: 'Majutus, Cloudflare\'i turvafunktsioonid, serveri logid ja kasutuspiirangud: õigustatud huvi hoida sait turvaline ja kättesaadav ning vältida kuritarvitamist (IKÜM art 6 lg 1 punkt f).',
       basisAdventure: 'AI Seiklus: õigustatud huvi pakkuda mängu, mille mängijad ise käivitavad (IKÜM art 6 lg 1 punkt f). Tekst saadetakse ainult siis, kui mängijad lugu alustavad või seda jätkavad.',
       retentionHeading: 'Kui kaua andmeid hoitakse',
@@ -158,6 +163,7 @@
       retentionStorage: 'Brauseri salvestus: kuni sa selle kustutad; väärtused <code>khe-view:</code>: kuni sa vahekaardi sulged.',
       retentionOffline: 'Mängude vahemälu: kuni uuem versioon selle asendab või sa saidi andmed kustutad.',
       retentionAnalytics: 'Analüütika: saidi omanik näeb Cloudflare\'is ainult koondstatistikat.',
+      retentionEdgeCounts: 'Külastuste koondarvud: Cloudflare hoiab neid umbes 31 päeva.',
       automatedHeading: 'Automatiseeritud otsused',
       automatedBody: 'Automatiseeritud otsuseid ega profileerimist ei tehta.',
       rightsHeading: 'Sinu õigused',
@@ -173,6 +179,7 @@
       controllerHeading: 'Controller and contact',
       controllerBody: 'The controller is Kaido Henrik Elias, who runs games.khe.ee as a private person. For questions about your data or to use your rights, write to <a href="mailto:kaidoelias@gmail.com">kaidoelias@gmail.com</a>.',
       analyticsHeading: 'Analytics',
+      analyticsEdge: 'Cloudflare counts every request on its servers. From those counts the site owner sees totals only: how often pages were opened, which sites and countries visitors came from and what kinds of devices they used. Nothing is stored on or read from your device for this, and the totals hold no IP addresses.',
       analyticsBody: 'If you allow analytics, Cloudflare Web Analytics collects aggregate usage and performance metrics such as visits, page views, top paths, referrers, countries, browser and device types, and page load timing. It sets no cookies and is not used for advertising. You can withdraw your consent at any time with the button below; withdrawing does not affect measurement made before then.',
       analyticsButton: 'Analytics choices',
       cookiesHeading: 'Cookies and bot protection',
@@ -195,10 +202,11 @@
       advice: '<strong>Tip:</strong> entering names or other personal details is not required, and the game works with made-up names too. Enter only what everyone at the table is fine sending to the AI provider.',
       hostingHeading: 'Hosting, recipients and transfers',
       hostingServer: 'The site runs on a home server in Estonia, which also serves its fonts and scripts. When it does not answer, Cloudflare shows a copy of the static pages.',
-      hostingCloudflare: 'Public access goes through Cloudflare, Inc. (DNS, tunnel, TLS endpoint, bot protection and, with your consent, analytics). Cloudflare sees request data such as IP address, URL and browser user agent. Cloudflare is based in the United States; the transfer relies on its certification under the EU-U.S. Data Privacy Framework.',
+      hostingCloudflare: 'Public access goes through Cloudflare, Inc. (DNS, tunnel, TLS endpoint, bot protection, visit counts and, with your consent, analytics). Cloudflare sees request data such as IP address, URL and browser user agent. Cloudflare is based in the United States; the transfer relies on its certification under the EU-U.S. Data Privacy Framework.',
       hostingLogs: 'The server\'s access and error logs record requests, such as the time, requested address, response status and browser details, and may include the IP address. They are kept centrally for 30 days and then deleted.',
       basisHeading: 'Legal bases',
       basisAnalytics: 'Analytics: your consent (GDPR Art. 6(1)(a)).',
+      basisEdgeCounts: 'Visit totals: legitimate interest in knowing which pages are read (GDPR Art. 6(1)(f)).',
       basisHosting: 'Hosting, Cloudflare\'s security features, server logs and usage limits: legitimate interest in running the site securely, keeping it available and preventing abuse (GDPR Art. 6(1)(f)).',
       basisAdventure: 'AI Adventure: legitimate interest in providing the game that the players start (GDPR Art. 6(1)(f)). Text is sent only when you start or continue a story.',
       retentionHeading: 'How long data is kept',
@@ -209,6 +217,7 @@
       retentionStorage: 'Browser storage: until you clear it; the <code>khe-view:</code> keys: until you close the tab.',
       retentionOffline: 'The games\' cache: until a newer version replaces it or you clear the site\'s data.',
       retentionAnalytics: 'Analytics: the site owner sees only aggregate statistics in Cloudflare.',
+      retentionEdgeCounts: 'Visit totals: Cloudflare keeps them for about 31 days.',
       automatedHeading: 'Automated decisions',
       automatedBody: 'There is no automated decision-making or profiling.',
       rightsHeading: 'Your rights',
