@@ -1,5 +1,5 @@
 import { readFile, writeFile } from 'node:fs/promises';
-import { dirname, join } from 'node:path';
+import { dirname, join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { replaceMarker, resolveSourceRoot, runSourceBuild, SITE, SourceError } from './architecture-sources.mjs';
 import { builtPages } from './asset-versions.mjs';
@@ -46,10 +46,11 @@ export async function buildWorkshopRoom(landingDir) {
     if (!lang || !/<html\b[^>]*\sdata-room="workshop"/.test(html)) {
       throw new SourceError(`${page} has no <html lang="et|en" data-room="workshop">. Check WORKSHOP_ROOT.`);
     }
-    const share = pageShareCard(html, page, `${SITE}${WORKSHOP_BASE}${page.slice(outputDir.length).replace(/index\.html$/, '')}`, lang);
+    const path = page.slice(outputDir.length).replaceAll(sep, '/').replace(/index\.html$/, '');
+    const share = pageShareCard(html, page, `${SITE}${WORKSHOP_BASE}${path}`, lang);
     for (const [marker, content] of Object.entries(shell(markup, lang, share))) html = replaceMarker(html, marker, content, page);
     await writeFile(page, html);
-    if (lang === 'et') pages.push(page.slice(outputDir.length).replace(/index\.html$/, ''));
+    if (lang === 'et') pages.push(path);
   }
 
   const url = (lang, path) => `${SITE}${WORKSHOP_BASE}${lang === 'en' ? 'en/' : ''}${path}`;

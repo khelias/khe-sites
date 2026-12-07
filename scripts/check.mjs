@@ -1,8 +1,8 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { dirname, join, sep } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { AGENT_LOOP_SHAPE, checkDecisions, loadSources, parseAgentLoop, parseDecision, runReportingSourceErrors, SITE, SourceError } from './architecture-sources.mjs';
 import { adrLinkRewriter, MarkdownError, renderInlineMarkdown, renderMarkdown } from './markdown.mjs';
 import { views } from './architecture-model.mjs';
@@ -154,7 +154,7 @@ async function checkLanguagePages(landing, sitemap, sources) {
   const expected = new Set([
     ...LANGUAGE_PAGES.filter((page) => !page.noindex).flatMap((page) => LOCALES.map((locale) => pageUrl(page, locale))),
     ...sources.decisions.map((decision) => `${SITE}/architecture/decisions/${decision.id}/`),
-    ...(await listBuiltPages(join(landing, WORKSHOP_BASE))).map((file) => `${SITE}${file.slice(landing.length).replace(/index\.html$/, '')}`),
+    ...(await listBuiltPages(join(landing, WORKSHOP_BASE))).map((file) => `${SITE}${file.slice(landing.length).replaceAll(sep, '/').replace(/index\.html$/, '')}`),
     `${SITE}/ha/`,
     `${SITE}/stories/`,
   ]);
@@ -345,7 +345,7 @@ await runReportingSourceErrors(async () => {
     }
   }
 
-  await import(join(root, 'src/shared/site-locale.js'));
+  await import(pathToFileURL(join(root, 'src/shared/site-locale.js')).href);
 
   function expectRender(name, source, expected, privateRepoUrls = []) {
     const html = renderMarkdown(source, { file: name, rewriteLink: adrLinkRewriter(new Set(['008']), privateRepoUrls) });
@@ -666,7 +666,7 @@ await runReportingSourceErrors(async () => {
     const siteDist = join(root, 'dist', site);
     const versions = new Map();
     for (const file of await listBuiltPages(siteDist)) {
-      const page = file.slice(siteDist.length + 1);
+      const page = file.slice(siteDist.length + 1).replaceAll(sep, '/');
       const html = await readFile(file, 'utf8');
       const privateRepo = sources.repos.find((repo) => repo.visibility === 'private' && new RegExp(`href="${repo.url}["/#]`).test(html));
       if (privateRepo) throw new Error(`dist/${site}/${page} links the private repo ${privateRepo.name}`);

@@ -1,5 +1,5 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { dirname, join } from 'node:path';
+import { dirname, join, posix } from 'node:path';
 import { replaceMarker, SITE, SourceError } from './architecture-sources.mjs';
 import { escapeHtml } from './markdown.mjs';
 import { fillCopy } from './render-architecture.mjs';
@@ -104,7 +104,7 @@ export const LANGUAGE_PAGES = [
 ];
 
 export const pageUrl = (page, locale) => `${SITE}${localePath(page.path, locale)}`;
-export const pageFile = (page, locale) => join(localePath(page.path, locale).slice(1), 'index.html');
+export const pageFile = (page, locale) => posix.join(localePath(page.path, locale).slice(1), 'index.html');
 
 const jsonScript = (value) => `<script type="application/ld+json">${JSON.stringify(value).replace(/</g, '\\u003c')}</script>`;
 
