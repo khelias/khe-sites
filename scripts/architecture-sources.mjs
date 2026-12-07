@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
-import { basename, dirname, join, relative, resolve } from 'node:path';
+import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -324,7 +324,7 @@ export function resilienceLayerTitles(doc) {
 
 function byCategory(servicesRoot, composeFiles) {
   return composeFiles.reduce((acc, file) => {
-    const parts = relative(servicesRoot, file).split('/');
+    const parts = relative(servicesRoot, file).split(sep);
     const category = parts[0] || 'other';
     const stack = parts[1] || 'unknown';
     if (!acc[category]) acc[category] = [];
