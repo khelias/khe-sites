@@ -318,7 +318,7 @@ a { color: var(--ink-2); }
   stroke-width: 1.2;
 }
 
-/* Reisipäevik: an invented map and route. */
+/* retk: an invented map and route. */
 .plate-water,
 .plate-lake { fill: color-mix(in srgb, var(--house) 9%, var(--surface)); }
 .plate-land { fill: var(--paper); stroke: var(--rule-strong); stroke-width: 1; }
