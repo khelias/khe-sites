@@ -93,10 +93,9 @@ scripts/
    `ESTATE.md`
    ([estate ADR-012](https://github.com/khelias/khe-architecture/blob/main/decisions/012-estate-architecture-is-public.md)).
 6. **The landing links the khe-trips demo at `/trips/`, built and deployed
-   by khe-trips and served by khe-homelab's landing container.** It shows
-   only trips that are over, and only their short title, place and start
-   date for trips that do not open
-   (a decision in khe-trips' own records).
+   by khe-trips and served by khe-homelab's landing container.** Its trips
+   are invented, to real places, with a family that does not exist; nothing
+   of the family's is in it (a decision in khe-trips' own records).
    It is not in the sitemap and `robots.txt` does not disallow it, so a
    crawler reads its `noindex`.
 7. **Shared UI comes from versioned packages, never automerged.** The KHE
