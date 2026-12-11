@@ -38,7 +38,6 @@ stricter and stays.
 ```
 src/
   landing/   khe.ee
-    plates/  the landing cards' drawn SVG plates, inlined at build
     architecture/  the home server page: copy.js (en/et strings of all
              three architecture pages), architecture.js; its diagrams and
              building blocks are rendered into it at build time
@@ -52,8 +51,6 @@ scripts/
   build.mjs                build dist/
   check.mjs                static checks
   architecture-sources.mjs reads khe-architecture and khe-homelab
-  landing-plates.mjs       inlines the plates into the landing and fills
-                           the agents plate from agent-loop.json
   house3d-demo.mjs         runs khe-home-assistant's demo build into
                            dist/landing/ha/demo/ and writes /ha/ around it
   workshop-room.mjs        runs khe-workshop's room build into
@@ -386,17 +383,25 @@ reaches khe.ee at the next deploy here.
   sets its own `data-room` for its hover and focus accent. `/ha/` and
   `/ha/demo/` get `data-room="house" data-theme="dark"`: the house view has
   no light theme yet, so their header stays dark (check).
-- The landing shows eight picture cards (`DESIGN.md` "Cards and bands").
-  Their pictures sit in `src/landing/`: two screenshots of public pages
-  (`/ha/` and a Töökoda part), the one published story picture copied from
-  khe-bunny-tales (already public at khe.ee/stories, estate ADR-029; it goes
-  if the story is unpublished), and the plates in `src/landing/plates/`,
-  which `scripts/landing-plates.mjs` inlines at each `<!-- plate:<name> -->`
-  marker and leaves out of `dist`, so their classes follow the theme and
-  their `data-i18n` text is filled per language. The agents plate's numbers
-  come from `agent-loop.json` through `parseAgentLoop`, so the build fails on
-  a missing or non-numeric key. Nothing on the landing comes from the private
-  trips build: the trips plate is an invented map.
+- The landing shows eight picture cards (`DESIGN.md` "Cards and bands"), each
+  a screenshot of its own public page, `src/landing/card-<name>.webp` at
+  1120x700, all taken one way: Playwright (khe-trips' copy, no dependency
+  here) at a 1120x700 viewport, device scale 2, dark colour scheme, consent
+  stored as `denied` under `khe.analyticsConsent.v1` before load; the site
+  header cut off the top, with the demo line and, on `/trips/`, the band of
+  the header's colour under it; a left-aligned 16:10 clip of the rest of the
+  viewport, scaled with Lanczos to 1120x700, webp quality 82. The pages:
+  `/ha/demo/`, `/workshop/` once its 3D view settles, `/stories/`, `/trips/`
+  (the shelf), `/architecture/` and `/agents/` scrolled so "Kogu pilt" and
+  "Kuidas muudatus valmib" sit 32px under the header, games.khe.ee `/study/`
+  with Laevade uputamine: korrutustabel opened from the hub, its intro closed
+  and shots answered until a hit shows, and `/adventure/`'s genre choice. The
+  pictures stay dark in the light theme. Retake one when its page visibly
+  changes, and the stories one when a story it shows is unpublished (estate
+  ADR-029). The trips picture shows the demo's CC BY-SA 4.0 photos (khe-trips
+  `content/demo/photos.json`), so `tripsCredit` under the grid names their
+  authors and the picture is CC BY-SA, not MIT (README "Licence"); a retake
+  showing other photos changes both.
 - The landing and games pages, and their privacy pages, keep their copy in an
   inline `COPY` (the header and footer strings come from `site-locale.js`); check fails when a `data-i18n`, `data-i18n-html` or
   `data-i18n-aria` key of the source page is missing from its `et` or `en`.

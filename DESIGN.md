@@ -162,7 +162,7 @@ the four it uses in both themes, so it renders on the game pages too. The
 |---|---|---|---|
 | paper | #f6f6f2 | #0c0e0f | page ground, header ground (opaque) |
 | surface | #ffffff | #15181a | switcher track, inputs, a card's picture well |
-| sunken | #eaeae4 | #1d2124 | pressed row, filter buttons, plate bands |
+| sunken | #eaeae4 | #1d2124 | pressed row, filter buttons |
 | ink | #111315 | #f1f2ee | names, titles, the KHE of the mark, the landing's sentence |
 | ink-2 | #3b3f42 | #c5c9c6 | running text |
 | muted | #666b6e | #8b928f | labels, inactive language, on paper and surface |
@@ -198,7 +198,7 @@ adjusting. Page text never sits on the band: the band sets its own text tokens.
 `trips-text` was measured again against the new ground and kept (6.4:1 light,
 8.1:1 dark); `house-ground` keeps its old offset from `paper` per channel,
 which moved it to `#e4eaee` and `#070d1d`. `muted` on light `sunken` is 4.47:1, under AA, so
-`sunken` carries controls and plate fills, not muted text. Every room accent
+`sunken` carries controls, not muted text. Every room accent
 passes as text on `paper` and `surface` in both themes (`trips` and
 `adventure` 4.6:1 light at worst); the rooms menu's dots carry the same values
 from `@khelias/ui`.
@@ -341,10 +341,10 @@ edge above and below separates it from the ground. In light a room's dot is
 mixed toward `obsidian-ink` so it holds on the dark ground. `/agents/` sets its
 numbers on the same ground.
 
-Pictures are screenshots of public pages (the `/ha/` demo, a Töökoda part), a
-published story picture, or plates drawn as SVG and inlined at build so their
-classes follow the theme. A plate's text is sentence case, never capitals, and
-any text in a type the family does not load is drawn as paths.
+Each picture is a screenshot of the card's own public page, all taken the same
+way (`AGENTS.md` has the recipe), so they stay dark in the light theme too. A
+credits line under the grid names the authors of third-party photos a picture
+shows.
 
 ### Decisions page and ADR pages
 
