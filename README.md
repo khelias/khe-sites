@@ -60,4 +60,7 @@ homelab does not.
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE), except `src/landing/card-trips.webp`, a cropped
+screenshot of Wikimedia Commons photos, which is
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) with its
+authors named in the landing's credits line.

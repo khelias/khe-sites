@@ -416,7 +416,7 @@ function renderProductDecisions() {
   return `${i18n('productDecisions', 'p', ' class="arch-prose"')}<ul class="arch-inline-list">${links}</ul>`;
 }
 
-export function fillTemplate(template, values, file) {
+function fillTemplate(template, values, file) {
   return template.replace(/\{\{(\w+)\}\}/g, (match, name) => {
     if (!(name in values)) throw new SourceError(`${file} uses {{${name}}}, which the build does not fill`);
     return values[name];
@@ -519,16 +519,16 @@ const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep'
 
 // The snapshot's period in each language, shown by html[lang]:
 // 22.10.–19.11.2026 and 22 Oct – 19 Nov 2026.
-export function period(since, until, tag = 'span') {
+function period(since, until) {
   const [sy, sm, sd] = since.split('-');
   const [uy, um, ud] = until.split('-');
   const sameYear = sy === uy;
   const et = `${sd}.${sm}.${sameYear ? '' : sy}–${ud}.${um}.${uy}`;
   const en = `${Number(sd)} ${MONTHS_EN[sm - 1]}${sameYear ? '' : ` ${sy}`} – ${Number(ud)} ${MONTHS_EN[um - 1]} ${uy}`;
-  return `<${tag} lang="et">${et}</${tag}><${tag} lang="en">${en}</${tag}>`;
+  return `<span lang="et">${et}</span><span lang="en">${en}</span>`;
 }
 
-export function duration(minutes) {
+function duration(minutes) {
   const hours = Math.floor(minutes / 60);
   if (!hours) return `${minutes} min`;
   return minutes % 60 ? `${hours} h ${minutes % 60} min` : `${hours} h`;

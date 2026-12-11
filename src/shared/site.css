@@ -179,6 +179,25 @@ a { color: var(--ink-2); }
   padding-top: clamp(3rem, 6vw, 4.75rem);
 }
 
+/* The trips picture shows CC BY-SA photos, so its credit sits under the grid, outside the cards' links. */
+.landing-credits {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.landing-credits a {
+  color: inherit;
+  white-space: nowrap;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 0.2em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .landing-credits a:hover { color: var(--ink); }
+}
+
 .show-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -211,16 +230,11 @@ a { color: var(--ink-2); }
   background: var(--obsidian-2);
 }
 
-.show-card__media img,
-.show-card__media svg {
+.show-card__media img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.show-card__img--bottom {
-  object-position: 50% 92%;
 }
 
 .show-card__kicker {
@@ -275,106 +289,6 @@ a { color: var(--ink-2); }
     text-underline-offset: 0.16em;
   }
 }
-
-/* The drawn plates, inlined at build: their colours are the family tokens, so they follow the
-   theme. Text written once per language shows by html[lang], with the diagram labels below. */
-.plate text {
-  font-family: var(--sans);
-}
-
-.plate .plate-mono {
-  font-family: var(--mono);
-}
-
-.plate-t11 { font-size: 11px; }
-.plate-t12 { font-size: 12px; }
-.plate-t13 { font-size: 13px; }
-.plate-t14 { font-size: 14px; }
-.plate-t16 { font-size: 16px; font-weight: 600; }
-.plate-strong { font-weight: 600; }
-
-.plate-figure {
-  font-size: 44px;
-  font-weight: 500;
-  letter-spacing: -0.03em;
-}
-
-.plate-bg { fill: var(--surface); }
-.plate-ink { fill: var(--ink); }
-.plate-muted { fill: var(--muted); }
-.plate-accent { fill: var(--room-text); }
-.plate-rule { stroke: var(--rule); stroke-width: 1; }
-.plate-box { fill: var(--paper); stroke: var(--rule-strong); stroke-width: 1; }
-.plate-box-dashed { fill: none; stroke: var(--rule-strong); stroke-width: 1; stroke-dasharray: 4 3; }
-.plate-line { fill: none; stroke: var(--muted); stroke-width: 1.4; }
-.plate-accent-line { fill: none; stroke: var(--room); stroke-width: 1.6; }
-.plate-arrow { fill: var(--muted); }
-.plate-bar-bg { fill: var(--sunken); }
-.plate-bar { fill: var(--ink); }
-
-.plate-host {
-  fill: color-mix(in srgb, var(--room) 8%, var(--surface));
-  stroke: color-mix(in srgb, var(--room) 40%, transparent);
-  stroke-width: 1.2;
-}
-
-/* retk: an invented map and route. */
-.plate-water,
-.plate-lake { fill: color-mix(in srgb, var(--house) 9%, var(--surface)); }
-.plate-land { fill: var(--paper); stroke: var(--rule-strong); stroke-width: 1; }
-.plate-road { fill: none; stroke: var(--rule-strong); stroke-width: 2; stroke-linecap: round; }
-.plate-route { fill: none; stroke: var(--room); stroke-width: 3; stroke-dasharray: 1 7; stroke-linecap: round; }
-.plate-stop { fill: var(--surface); stroke: var(--room); stroke-width: 2.5; }
-.plate-stop--end { fill: var(--room); }
-.plate-stop-dot { fill: var(--room); }
-
-.plate-stop-label {
-  fill: var(--room-text);
-  font-size: 10px;
-  font-weight: 600;
-}
-
-/* Tarkade mängud: Laevade uputamine. */
-.study-bg { fill: color-mix(in srgb, var(--study) 5%, var(--surface)); }
-.study-title { fill: color-mix(in srgb, var(--house) 75%, var(--ink)); }
-.study-sea rect { fill: color-mix(in srgb, var(--house) 12%, var(--surface)); stroke: color-mix(in srgb, var(--house) 24%, var(--surface)); stroke-width: 1; }
-.study-miss { fill: none; stroke: color-mix(in srgb, var(--house) 45%, var(--surface)); stroke-width: 1.8; }
-.study-miss-dot { fill: color-mix(in srgb, var(--house) 45%, var(--surface)); }
-.study-ship,
-.study-answer--on { fill: color-mix(in srgb, var(--house) 70%, var(--ink)); }
-.study-sunk { stroke: var(--trips); stroke-width: 2.4; stroke-linecap: round; }
-.study-hit-cell { fill: color-mix(in srgb, var(--trips) 16%, var(--surface)); stroke: var(--trips); stroke-width: 1.5; }
-.study-hit { fill: var(--trips); }
-.study-target { fill: color-mix(in srgb, var(--games) 10%, var(--surface)); stroke: var(--games); stroke-width: 2.2; }
-.study-target-mark { fill: var(--games); font-size: 22px; font-weight: 700; }
-.study-target-text { fill: var(--games); }
-.study-sum { font-size: 32px; font-weight: 600; }
-.study-answer { fill: var(--sunken); stroke: var(--rule); stroke-width: 1; }
-.study-answer-text,
-.study-answer-text--on { font-size: 18px; font-weight: 600; }
-.study-answer-text { fill: var(--ink-2); }
-.study-answer-text--on { fill: var(--surface); }
-
-/* AI Seiklus is dark by design (DESIGN.md "Themes"), so its plate keeps the band's dark ground in
-   both themes; the serif lines are glyph paths, not a web font. */
-.adv-bg { fill: var(--obsidian); }
-.adv-stage { fill: var(--obsidian-2); stroke: var(--obsidian-rule); stroke-width: 1; }
-.adv-panel { fill: color-mix(in srgb, var(--obsidian-ink) 4%, var(--obsidian-2)); stroke: var(--obsidian-rule); stroke-width: 1; }
-.adv-choice { fill: var(--obsidian); stroke: var(--obsidian-rule); stroke-width: 1; }
-.adv-track { fill: var(--obsidian-rule); }
-.adv-rule { stroke: var(--obsidian-rule); stroke-width: 1; }
-.adv-ink { fill: var(--obsidian-ink); }
-.adv-muted { fill: var(--obsidian-muted); }
-.adv-amber,
-.adv-amber-text { fill: #e5ad5e; }
-.adv-red,
-.adv-red-text { fill: #e57368; }
-.adv-green,
-.adv-green-text { fill: #52c496; }
-.adv-role { fill: color-mix(in srgb, #e5ad5e 8%, var(--obsidian)); stroke: #c89242; stroke-width: 1.2; }
-.adv-serif-1 { fill: var(--obsidian-ink); }
-.adv-serif-2 { fill: color-mix(in srgb, var(--obsidian-ink) 84%, var(--obsidian)); }
-.adv-serif-3 { fill: color-mix(in srgb, var(--obsidian-ink) 68%, var(--obsidian)); }
 
 :root {
   --row-gap: clamp(1rem, 3vw, 2rem);
@@ -816,12 +730,9 @@ body.architecture-page {
   }
 }
 
-/* Diagram labels, the landing plates and the /agents/ period are written once per language;
-   html[lang] picks one. */
+/* Diagram labels and the /agents/ period are written once per language; html[lang] picks one. */
 html:not([lang="et"]) .arch-svg [lang="et"],
 html[lang="et"] .arch-svg [lang="en"],
-html:not([lang="et"]) .plate [lang="et"],
-html[lang="et"] .plate [lang="en"],
 html:not([lang="et"]) .arch-period [lang="et"],
 html[lang="et"] .arch-period [lang="en"] {
   display: none;

@@ -39,13 +39,13 @@
   <section class="landing-band" aria-label="Projects" data-i18n-aria="projectsLabel">
     <div class="landing-wrap show-grid">
       <a class="show-card" data-room="house" href="/ha/?lang=et" data-link="house3d">
-        <span class="show-card__media"><img src="/house3d-cutaway.webp" width="1120" height="700" alt=""></span>
+        <span class="show-card__media"><img src="/card-house.webp" width="1120" height="700" alt=""></span>
         <span class="show-card__kicker"><span class="show-card__dot" aria-hidden="true"></span><span data-i18n="houseKicker"></span></span>
         <h2 class="show-card__title" data-i18n="houseTitle"></h2>
         <span class="show-card__desc" data-i18n="houseDesc"></span>
       </a>
       <a class="show-card" data-room="workshop" href="/workshop/?lang=et" data-link="workshop">
-        <span class="show-card__media"><img src="/workshop-print.webp" width="1120" height="700" alt=""></span>
+        <span class="show-card__media"><img src="/card-workshop.webp" width="1120" height="700" alt=""></span>
         <span class="show-card__kicker"><span class="show-card__dot" aria-hidden="true"></span><span data-i18n="workshopKicker"></span></span>
         <h2 class="show-card__title" data-i18n="workshopTitle"></h2>
         <span class="show-card__desc" data-i18n="workshopDesc"></span>
@@ -56,42 +56,43 @@
   <section class="landing-gallery" aria-label="More projects" data-i18n-aria="moreProjectsLabel">
     <div class="landing-wrap show-grid">
       <a class="show-card" data-room="stories" href="/stories/?lang=et" data-link="stories">
-        <span class="show-card__media"><img src="/koige-aeglasem-silmapilgutus.svg" width="600" height="800" alt="" class="show-card__img--bottom" loading="lazy"></span>
+        <span class="show-card__media"><img src="/card-stories.webp" width="1120" height="700" alt="" loading="lazy"></span>
         <span class="show-card__kicker"><span class="show-card__dot" aria-hidden="true"></span><span data-i18n="storiesKicker"></span></span>
         <h2 class="show-card__title" data-i18n="storiesTitle"></h2>
         <span class="show-card__desc" data-i18n="storiesDesc"></span>
       </a>
       <a class="show-card" data-room="trips" href="/trips/?lang=et" data-link="trips">
-        <span class="show-card__media"><!-- plate:trips --></span>
+        <span class="show-card__media"><img src="/card-trips.webp" width="1120" height="700" alt="" loading="lazy"></span>
         <span class="show-card__kicker"><span class="show-card__dot" aria-hidden="true"></span><span data-i18n="tripsKicker"></span></span>
         <h2 class="show-card__title" data-i18n="tripsTitle"></h2>
         <span class="show-card__desc" data-i18n="tripsDesc"></span>
       </a>
       <a class="show-card" data-room="server" href="/architecture/?lang=et" data-link="architecture">
-        <span class="show-card__media"><!-- plate:server --></span>
+        <span class="show-card__media"><img src="/card-server.webp" width="1120" height="700" alt="" loading="lazy"></span>
         <span class="show-card__kicker"><span class="show-card__dot" aria-hidden="true"></span><span data-i18n="serverKicker"></span></span>
         <h2 class="show-card__title" data-i18n="serverTitle"></h2>
         <span class="show-card__desc" data-i18n="serverDesc"></span>
       </a>
       <a class="show-card" data-room="home" href="/agents/?lang=et" data-link="agents">
-        <span class="show-card__media"><!-- plate:agents --></span>
+        <span class="show-card__media"><img src="/card-agents.webp" width="1120" height="700" alt="" loading="lazy"></span>
         <span class="show-card__kicker"><span class="show-card__dot" aria-hidden="true"></span><span data-i18n="agentsKicker"></span></span>
         <h2 class="show-card__title" data-i18n="agentsTitle"></h2>
         <span class="show-card__desc" data-i18n="agentsDesc"></span>
       </a>
       <a class="show-card card-study" data-room="games" href="https://games.khe.ee/study/?lang=et" data-link="study">
-        <span class="show-card__media"><!-- plate:study --></span>
+        <span class="show-card__media"><img src="/card-study.webp" width="1120" height="700" alt="" loading="lazy"></span>
         <span class="show-card__kicker"><span class="show-card__dot" aria-hidden="true"></span><span data-i18n="studyKicker"></span></span>
         <h2 class="show-card__title" data-i18n="studyTitle"></h2>
         <span class="show-card__desc" data-i18n="studyDesc"></span>
       </a>
       <a class="show-card card-adventure" data-room="games" href="https://games.khe.ee/adventure/?lang=et" data-link="adventure">
-        <span class="show-card__media"><!-- plate:adventure --></span>
+        <span class="show-card__media"><img src="/card-adventure.webp" width="1120" height="700" alt="" loading="lazy"></span>
         <span class="show-card__kicker"><span class="show-card__dot" aria-hidden="true"></span><span data-i18n="adventureKicker"></span></span>
         <h2 class="show-card__title" data-i18n="adventureTitle"></h2>
         <span class="show-card__desc" data-i18n="adventureDesc"></span>
       </a>
     </div>
+    <p class="landing-wrap landing-credits" data-i18n-html="tripsCredit"></p>
   </section>
 </main>
 
@@ -134,53 +135,7 @@
       adventureKicker: "Seltskonnamäng",
       adventureTitle: "AI Seiklus",
       adventureDesc: "Ühel telefonil mängitav lugu täiskasvanutele: salajased rollid, ühised näidikud ja AI-jutustaja.",
-      plateUser: "Kasutaja",
-      plateUserSub: "brauser",
-      plateEdgeSignIn: "sisselogimine",
-      plateEdgeCopy: "lehtede koopia",
-      plateTunnel: "tunnel",
-      plateHost: "Koduserver",
-      plateDockerSub: "lehed, rakendused, mängud",
-      plateDockerSub2: "varundus",
-      plateAgentVm: "Agendi VM",
-      plateAgentVmSub: "AI-agendid liivakastis",
-      plateNoPorts: "Kodus pole avatud porte",
-      plateLoop: "Kõik plaanid",
-      platePlansOne: "plaan",
-      platePlans: "plaani",
-      plateRevertedOne: "tagasi võetud muudatus",
-      plateReverted: "tagasi võetud muudatust",
-      plateMedian: "plaanist põhiharuni, mediaan",
-      plateFixed: "Mida kontrollid parandasid",
-      platePlanReview: "Plaani ülevaatus",
-      plateCodeReview: "Koodi- ja turvaülevaatus",
-      platePlanCheck: "Plaanikontroll",
-      plateFix: "parandus",
-      plateFixes: "parandust",
-      plateRoute: "Teekond",
-      plateDay1: "Päev 1",
-      plateDay2: "Päev 2",
-      plateDay3: "Päev 3",
-      plateShared: "Jagatud lingiga",
-      plateStudyGame: "Laevade uputamine",
-      plateStudyLevel: "Korrutustabel",
-      plateStudySunk: "Laev põhjas",
-      plateStudyHit: "Tabamus E4",
-      plateStudyShot: "Lask ruudule E3",
-      plateAdvStory: "Ööbuss terminalist 13",
-      plateAdvTurn: "Käik 4/12 · 4 mängijat",
-      plateAdvWindow: "Päästeaken",
-      plateAdvWindowState: "Kitseneb",
-      plateAdvTrust: "Grupi usaldus",
-      plateAdvTrustState: "Vaikne kahtlus",
-      plateAdvSupplies: "Varude seis",
-      plateAdvSuppliesState: "Pool alles",
-      plateAdvChoice1: "Hoiame värava lahti ja jätame osa varudest maha",
-      plateAdvChoice2: "Räägime peidetud plaanist ausalt",
-      plateAdvRole: "Salajane roll · Mari",
-      plateAdvAbility1: "Avab hoolduskaardiga",
-      plateAdvAbility2: "dispetšeriruumi ukse",
-      plateAdvOnce: "Erivõime · üks kord mängus",
+      tripsCredit: 'Reiside pildi fotod: <a href="https://commons.wikimedia.org/wiki/File:Hietaliete_forest_in_snow_with_reindeer_sled.jpg">Jacek Rużyczka</a>, <a href="https://commons.wikimedia.org/wiki/File:Rome_(IT),_Kolosseum_--_2013_--_3400.jpg">Dietmar Rabich</a> ja <a href="https://commons.wikimedia.org/wiki/File:Rund%C4%81les_pils_20.jpg">FrDr</a> (Wikimedia Commons). Pilt on kärbitud ekraanipilt, litsents <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.',
     },
     en: {
       title: "Kaido Henrik Elias, software architect",
@@ -215,53 +170,7 @@
       adventureKicker: "Party game",
       adventureTitle: "AI Adventure",
       adventureDesc: "A story for adults, played on one phone: secret roles, shared gauges and an AI narrator.",
-      plateUser: "Visitor",
-      plateUserSub: "browser",
-      plateEdgeSignIn: "sign-in",
-      plateEdgeCopy: "copy of the sites",
-      plateTunnel: "tunnel",
-      plateHost: "Home server",
-      plateDockerSub: "sites, apps, games",
-      plateDockerSub2: "backups",
-      plateAgentVm: "Agent VM",
-      plateAgentVmSub: "AI agents in a sandbox",
-      plateNoPorts: "No open ports at home",
-      plateLoop: "All plans",
-      platePlansOne: "plan",
-      platePlans: "plans",
-      plateRevertedOne: "reverted change",
-      plateReverted: "reverted changes",
-      plateMedian: "plan to main, median",
-      plateFixed: "What the checks fixed",
-      platePlanReview: "Plan review",
-      plateCodeReview: "Code and security review",
-      platePlanCheck: "Plan check",
-      plateFix: "fix",
-      plateFixes: "fixes",
-      plateRoute: "Route",
-      plateDay1: "Day 1",
-      plateDay2: "Day 2",
-      plateDay3: "Day 3",
-      plateShared: "Shared by link",
-      plateStudyGame: "BattleLearn",
-      plateStudyLevel: "Times tables",
-      plateStudySunk: "Ship sunk",
-      plateStudyHit: "Hit on E4",
-      plateStudyShot: "Shot at E3",
-      plateAdvStory: "Night bus from terminal 13",
-      plateAdvTurn: "Turn 4/12 · 4 players",
-      plateAdvWindow: "Rescue window",
-      plateAdvWindowState: "Narrowing",
-      plateAdvTrust: "Group trust",
-      plateAdvTrustState: "Quiet doubt",
-      plateAdvSupplies: "Supply cache",
-      plateAdvSuppliesState: "Half left",
-      plateAdvChoice1: "Hold the gate and leave some supplies behind",
-      plateAdvChoice2: "Tell the truth about the hidden plan",
-      plateAdvRole: "Secret role · Mari",
-      plateAdvAbility1: "Opens the dispatch room",
-      plateAdvAbility2: "with a service card",
-      plateAdvOnce: "Ability · once per game",
+      tripsCredit: 'Photos in the trips picture: <a href="https://commons.wikimedia.org/wiki/File:Hietaliete_forest_in_snow_with_reindeer_sled.jpg">Jacek Rużyczka</a>, <a href="https://commons.wikimedia.org/wiki/File:Rome_(IT),_Kolosseum_--_2013_--_3400.jpg">Dietmar Rabich</a> and <a href="https://commons.wikimedia.org/wiki/File:Rund%C4%81les_pils_20.jpg">FrDr</a> (Wikimedia Commons). The picture is a cropped screenshot under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.',
     },
   };
 
