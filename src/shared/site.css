@@ -1,5 +1,18 @@
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
+/* The row of @khelias/ui's header, and where a sticky rail or a linked heading comes to
+   rest below it. */
+:root {
+  --header-row: 4.25rem;
+  --below-header: calc(var(--header-row) + env(safe-area-inset-top) + 1.85rem);
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-row: 5rem;
+  }
+}
+
 html {
   background: var(--paper);
   -webkit-tap-highlight-color: transparent;
@@ -362,8 +375,8 @@ a { color: var(--ink-2); }
 /* Games launcher */
 .games-home .container {
   max-width: 1080px;
-  min-height: calc(100vh - 3.5rem);
-  min-height: calc(100svh - 3.5rem);
+  min-height: calc(100vh - var(--header-row) - 1px - env(safe-area-inset-top));
+  min-height: calc(100svh - var(--header-row) - 1px - env(safe-area-inset-top));
   display: flex;
   flex-direction: column;
   margin: 0 auto;
@@ -691,7 +704,7 @@ body.architecture-page {
 
 .arch-section {
   margin-top: clamp(4rem, 8vw, 5.5rem);
-  scroll-margin-top: 5.5rem;
+  scroll-margin-top: var(--below-header);
 }
 
 .arch-figure {
@@ -1452,7 +1465,7 @@ html:not([lang="et"]) .arch-lang-note {
   grid-column: 1;
   grid-row: 1;
   position: sticky;
-  top: 5.5rem;
+  top: var(--below-header);
   display: grid;
   gap: 1.5rem;
   font-size: 0.875rem;
@@ -1509,7 +1522,7 @@ html:not([lang="et"]) .arch-lang-note {
 .arch-adr h2 {
   margin: 2.75rem 0 0.9rem;
   font-size: 1.5rem;
-  scroll-margin-top: 5.5rem;
+  scroll-margin-top: var(--below-header);
 }
 
 .arch-adr h2:first-child {
