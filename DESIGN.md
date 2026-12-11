@@ -51,6 +51,11 @@ typography:
     fontFamily: Familjen Grotesk
     fontSize: 17px
     fontWeight: 500
+  header-title:
+    fontFamily: Familjen Grotesk
+    fontSize: 20px
+    fontWeight: 500
+    lineHeight: 1.25
   lead:
     fontFamily: Familjen Grotesk
     fontSize: 19px
@@ -290,7 +295,9 @@ Grotesk from renders of the landing at desktop and phone width.
   one sentence, under the portrait, name and role in `context` and `small`;
   the games hub title in the same style at its own size
 - `title` 500 34px, -0.02em; `heading` 500 22px
-- `context` 500 17px: the header title's family size (see the mark)
+- `context` 500 17px: a page's context name, such as the landing's name
+- `header-title` 500 20px / 1.25, 22px from 1024px and 18px at 520px and
+  below: the header's title and room name (see the mark)
 - `lead` 400 19px, `body` 400 16px / 1.6, `small` 400 14px
 - `control` 600 12px
 - `label` 500 13px / 1.4, sentence case, no tracking and no dot: the
@@ -316,8 +323,8 @@ side from 1240px up, and `/ha/`, whose demo window is the screen less 40px a
 side (24px below 1100px) and fills the height under its title, so the
 dashboard keeps its widest layout; below 736px the title is hidden and the
 window runs edge to edge under the header. The header height is
-`@khelias/ui`'s own (3.65rem + 1px, 3.35rem + 1px at 520px and below). No page
-scrolls sideways at 320px.
+`@khelias/ui`'s own (4.25rem + 1px, 5rem + 1px from 1024px, plus the top
+safe-area inset). No page scrolls sideways at 320px.
 
 Grids are equal: two columns, `repeat(2, minmax(0, 1fr))`, one column at
 760px and below. No asymmetric splits and no rows that mix two and three
@@ -396,12 +403,12 @@ focus colour is the same property.
 
 ## The mark
 
-`KHE` in Familjen Grotesk 600, ink, with `.ee` on the baseline in
+`KHE` in Familjen Grotesk 700, ink, with `.ee` on the baseline in
 `--room-text`, borderless and aligned flush with the content column. The
-favicon keeps the same mark with the Home `.ee`. In the header the mark,
-rooms button, title, rotating contrast-disc theme toggle and `0.75rem`
-language buttons keep `@khelias/ui`'s sizes; the family `context`, `control`
-and `label` sizes apply to page content until a khe-ui release exposes them.
+favicon keeps the same mark with the Home `.ee`. In the header the mark
+(30px, 36px from 1024px), rooms button, title, rotating contrast-disc theme
+toggle and `0.75rem` language buttons keep `@khelias/ui`'s sizes; the family
+`context`, `control` and `label` sizes apply to page content.
 
 ## Header values in the apps
 
