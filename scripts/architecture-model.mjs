@@ -45,6 +45,7 @@ export const elements = {
   'ha-estfeed': { kind: 'repo', name: 'ha-estfeed', repo: 'ha-estfeed' },
   'khe-home-assistant': { kind: 'repo', name: 'khe-home-assistant', repo: 'khe-home-assistant' },
   'khe-workshop': { kind: 'repo', name: 'khe-workshop', repo: 'khe-workshop' },
+  'khe-workshop-data': { kind: 'repo', name: 'khe-workshop-data', repo: 'khe-workshop-data' },
   'khe-house3d': { kind: 'repo', name: 'khe-house3d', repo: 'khe-house3d' },
   'khe-makett': { kind: 'repo', name: 'khe-makett', repo: 'khe-makett' },
   'khe-kavand': { kind: 'repo', name: 'khe-kavand', repo: 'khe-kavand' },
@@ -161,7 +162,7 @@ export const views = [
 export const blockCards = [
   { group: 'groupProducts', ids: ['khe-study', 'khe-ai-adventure', 'khe-trips', 'khe-albums', 'khe-bunny-tales', 'khe-stories', 'khe-deals', 'khe-deals-watches', 'khe-kavand', 'khe-sites', 'khe-ui'] },
   { group: 'groupPlatform', repo: 'khe-homelab', ids: ['edge', 'runtime', 'family', 'observability', 'backup', 'runner', 'agentVm'] },
-  { group: 'groupHouse', ids: ['house', 'khe-home-assistant', 'khe-house3d', 'khe-makett', 'khe-workshop'] },
+  { group: 'groupHouse', ids: ['house', 'khe-home-assistant', 'khe-house3d', 'khe-makett', 'khe-workshop', 'khe-workshop-data'] },
   { group: 'groupMeta', ids: ['khe-workspace', 'khe-architecture', 'khe-meta', 'khelias', 'khelias-github', 'ha-estfeed'] },
 ];
 
