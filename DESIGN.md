@@ -169,9 +169,9 @@ the four it uses in both themes, so it renders on the game pages too. The
 | Token | Light | Dark | Use |
 |---|---|---|---|
 | paper | #f6f6f2 | #0c0e0f | page ground, header ground (opaque) |
-| surface | #ffffff | #15181a | switcher track, inputs, a card's picture well |
+| surface | #ffffff | #15181a | inputs, the rooms list, a card's picture well |
 | sunken | #eaeae4 | #1d2124 | pressed row, filter buttons |
-| ink | #111315 | #f1f2ee | names, titles, the KHE of the mark, the landing's sentence |
+| ink | #111315 | #f1f2ee | names, titles, the KHE after the block, the landing's sentence |
 | ink-2 | #3b3f42 | #c5c9c6 | running text |
 | muted | #666b6e | #8b928f | labels, inactive language, on paper and surface |
 | rule | #e2e2db | #252a2d | hairlines |
