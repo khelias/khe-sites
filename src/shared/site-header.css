@@ -33,6 +33,7 @@
   --rule: #e2e2db;
   --rule-strong: #c6c6bd;
   --code-bg: #e9e9e1;
+  --chip: #ecece5;
   --obsidian: #121416;
   --obsidian-2: #1c1f23;
   --obsidian-ink: #f3f3ee;
@@ -68,6 +69,7 @@
     --rule: #252a2d;
     --rule-strong: #3d4448;
     --code-bg: #202528;
+    --chip: #202528;
     --obsidian: #14171a;
     --obsidian-2: #1d2226;
     --obsidian-ink: #f3f3ee;
@@ -97,6 +99,7 @@
   --rule: #252a2d;
   --rule-strong: #3d4448;
   --code-bg: #202528;
+  --chip: #202528;
   --obsidian: #14171a;
   --obsidian-2: #1d2226;
   --obsidian-ink: #f3f3ee;
@@ -130,15 +133,16 @@
 [data-room="house"] { --room: var(--house); --room-text: var(--house); }
 [data-room="games"] { --room: var(--games); --room-text: var(--games); }
 
-/* The family header: opaque paper, one rule, no shadow; the room shows only in the .ee and the
-   rooms list's dots, whose values come from the package (estate ADR-035 point 4). */
+/* The family header: opaque paper, no rule under the row, filled chips, no shadow; the block
+   mark is Home red in every room, and the room shows only in the .ee and the rooms list's dots,
+   whose values come from the package (estate ADR-035 point 4). */
 .site-header {
   --khe-header-font: var(--sans);
   --khe-header-title-weight: 500;
   --khe-header-max-width: 1080px;
   --khe-header-bg: var(--paper);
   --khe-header-blur: 0px;
-  --khe-header-border: var(--rule);
+  --khe-header-border: transparent;
   --khe-header-text: var(--ink);
   --khe-header-text-muted: var(--muted);
   --khe-header-focus: var(--room-text);
@@ -147,8 +151,8 @@
   --khe-header-suffix: var(--room-text);
 
   --khe-header-switcher-radius: 999px;
-  --khe-header-switcher-border: var(--rule-strong);
-  --khe-header-switcher-bg: var(--surface);
+  --khe-header-switcher-border: transparent;
+  --khe-header-switcher-bg: var(--chip);
   --khe-header-button-radius: 999px;
   --khe-header-button-pressed-text: var(--paper);
   --khe-header-button-pressed-bg: var(--ink);
@@ -163,6 +167,7 @@
 
   /* A demo's line under the row (estate ADR-035 point 11): neutral, no room accent. */
   --khe-header-demo-bg: var(--sunken);
+  --khe-header-demo-border: var(--rule);
 }
 
 /* A fixed header sits over a full-bleed app (/ha/), so it spans the width and its

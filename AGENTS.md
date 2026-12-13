@@ -18,7 +18,8 @@ The look is the KHE family layer
 ([estate ADR-035](https://github.com/khelias/khe-architecture/blob/main/decisions/035-family-shell-and-design-check-with-its-exceptions.md)):
 shared chrome and application shell on one ground
 in every room, one accent per room shown in the chrome only in the `.ee` and
-as the room's dot in the rooms list, light and dark following the system
+as the room's dot in the rooms list (the mark's block is Home red in every
+room), light and dark following the system
 setting. khe-sites owns the family [`DESIGN.md`](DESIGN.md), the one source
 of the family values; the apps copy them into their `--khe-header-*` values.
 `npm run check` starts with `khe-design-lint` from `@khelias/ui`, the family's
@@ -283,7 +284,7 @@ reaches khe.ee at the next deploy here.
   the media query on `:root:not([data-theme="light"])` and again on
   `:root[data-theme="dark"]`, or the override misses it (check).
   `/ha/` and `/ha/demo/` have neither the toggle nor the script: they stay dark. The favicon
-  follows the system only.
+  is the block mark, one drawing for both themes.
 - The footer is a `<!-- site-footer -->` marker filled at build by
   `renderSiteFooter` in the page's language: GitHub and LinkedIn with their
   marks, Privacy (`data-link="privacy"`), and the hosting line. Its strings
@@ -405,9 +406,11 @@ reaches khe.ee at the next deploy here.
 - The landing and games pages, and their privacy pages, keep their copy in an
   inline `COPY` (the header and footer strings come from `site-locale.js`); check fails when a `data-i18n`, `data-i18n-html` or
   `data-i18n-aria` key of the source page is missing from its `et` or `en`.
-- The favicon and share images draw their text as paths
-  (`logo.svg`, `og-image.svg`), so `rsvg-convert -w 1200 -h 630` renders the
-  PNGs without installed fonts.
+- The favicon is `@khelias/ui`'s `mark.svg`, which the build copies to the
+  landing's `/logo.svg` (a bump of the package changes it); the share images
+  (`og-image.svg`) hold a hand copy of the block, redrawn when the package's
+  mark changes, and draw their text as paths, so `rsvg-convert
+  -w 1200 -h 630` renders the PNGs without installed fonts.
 - The Cloudflare Web Analytics tokens in the HTML are public beacon tokens,
   not secrets. The beacon loads only after the visitor consents in the
   banner, `src/shared/analytics-consent.js`, served on both origins at

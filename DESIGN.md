@@ -12,6 +12,7 @@ colors:
   rule: "#e2e2db"
   rule-strong: "#c6c6bd"
   code-bg: "#e9e9e1"
+  chip: "#ecece5"
   obsidian: "#121416"
   obsidian-2: "#1c1f23"
   obsidian-ink: "#f3f3ee"
@@ -95,8 +96,9 @@ spacing:
 components:
   mark:
     textColor: "{colors.ink}"
+    backgroundColor: "{colors.home}"
   language-switcher:
-    backgroundColor: "{colors.surface}"
+    backgroundColor: "{colors.chip}"
     rounded: "{rounded.full}"
   button-primary:
     backgroundColor: "{colors.ink}"
@@ -115,7 +117,8 @@ and one type in its chrome (the header, the mark, the language switcher, the
 page ground and the type of the page chrome) and in the shell of its
 application (surfaces, controls, dialogs, notifications, menus, lists), and
 has one accent of its own, which the chrome shows in the `.ee` of the mark
-and as the room's dot in the rooms list. The family covers the shared chrome
+and as the room's dot in the rooms list; the mark's block is Home red in
+every room. The family covers the shared chrome
 and the khe.ee pages themselves: the landing, `/architecture/`, its decisions
 page and the ADR pages, `/agents/`, `/workshop/`, the games hub, the privacy
 and 404 pages and the `/ha/` page around the demo window. The content of the product rooms keeps
@@ -172,8 +175,9 @@ the four it uses in both themes, so it renders on the game pages too. The
 | ink-2 | #3b3f42 | #c5c9c6 | running text |
 | muted | #666b6e | #8b928f | labels, inactive language, on paper and surface |
 | rule | #e2e2db | #252a2d | hairlines |
-| rule-strong | #c6c6bd | #3d4448 | the mark's box, section rules |
+| rule-strong | #c6c6bd | #3d4448 | section rules, the rooms list's edge |
 | code-bg | #e9e9e1 | #202528 | inline code |
+| chip | #ecece5 | #202528 | the header's filled buttons; `muted` on it is 4.55:1 and 4.87:1 |
 | obsidian | #121416 | #14171a | the showcase band's ground |
 | obsidian-2 | #1c1f23 | #1d2226 | a picture well inside the band |
 | obsidian-ink | #f3f3ee | #f3f3ee | titles in the band |
@@ -234,9 +238,10 @@ each room places it on its own page. Trips has none for now.
 ## The accent rule
 
 The room's accent appears in the shared chrome only in the `.ee` of the mark,
-in `--room-text`, and every room's accent as its dot in the rooms list.
-Nothing else in the header is coloured: the rooms button, the title, the
-room names and notes and the switcher are ink and muted.
+in `--room-text`, and every room's accent as its dot in the rooms list. The
+block before it is the family's, Home red in every room. Nothing else in the
+header is coloured: the rooms button, the title, the room names and notes and
+the switcher are ink and muted.
 
 ## The header
 
@@ -379,7 +384,7 @@ set with `position: relative` and `padding-left` on the item.
 
 ## Elevation & Depth
 
-Flat. The header is opaque `paper` over one `rule`, with no blur and no
+Flat. The header is opaque `paper` with no rule under it, no blur and no
 shadow, so its contrast never depends on what scrolls under it. Sections and
 rows are separated by space and a `rule` or `rule-strong` hairline; depth
 comes from the obsidian band, not from shadow. A picture card is a picture
@@ -403,12 +408,15 @@ focus colour is the same property.
 
 ## The mark
 
-`KHE` in Familjen Grotesk 700, ink, with `.ee` on the baseline in
-`--room-text`, borderless and aligned flush with the content column. The
-favicon keeps the same mark with the Home `.ee`. In the header the mark
-(30px, 36px from 1024px), rooms button, title, rotating contrast-disc theme
-toggle and `0.75rem` language buttons keep `@khelias/ui`'s sizes; the family
-`context`, `control` and `label` sizes apply to page content.
+A red building block with K, H and E on its three faces (Home red `#d12839`
+on top, two darker reds on the sides, letters in `#f6f6f2`), drawn once for
+both themes, then `KHE` in Familjen Grotesk 700, ink, with `.ee` on the
+baseline in `--room-text`, aligned flush with the content column. The drawing
+is `@khelias/ui`'s `mark.svg`, which the build copies to `/logo.svg`, the
+favicon. On a phone (520px and below) a room's header shows the block alone.
+In the header the mark (38px, 44px from 1024px), rooms button, title, 44px
+contrast-disc theme toggle and `0.75rem` language buttons keep `@khelias/ui`'s
+sizes; the family `context`, `control` and `label` sizes apply to page content.
 
 ## Header values in the apps
 
@@ -416,13 +424,14 @@ The values reach every app as `--khe-header-*` properties set on
 `.site-header` (and a standalone `.language-switcher`), never on `:root`,
 where they would not reach the header:
 
-- `bg` paper, `blur` 0px, `border` rule, `text` ink, `text-muted` muted
+- `bg` paper, `blur` 0px, `border` transparent (no rule under the row), `text`
+  ink, `text-muted` muted
 - `font` the family stack (`title-font` follows it), `title-weight` 500,
   `focus` the room's text accent, `suffix` the room's text accent
 - `switcher-radius` and `button-radius` 999px, `switcher-border`
-  rule-strong, `switcher-bg` surface, the pressed button paper on ink with
-  an ink edge; the theme toggle uses the switcher's surface and border and
-  stays in ink on hover
+  transparent, `switcher-bg` chip, the pressed button paper on ink with
+  an ink edge; the theme toggle uses the switcher's chip and stays in ink on
+  hover; `demo-border` rule, the divider above a demo's line
 - `menu-radius` 10px, `menu-bg` surface, `menu-border` rule-strong,
   `menu-current-bg` sunken, `menu-shadow` a soft `0 12px 32px` black at
   14%: the rooms list floats over the page, the one shadow in the chrome
@@ -438,7 +447,7 @@ where they would not reach the header:
 - Do add a family colour here, in both themes in `site-header.css`, and in
   every app that sets it.
 - Do measure text against the header's computed background.
-- Don't colour anything in the chrome but the `.ee` and the rooms list's dots.
+- Don't colour anything in the chrome but the block, the `.ee` and the rooms list's dots.
 - Don't use a state colour as a room accent, or an accent to mean a state.
 - Don't put a blur, a shadow or a translucent ground on the header bar.
 - Don't restyle the package's `.site-header__*` parts; set its properties.
