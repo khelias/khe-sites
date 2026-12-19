@@ -111,7 +111,8 @@ scripts/
 
 `deploy.yml` runs on push to main on the self-hosted homelab runner:
 `dist/landing` goes to `/srv/data/sites/khe`, `dist/games` to
-`/srv/data/games/launcher`. khe-study deploys to `/srv/data/games/study/`,
+`/srv/data/games/launcher`, each through khe-homelab's
+`scripts/publish-static.sh` from the runner's checkout. khe-study deploys to `/srv/data/games/study/`,
 which the homelab nginx stack bind-mounts at `/study/`. khe-ai-adventure is
 not a static deploy: the same nginx proxies `/adventure/` to the
 `adventure-web` and `adventure-proxy` containers, pulled from GHCR

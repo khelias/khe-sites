@@ -10,6 +10,13 @@ on:
     - cron: '17 4 * * 1'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-homelab
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: [self-hosted, linux, homelab]
@@ -76,18 +83,10 @@ jobs:
         run: npm run build
 
       - name: Deploy landing
-        run: |
-          test -f dist/landing/index.html
-          mkdir -p /srv/data/sites/khe
-          rm -rf /srv/data/sites/khe/*
-          cp -r dist/landing/* /srv/data/sites/khe/
+        run: /home/khe/homelab/scripts/publish-static.sh dist/landing /srv/data/sites/khe
 
       - name: Deploy games launcher
-        run: |
-          test -f dist/games/index.html
-          mkdir -p /srv/data/games/launcher
-          rm -rf /srv/data/games/launcher/*
-          cp -r dist/games/* /srv/data/games/launcher/
+        run: /home/khe/homelab/scripts/publish-static.sh dist/games /srv/data/games/launcher
 
       - name: Restart static nginx containers
         run: |
