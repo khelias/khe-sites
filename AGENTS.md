@@ -393,7 +393,7 @@ reaches khe.ee at the next deploy here.
   header cut off the top, with the demo line and, on `/trips/`, the band of
   the header's colour under it; a left-aligned 16:10 clip of the rest of the
   viewport, scaled with Lanczos to 1120x700, webp quality 82. The pages:
-  `/ha/demo/`, `/workshop/` once its 3D view settles, `/stories/`, `/trips/`
+  `/ha/demo/`, `/workshop/` (its card grid), `/stories/`, `/trips/`
   (the shelf), `/architecture/` and `/agents/` scrolled so "Kogu pilt" and
   "Kuidas muudatus valmib" sit 32px under the header, games.khe.ee `/study/`
   with Laevade uputamine: korrutustabel opened from the hub, its intro closed
