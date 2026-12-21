@@ -109,8 +109,9 @@ export const pageFile = (page, locale) => posix.join(localePath(page.path, local
 const jsonScript = (value) => `<script type="application/ld+json">${JSON.stringify(value).replace(/</g, '\\u003c')}</script>`;
 
 // The share card of a page, with title and description already escaped; the outside rooms
-// (/ha/, /workshop/) get theirs from it too.
-export function shareTags({ url, locale, title, description, type }) {
+// (/ha/, /workshop/) get theirs from it too. Its picture is the language's KHE card unless the
+// page has its own.
+export function shareTags({ url, locale, title, description, type, image = { url: OG_IMAGES[locale], width: 1200, height: 630 } }) {
   const other = LOCALES.find((value) => value !== locale);
   return [
     `<meta property="og:type" content="${type ?? 'website'}">`,
@@ -120,23 +121,23 @@ export function shareTags({ url, locale, title, description, type }) {
     `<meta property="og:locale:alternate" content="${OG_LOCALES[other]}">`,
     `<meta property="og:title" content="${title}">`,
     `<meta property="og:description" content="${description}">`,
-    `<meta property="og:image" content="${OG_IMAGES[locale]}">`,
-    '<meta property="og:image:width" content="1200">',
-    '<meta property="og:image:height" content="630">',
+    `<meta property="og:image" content="${image.url}">`,
+    `<meta property="og:image:width" content="${image.width}">`,
+    `<meta property="og:image:height" content="${image.height}">`,
     '<meta name="twitter:card" content="summary_large_image">',
     `<meta name="twitter:title" content="${title}">`,
     `<meta name="twitter:description" content="${description}">`,
-    `<meta name="twitter:image" content="${OG_IMAGES[locale]}">`,
+    `<meta name="twitter:image" content="${image.url}">`,
   ];
 }
 
 // The share card of a page another repo builds, from that page's own (escaped) title and
 // description.
-export function pageShareCard(html, page, url, locale) {
+export function pageShareCard(html, page, url, locale, image) {
   const title = html.match(/<title>([^<]*)<\/title>/)?.[1];
   const description = html.match(/<meta name="description" content="([^"]*)">/)?.[1];
   if (!title || !description) throw new SourceError(`${page} has no <title> or description for its share card.`);
-  return shareTags({ url, locale, title, description });
+  return shareTags({ url, locale, title, description, image });
 }
 
 // The head of one language's page, in the order check holds it to: the redirect after the

@@ -228,7 +228,8 @@ reaches khe.ee at the next deploy here.
   /workshop/` from `WORKSHOP_ROOT`, else the sibling checkout, which CI and
   deploy check out into `.sources/`; a part published there reaches khe.ee at
   the next deploy here. `scripts/workshop-room.mjs` fills each page's four
-  `khe:` markers with the family head and each page's share card (`pageShareCard`), the header
+  `khe:` markers with the family head and each page's share card (`pageShareCard`,
+  a part's with its own `card.jpg`, the index's with the KHE picture), the header
   (`scripts/templates/workshop-header.html`), the footer and the consent
   script, and lists every page at the sitemap's `<!-- workshop -->`. The room
   has one page per language (`/workshop/...`, `/workshop/en/...`) rather than

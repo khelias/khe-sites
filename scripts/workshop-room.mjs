@@ -1,8 +1,9 @@
+import { existsSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { replaceMarker, resolveSourceRoot, runSourceBuild, SITE, SourceError } from './architecture-sources.mjs';
-import { builtPages } from './asset-versions.mjs';
+import { assetVersion, builtPages } from './asset-versions.mjs';
 import { pageShareCard, REDIRECT } from './language-pages.mjs';
 import { localePath, PAGE_LINKS } from '../src/shared/site-locale.js';
 
@@ -31,6 +32,18 @@ function shell(markup, lang, share) {
   };
 }
 
+// A part's page is shared with the part's own picture, versioned since chat apps keep a shared
+// picture by its URL; the index (no part) keeps the KHE card. khe-workshop's card.mjs takes
+// every card at this size.
+async function partPicture(outputDir, path) {
+  const part = path.replace(/^en\//, '');
+  if (!part) return undefined;
+  const card = `data/${part}card.jpg`;
+  const file = join(outputDir, card);
+  if (!existsSync(file)) throw new SourceError(`${file} was not built, so ${path} has no share picture.`);
+  return { url: `${SITE}${WORKSHOP_BASE}${card}?v=${assetVersion(await readFile(file))}`, width: 1120, height: 700 };
+}
+
 // Töökoda at /workshop/ (estate ADR-043): khe-workshop's own build writes the pages, one per
 // language, the family shell goes in at its four khe: markers, and every page goes in the
 // sitemap in both languages.
@@ -47,7 +60,7 @@ export async function buildWorkshopRoom(landingDir) {
       throw new SourceError(`${page} has no <html lang="et|en" data-room="workshop">. Check WORKSHOP_ROOT.`);
     }
     const path = page.slice(outputDir.length).replaceAll(sep, '/').replace(/index\.html$/, '');
-    const share = pageShareCard(html, page, `${SITE}${WORKSHOP_BASE}${path}`, lang);
+    const share = pageShareCard(html, page, `${SITE}${WORKSHOP_BASE}${path}`, lang, await partPicture(outputDir, path));
     for (const [marker, content] of Object.entries(shell(markup, lang, share))) html = replaceMarker(html, marker, content, page);
     await writeFile(page, html);
     if (lang === 'et') pages.push(path);
