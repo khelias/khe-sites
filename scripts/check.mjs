@@ -619,8 +619,9 @@ await runReportingSourceErrors(async () => {
   if (framePage.includes('name="robots"')) throw new Error('dist/landing/ha/index.html is noindex; /ha/ is the page the sitemap lists');
 
   // Töökoda, built from khe-workshop: the index and each published part in both languages,
-  // every page in the sitemap, every data file the pages link, three.js under one stamped URL so
-  // a 30-day cache never mixes two versions, and room.css's tokens the family's.
+  // every page in the sitemap, every data file the pages link, each part shared with its own picture,
+  // three.js under one stamped URL so a 30-day cache never mixes two versions, and room.css's
+  // tokens the family's.
   const workshop = join(landing, WORKSHOP_BASE);
   const workshopSource = workshopRoot();
   const published = [];
@@ -639,6 +640,11 @@ await runReportingSourceErrors(async () => {
       const html = await readFile(file, 'utf8');
       for (const [, url] of html.matchAll(/"(\/workshop\/data\/[^"?]+)/g)) {
         if (!existsSync(join(landing, url))) throw new Error(`dist/landing${page}index.html links ${url}, which was not built`);
+      }
+      const card = `${WORKSHOP_BASE}data/${path}card.jpg`;
+      const picture = path ? `${SITE}${card}?v=${assetVersion(await readFile(join(landing, card)))}` : `${SITE}/${lang ? 'og-image.png' : 'og-image-et.png'}`;
+      for (const name of ['property="og:image"', 'name="twitter:image"']) {
+        if (!html.includes(`<meta ${name} content="${picture}">`)) throw new Error(`dist/landing${page}index.html does not have ${name} ${picture}`);
       }
     }
   }
