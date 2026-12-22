@@ -335,7 +335,9 @@ safe-area inset). No page scrolls sideways at 320px.
 
 Grids are equal: two columns, `repeat(2, minmax(0, 1fr))`, one column at
 760px and below. No asymmetric splits and no rows that mix two and three
-items. The exceptions are the landing's boxes and the ADR page's rail (below).
+items. The exceptions are the landing's boxes, the ADR page's rail (below) and
+the workshop's cabinet, the landing's red box with five, three or two parts on
+a shelf by the window's width.
 
 ### The opening
 
