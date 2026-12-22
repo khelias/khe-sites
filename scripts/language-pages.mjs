@@ -86,6 +86,7 @@ export const LANGUAGE_PAGES = [
   {
     id: 'architecture',
     path: PAGE_LINKS.architecture,
+    picture: 'server',
     copy: architectureCopy('architecture'),
     jsonLd: webPage(['Software architecture', 'Continuous delivery', 'Self-hosting', 'Cloudflare Tunnel', 'GitHub Actions', 'Docker Compose']),
   },
@@ -98,6 +99,7 @@ export const LANGUAGE_PAGES = [
   {
     id: 'agents',
     path: PAGE_LINKS.agents,
+    picture: 'agents',
     copy: architectureCopy('agents'),
     jsonLd: webPage(['Agentic software development', 'AI coding agents', 'Code review']),
   },
@@ -107,6 +109,10 @@ export const pageUrl = (page, locale) => `${SITE}${localePath(page.path, locale)
 export const pageFile = (page, locale) => posix.join(localePath(page.path, locale).slice(1), 'index.html');
 
 const jsonScript = (value) => `<script type="application/ld+json">${JSON.stringify(value).replace(/</g, '\\u003c')}</script>`;
+
+// A page's own 1200x630 picture, one per box of the landing. Chat apps keep a picture by its URL,
+// and other repos' pages link these too, so a changed one gets a new file name.
+export const sharePicture = (name) => ({ url: `${SITE}/share/${name}.jpg`, width: 1200, height: 630 });
 
 // The share card of a page, with title and description already escaped; the outside rooms
 // (/ha/, /workshop/) get theirs from it too. Its picture is the language's KHE card unless the
@@ -154,7 +160,7 @@ function renderHead(page, locale, copy, indent) {
     ...LOCALES.map((value) => `<link rel="alternate" hreflang="${value}" href="${pageUrl(page, value)}">`),
     `<link rel="alternate" hreflang="x-default" href="${pageUrl(page, 'et')}">`,
     REDIRECT,
-    ...shareTags({ url, locale, title, description, type: page.type }),
+    ...shareTags({ url, locale, title, description, type: page.type, image: page.picture && sharePicture(page.picture) }),
     jsonScript(page.jsonLd({ url, copy, locale })),
   ].join(`\n${indent}`);
 }

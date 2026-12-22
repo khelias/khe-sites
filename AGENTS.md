@@ -173,7 +173,8 @@ reaches khe.ee at the next deploy here.
   the `<!-- page-meta -->` marker the title, description, self canonical,
   absolute hreflang (`x-default` Estonian), the redirect script, the Open
   Graph tags with `og:site_name` KHE and a share image per language
-  (`og-image-et.png`, `og-image.png`) and the JSON-LD. Check holds each pair
+  (`og-image-et.png`, `og-image.png`) or the page's own `picture`, and the
+  JSON-LD. Check holds each pair
   to it and the sitemap to exactly the indexed pages. The redirect script
   opens the other page when `?lang` or the stored language differs from the
   page's; khe-homelab's landing nginx and the edge fallback answer a
@@ -232,7 +233,7 @@ reaches khe.ee at the next deploy here.
   deploy check out into `.sources/`; a part published there reaches khe.ee at
   the next deploy here. `scripts/workshop-room.mjs` fills each page's four
   `khe:` markers with the family head and each page's share card (`pageShareCard`,
-  a part's with its own `card.jpg`, the index's with the KHE picture), the header
+  a part's with its own `card.jpg`, the index's with `share/workshop.jpg`), the header
   (`scripts/templates/workshop-header.html`), the footer and the consent
   script, and lists every page at the sitemap's `<!-- workshop -->`. The room
   has one page per language (`/workshop/...`, `/workshop/en/...`) rather than
@@ -414,6 +415,12 @@ reaches khe.ee at the next deploy here.
 - The landing and games pages, and their privacy pages, keep their copy in an
   inline `COPY` (the header and footer strings come from `site-locale.js`); check fails when a `data-i18n`, `data-i18n-html` or
   `data-i18n-aria` key of the source page is missing from its `et` or `en`.
+- `src/landing/share/` holds the pictures that chats show for a shared link,
+  one per box of the landing (`film/README.md`). `/ha/`, `/workshop/`,
+  `/architecture/` and `/agents/` use theirs here; `stories`, `study`,
+  `adventure` and `trips` are linked by the pages of khe-stories, khe-study,
+  khe-ai-adventure and khe-trips. Chat apps keep a picture by its URL, so a
+  changed one gets a new file name, there too; check wants all eight.
 - The favicon is `@khelias/ui`'s `mark.svg`, which the build copies to the
   landing's `/logo.svg` (a bump of the package changes it); the share images
   (`og-image.svg`) hold a hand copy of the block, redrawn when the package's
