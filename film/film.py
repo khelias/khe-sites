@@ -1,5 +1,6 @@
 """The landing's opening: the closed KHE cube comes apart into eight boxes that land on the page's grid.
-render.sh runs it: SHAPE OUT W H SAMPLES FIRST LAST STEP, where SHAPE is wide, tall or world:NAME (one box alone),
+render.sh runs it: SHAPE OUT W H SAMPLES FIRST LAST STEP, where SHAPE is wide, tall, world:NAME (one box alone)
+or share:NAME (inside one box, for the picture of a shared link),
 and OUT is a prefix under film/out/. A frame that is already there is not rendered again."""
 
 import json
@@ -19,7 +20,18 @@ from kit import *
 A = sys.argv[sys.argv.index("--") + 1 :]
 SHAPE, OUT = A[0], f"{OUT_DIR}/{A[1]}"
 WX, HY, SPP, F0, F1, ST = map(int, A[2:8])
-solo = SHAPE[6:] if SHAPE.startswith("world:") else None
+solo = SHAPE[6:] if SHAPE.startswith(("world:", "share:")) else None
+# a camera inside each box, wide enough to leave its red edge out: height, the height it looks at, distance, lens
+SHARE = {
+    "house": (-0.205, -0.185, 1.25, 31),
+    "workshop": (-0.175, -0.15, 1.15, 27.6),
+    "stories": (-0.175, -0.14, 1.15, 27.6),
+    "trips": (-0.185, -0.165, 1.24, 30.8),
+    "server": (-0.165, -0.165, 1.25, 31),
+    "agents": (-0.2, -0.18, 1.25, 31),
+    "study": (-0.175, -0.165, 1.1, 25.6),
+    "adventure": (-0.175, -0.175, 1.25, 31),
+}
 D2 = math.radians
 
 
@@ -150,7 +162,10 @@ for i, ((p, th), fn) in enumerate(cast):
             1,
         )
     fn(empty(E, (0, 0, -0.464)), wake[i])
-if solo:
+if SHAPE.startswith("share:"):
+    z, at, y, lens = SHARE[solo]
+    cam = dict(loc=lambda t: (0, -y, z), at=lambda t: (0, 0, at), lens=lens)
+elif solo:
     cam = dict(loc=lambda t: (0.35, -2.55, 0.42), at=lambda t: (0, 0, 0), lens=62)
 elif wide:
     k = lambda t: ss(t, T0 - 0.1, T1 + 0.25)

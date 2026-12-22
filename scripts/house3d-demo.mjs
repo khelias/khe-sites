@@ -2,7 +2,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runSourceBuild, SITE, SourceError } from './architecture-sources.mjs';
-import { pageShareCard } from './language-pages.mjs';
+import { pageShareCard, sharePicture } from './language-pages.mjs';
 
 const templates = join(dirname(fileURLToPath(import.meta.url)), 'templates');
 const header = join(templates, 'house3d-header.html');
@@ -28,7 +28,7 @@ export async function buildHouse3dDemo(haDir) {
   // Both pages are built in Estonian, so their share card is the Estonian one; the demo's points at
   // /ha/, the page a visitor shares. The demo is noindex without a canonical, which would carry
   // the noindex over to /ha/.
-  const share = pageShareCard(html, page, `${SITE}/ha/`, 'et');
+  const share = pageShareCard(html, page, `${SITE}/ha/`, 'et', sharePicture('house'));
   // The house view has no light theme yet, so the page and its header stay dark.
   await writeFile(page, html
     .replace(/<html\b/, '<html data-room="house" data-theme="dark"')

@@ -4,7 +4,7 @@ import { dirname, join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { replaceMarker, resolveSourceRoot, runSourceBuild, SITE, SourceError } from './architecture-sources.mjs';
 import { assetVersion, builtPages } from './asset-versions.mjs';
-import { pageShareCard, REDIRECT } from './language-pages.mjs';
+import { pageShareCard, REDIRECT, sharePicture } from './language-pages.mjs';
 import { localePath, PAGE_LINKS } from '../src/shared/site-locale.js';
 
 const header = join(dirname(fileURLToPath(import.meta.url)), 'templates', 'workshop-header.html');
@@ -33,11 +33,11 @@ function shell(markup, lang, share) {
 }
 
 // A part's page is shared with the part's own picture, versioned since chat apps keep a shared
-// picture by its URL; the index (no part) keeps the KHE card. khe-workshop's card.mjs takes
+// picture by its URL; the index (no part) has the room's. khe-workshop's card.mjs takes
 // every card at this size.
 async function partPicture(outputDir, path) {
   const part = path.replace(/^en\//, '');
-  if (!part) return undefined;
+  if (!part) return sharePicture('workshop');
   const card = `data/${part}card.jpg`;
   const file = join(outputDir, card);
   if (!existsSync(file)) throw new SourceError(`${file} was not built, so ${path} has no share picture.`);

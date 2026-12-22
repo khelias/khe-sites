@@ -1,8 +1,9 @@
 # The films of khe.ee
 
-The Blender scenes behind khe.ee's first six seconds and the rooms on
-`/agents/`. Nothing here is deployed; the results are in
-`src/landing/opening/` and `src/landing/agents/rooms/`. `kit.py` holds the
+The Blender scenes behind khe.ee's first six seconds, the pictures of its
+shared links and the rooms on `/agents/`. Nothing here is deployed; the results
+are in `src/landing/opening/`, `src/landing/share/` and
+`src/landing/agents/rooms/`. `kit.py` holds the
 helpers both share.
 
 It runs on a Mac with Blender 5.3 (another place: `BLENDER`) and an Apple font,
@@ -37,6 +38,13 @@ changed scene needs its frames in `film/out/` deleted first. The frames of
 the flight are rendered as four moments each, which `enc.py` averages into
 motion blur. Each run writes `spots-wide.json` or `spots-tall.json`: where the
 boxes land, for the links' `style` in `src/landing/index.html`.
+
+### The pictures of shared links
+
+The inside of a box, without its red edge, for the pages the box leads to:
+
+    film/render.sh share:trips share/trips- 1200 630 128 190 190 1
+    python film/share.py film/out/share/trips-0190.png
 
 ## The rooms on /agents/
 

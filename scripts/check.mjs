@@ -115,7 +115,7 @@ async function checkLanguagePages(landing, sitemap, sources) {
       if (redirect < 0 || redirect < lastAlternate || (firstStylesheet >= 0 && redirect > firstStylesheet)) fail('does not have the language redirect after its alternates and before its first stylesheet');
       if (metas(html, 'property', 'og:locale').join() !== { et: 'et_EE', en: 'en_US' }[locale]) fail(`has og:locale ${metas(html, 'property', 'og:locale')}`);
       const image = metas(html, 'property', 'og:image');
-      const imageName = locale === 'et' ? 'og-image-et.png' : 'og-image.png';
+      const imageName = page.picture ? `share/${page.picture}.jpg` : locale === 'et' ? 'og-image-et.png' : 'og-image.png';
       if (image.join() !== `${SITE}/${imageName}`) fail(`has og:image ${image}, expected ${SITE}/${imageName}`);
       if (!existsSync(join(landing, imageName))) fail(`shares ${imageName}, which was not built`);
       if (metas(html, 'name', 'twitter:card').join() !== 'summary_large_image') fail('is not twitter:card summary_large_image');
@@ -618,6 +618,13 @@ await runReportingSourceErrors(async () => {
   for (const marker of ['<iframe class="ha-frame__window" data-ha-demo', '/assets/site.css', '/assets/analytics-consent.js', '<link rel="canonical" href="https://khe.ee/ha/">', '<meta property="og:url" content="https://khe.ee/ha/">']) {
     if (!framePage.includes(marker)) throw new Error(`dist/landing/ha/index.html is missing ${marker}`);
   }
+  for (const [name, html] of [['ha', framePage], ['ha/demo', demoPage]]) {
+    if (!html.includes(`<meta property="og:image" content="${SITE}/share/house.jpg">`)) throw new Error(`dist/landing/${name}/index.html is not shared with the house's picture`);
+  }
+  // khe-stories, khe-study, khe-ai-adventure and khe-trips link these from their own pages.
+  for (const name of ['adventure', 'agents', 'house', 'server', 'stories', 'study', 'trips', 'workshop']) {
+    if (!existsSync(join(landing, 'share', `${name}.jpg`))) throw new Error(`dist/landing/share/${name}.jpg was not built`);
+  }
   if (demoPage.includes('rel="canonical"')) throw new Error('dist/landing/ha/demo/index.html has a canonical, which would carry its noindex over to /ha/');
   if ((framePage.match(/<iframe\b/g) || []).length !== 1 || !framePage.includes('frame.src = `demo/?')) throw new Error('dist/landing/ha/index.html does not have one window on demo/');
   if (framePage.includes('name="robots"')) throw new Error('dist/landing/ha/index.html is noindex; /ha/ is the page the sitemap lists');
@@ -646,7 +653,7 @@ await runReportingSourceErrors(async () => {
         if (!existsSync(join(landing, url))) throw new Error(`dist/landing${page}index.html links ${url}, which was not built`);
       }
       const card = `${WORKSHOP_BASE}data/${path}card.jpg`;
-      const picture = path ? `${SITE}${card}?v=${assetVersion(await readFile(join(landing, card)))}` : `${SITE}/${lang ? 'og-image.png' : 'og-image-et.png'}`;
+      const picture = path ? `${SITE}${card}?v=${assetVersion(await readFile(join(landing, card)))}` : `${SITE}/share/workshop.jpg`;
       for (const name of ['property="og:image"', 'name="twitter:image"']) {
         if (!html.includes(`<meta ${name} content="${picture}">`)) throw new Error(`dist/landing${page}index.html does not have ${name} ${picture}`);
       }
