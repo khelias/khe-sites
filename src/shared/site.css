@@ -59,8 +59,7 @@ a { color: var(--ink-2); }
 }
 
 /* The family label: small sans in sentence case. */
-.arch-kicker,
-.arch-tag {
+.arch-kicker {
   font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1.4;
@@ -481,7 +480,7 @@ a { color: var(--ink-2); }
 
 /* Architecture */
 /* An editorial document. Its --a-* names alias the family tokens, which follow the
-   system setting; the diagram keeps a few tokens of its own. The tokens live on the
+   system setting; a few tokens are the pages' own. The tokens live on the
    body so the page keeps its colours where :has() is missing. */
 body.architecture-page {
   --a-bg: var(--paper);
@@ -495,28 +494,22 @@ body.architecture-page {
   --a-accent: var(--room);
   --a-accent-ink: color-mix(in srgb, var(--room-text) 75%, var(--a-text));
   --a-accent-soft: color-mix(in srgb, var(--room) 10%, var(--a-bg));
-  --a-node: #8d918e;
   --a-proposed: var(--games);
   --a-code: var(--code-bg);
   --a-person: #9a4d00;
-  --a-machine: #44506b;
 }
 
-/* The diagram's own tokens; the rest follow the family. */
+/* The pages' own tokens; the rest follow the family. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) body.architecture-page {
-    --a-node: #5d6562;
     --a-proposed: #f2b84b;
     --a-person: #fbbf77;
-    --a-machine: #a5b4fc;
   }
 }
 
 :root[data-theme="dark"] body.architecture-page {
-  --a-node: #5d6562;
   --a-proposed: #f2b84b;
   --a-person: #fbbf77;
-  --a-machine: #a5b4fc;
 }
 
 body.architecture-page {
@@ -603,8 +596,7 @@ body.architecture-page {
   line-height: 1.25;
 }
 
-/* The family fact: the layers' numbers and times, a decision's ADR ids. */
-.arch-layers li > .arch-tag,
+/* The family fact: a decision's ADR ids. */
 .arch-pick__ids,
 .arch-decision__id {
   font-family: var(--a-mono);
@@ -617,44 +609,9 @@ body.architecture-page {
   color: var(--a-accent-ink);
 }
 
-.arch-tag {
-  color: var(--a-muted);
-}
-
-.arch h3.arch-tag {
-  color: var(--a-muted);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  line-height: 1.4;
-}
-
-.arch-section > h3 {
-  margin: 3.5rem 0 0.75rem;
-}
-
-.arch .arch-tag.arch-tag--buys {
-  color: var(--a-accent-ink);
-}
-
-.arch .arch-tag.arch-tag--costs {
-  color: var(--a-person);
-}
-
 .arch-prose {
   max-width: 40rem;
   margin-bottom: 1rem;
-}
-
-.arch-note {
-  max-width: 44rem;
-  margin-top: 1.25rem;
-  color: var(--a-muted);
-  font-size: 0.95rem;
-}
-
-/* A pointer to the next page: after a diagram's note, and at the end of the server page. */
-.arch-crosslink {
-  margin-top: 1.5rem;
 }
 
 .arch-onward {
@@ -672,10 +629,6 @@ body.architecture-page {
   max-width: 42rem;
   font-size: clamp(1.125rem, 1.8vw, 1.3rem);
   line-height: 1.5;
-}
-
-.arch-lead + .arch-lead {
-  margin-top: 0.75rem;
 }
 
 /* The in-page links: one quiet row under the hero, no numbers. */
@@ -711,149 +664,10 @@ body.architecture-page {
   scroll-margin-top: var(--below-header);
 }
 
-.arch-figure {
-  margin: 2.25rem 0 0;
-}
-
-.arch-svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.arch-svg--wide {
-  display: none;
-}
-
-.arch-svg--narrow {
-  max-width: 420px;
-  margin: 0 auto;
-}
-
-/* The wide layouts are up to 1192 units wide; on a narrower column they would
-   scale their 11px labels below 11px. */
-@media (min-width: 1240px) {
-  /* The diagram alone leaves the 1080 column, by 80px a side. */
-  .arch-figure {
-    margin-inline: -80px;
-  }
-
-  .arch-svg--wide {
-    display: block;
-  }
-
-  .arch-svg--narrow {
-    display: none;
-  }
-}
-
-/* Diagram labels and the /agents/ period are written once per language; html[lang] picks one. */
-html:not([lang="et"]) .arch-svg [lang="et"],
-html[lang="et"] .arch-svg [lang="en"],
+/* The /agents/ period is written once per language; html[lang] picks one. */
 html:not([lang="et"]) .arch-period [lang="et"],
 html[lang="et"] .arch-period [lang="en"] {
   display: none;
-}
-
-.arch-node rect {
-  fill: var(--a-surface);
-  stroke: var(--a-rule-strong);
-  stroke-width: 1;
-}
-
-.arch-node--external rect {
-  fill: var(--a-bg);
-  stroke-dasharray: 4 3;
-}
-
-.arch-node--focus rect {
-  stroke: var(--a-text);
-  stroke-width: 1.5;
-  stroke-dasharray: none;
-}
-
-.arch-node-label {
-  fill: var(--a-text);
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.arch-node-sub {
-  fill: var(--a-muted);
-  font-size: 12.5px;
-}
-
-.arch-node-tag,
-.arch-group-label {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-}
-
-.arch-node-tag {
-  fill: var(--a-muted);
-}
-
-.arch-node--owner-agent .arch-node-tag {
-  fill: var(--a-accent-ink);
-}
-
-.arch-node--owner-machine .arch-node-tag {
-  fill: var(--a-machine);
-}
-
-.arch-group-label {
-  fill: var(--a-muted);
-}
-
-.arch-boundary rect,
-.arch-boundary line {
-  fill: none;
-  stroke: var(--a-rule-strong);
-  stroke-width: 1;
-}
-
-.arch-boundary--band rect {
-  fill: var(--a-sunken);
-  stroke: none;
-}
-
-.arch-boundary--host rect {
-  fill: var(--a-accent-soft);
-  stroke: color-mix(in srgb, var(--a-accent) 35%, transparent);
-}
-
-.arch-boundary--host .arch-group-label {
-  fill: var(--a-accent-ink);
-}
-
-.arch-boundary--dashed rect {
-  stroke-dasharray: 5 4;
-}
-
-.arch-edge {
-  fill: none;
-  stroke: var(--a-node);
-  stroke-width: 1.5;
-  stroke-linejoin: round;
-}
-
-.arch-edge--dashed {
-  stroke-dasharray: 5 4;
-}
-
-.arch-arrow {
-  fill: var(--a-node);
-}
-
-.arch-edge-label {
-  fill: var(--a-text-2);
-  font-size: 12.5px;
-  paint-order: stroke;
-  stroke: var(--a-bg);
-  stroke-width: 5px;
-  stroke-linejoin: round;
 }
 
 .visually-hidden {
@@ -867,54 +681,6 @@ html[lang="et"] .arch-period [lang="en"] {
   clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
-}
-
-.arch-details {
-  margin-top: 2.5rem;
-  border-top: 1px solid var(--a-rule);
-  border-bottom: 1px solid var(--a-rule);
-}
-
-.arch-details summary {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem 0;
-  color: var(--a-text);
-  font-weight: 500;
-  list-style: none;
-  cursor: pointer;
-}
-
-.arch-details summary::-webkit-details-marker {
-  display: none;
-}
-
-.arch-details summary::after {
-  content: "+";
-  color: var(--a-muted);
-  font-family: var(--a-mono);
-}
-
-.arch-details[open] summary::after {
-  content: "\2212";
-}
-
-/* The repos and blocks behind the estate picture, in two equal columns. */
-.arch-blocks {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 clamp(1.5rem, 3vw, 2.5rem);
-  padding-bottom: 1.5rem;
-}
-
-.arch-block-group {
-  margin-top: 1.5rem;
-}
-
-.arch-details .arch-block-group h3 {
-  margin: 0 0 0.75rem;
-  font-size: 1.1rem;
 }
 
 /* The five decisions: each a row of two equal halves, the decision and its plus and minus. */
@@ -974,152 +740,6 @@ html[lang="et"] .arch-period [lang="en"] {
 .arch-pick__pair dd {
   font-size: 0.95rem;
   line-height: 1.55;
-}
-
-.arch-columns {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 3.5rem;
-  margin-top: 2.25rem;
-}
-
-.arch .arch-columns h3 {
-  margin-bottom: 1rem;
-}
-
-.arch .arch-columns h3 + * {
-  border-top: 1px solid var(--a-text);
-}
-
-.arch-layers,
-.arch-list {
-  list-style: none;
-}
-
-.arch-layers li {
-  display: grid;
-  grid-template-columns: 2rem minmax(0, 1fr) auto;
-  gap: 0.75rem;
-  padding: 0.9rem 0;
-  border-bottom: 1px solid var(--a-rule);
-}
-
-.arch-layers li > .arch-tag {
-  padding-top: 0.3rem;
-}
-
-.arch-layers li > .arch-tag:last-child {
-  color: var(--a-text);
-  text-align: right;
-}
-
-/* On a phone the value goes under its layer, so the description keeps the column. */
-@media (max-width: 479px) {
-  .arch-layers li {
-    grid-template-columns: 2rem minmax(0, 1fr);
-    row-gap: 0.25rem;
-  }
-
-  .arch-layers li > .arch-tag:last-child {
-    grid-column: 2;
-    padding-top: 0;
-    text-align: left;
-  }
-}
-
-.arch-layers strong,
-.arch-layers li > span:nth-child(2) > span {
-  display: block;
-}
-
-.arch-layers li > span:nth-child(2) > span,
-.arch-list span {
-  color: var(--a-muted);
-  font-size: 0.95rem;
-}
-
-.arch-list li {
-  padding: 0.9rem 0;
-  border-bottom: 1px solid var(--a-rule);
-}
-
-.arch .arch-columns h3:not(:first-child) {
-  margin-top: 2rem;
-}
-
-.arch .arch-columns h3 + .arch-next {
-  border-top: 0;
-}
-
-.arch-next {
-  padding-left: 1.25rem;
-  font-size: 0.95rem;
-}
-
-.arch-next li {
-  margin-bottom: 0.4rem;
-}
-
-.arch-next li::marker {
-  color: var(--a-muted);
-}
-
-.arch-block-group h3 {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.25rem 1rem;
-}
-
-.arch-block-group__repo {
-  font-size: 0.85rem;
-  font-weight: 400;
-  letter-spacing: 0;
-}
-
-.arch-rows {
-  list-style: none;
-  border-top: 1px solid var(--a-rule-strong);
-}
-
-.arch-row {
-  display: grid;
-  grid-template-columns: 13rem minmax(0, 1fr);
-  gap: 0.25rem 2rem;
-  padding: 1.1rem 0;
-  border-bottom: 1px solid var(--a-rule);
-}
-
-.arch-row h4 {
-  color: var(--a-text);
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.5;
-}
-
-.arch-row p {
-  font-size: 0.98rem;
-  line-height: 1.6;
-}
-
-.arch-row__meta {
-  margin-top: 0.3rem;
-  color: var(--a-muted);
-  font-size: 0.85rem;
-  overflow-wrap: anywhere;
-}
-
-.arch .arch-row__meta a {
-  color: var(--a-muted);
-}
-
-.arch-stacks {
-  color: var(--a-text-2);
-}
-
-.arch-private {
-  color: var(--a-muted);
-  font-style: italic;
 }
 
 .arch-table-wrap {
@@ -1629,6 +1249,354 @@ html:not([lang="et"]) .arch-lang-note {
   }
 }
 
+/* /architecture/: the room that can be broken, then the house taken apart (DESIGN.md "The server's
+   room"). The room runs edge to edge up to its own width; everything else keeps the column. */
+.server-top.arch {
+  padding-top: clamp(1.75rem, 4vw, 3.25rem);
+  padding-bottom: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.server-top.arch h1 {
+  text-wrap: balance;
+  max-width: none;
+  margin: 0 0 0.75rem;
+  font-size: clamp(2.125rem, 5.4vw, 4.125rem);
+  line-height: 1.04;
+}
+
+.server-rest.arch {
+  padding-top: 0;
+}
+
+.tries__stage {
+  position: relative;
+  display: grid;
+  max-width: 1500px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #0d3b35;
+}
+
+.tries__stage picture {
+  display: contents;
+}
+
+.tries__still,
+.tries__film {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2160 / 1161;
+  margin: 0;
+}
+
+.tries__end,
+.tries__film {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.tries__end[hidden] {
+  display: none;
+}
+
+:is(.tries__end, .tries__film).is-on {
+  opacity: 1;
+}
+
+.tries__spot {
+  position: absolute;
+  cursor: pointer;
+}
+
+.tries__spot--app {
+  inset: 43% 1.5% 41% 88%;
+}
+
+.tries__spot--power {
+  inset: 80% 71% 8% 25%;
+}
+
+.tries__below.arch {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.tries__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 1.25rem 0 0;
+  list-style: none;
+}
+
+.tries__list strong {
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.is-live .tries__list {
+  grid-template-columns: repeat(4, minmax(0, auto));
+  gap: 0 1.5rem;
+}
+
+.is-live .tries__list p,
+.tries:not(.is-live) :is(.tries__film, .tries__answer) {
+  display: none;
+}
+
+.tries__list button {
+  width: 100%;
+  height: 100%;
+  min-height: 3.25rem;
+  padding: 0.8rem 0;
+  border: 0;
+  border-top: 2px solid var(--a-rule-strong);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.tries__list button[aria-pressed="true"] {
+  border-color: var(--a-accent);
+}
+
+.tries__list button[aria-pressed="true"] strong,
+.tries__list button:active strong {
+  color: var(--room-text);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tries__list button:hover {
+    border-color: var(--a-accent);
+  }
+}
+
+.tries__list button:focus-visible {
+  outline: 2px solid var(--room-text);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Room for the longest answer, once there is one or it is about to come, so that what follows stays where it is. */
+.tries__answer {
+  max-width: 46rem;
+  min-height: 5.75rem;
+  margin: 0.6rem 0 0;
+  color: var(--a-text);
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.tries__answer:empty:not(.is-coming) {
+  min-height: 0;
+}
+
+@media (min-width: 1500px) {
+  .tries__stage {
+    border-radius: 12px;
+  }
+}
+
+.parts,
+.weak {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+.server-rest > * {
+  scroll-margin-top: var(--below-header);
+}
+
+.parts__stage {
+  position: relative;
+  margin-top: 1.5rem;
+}
+
+.parts__still {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.parts__names {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A name stands over its point, or under it, on a line when it is lifted clear of a neighbour. */
+.part {
+  --left: var(--wide-left);
+  --top: var(--wide-top);
+  --lift: var(--wide-lift);
+  --shift: 50%; /* how far along the name its point is */
+  --drop: calc(-100% - 5px - var(--lift));
+  position: absolute;
+  left: var(--left);
+  top: var(--top);
+  transform: translate(calc(-1 * var(--shift)), var(--drop));
+  color: var(--a-text);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.part--under {
+  --drop: calc(6px + var(--lift));
+}
+
+.part::after {
+  content: '';
+  position: absolute;
+  top: calc(100% + 2px);
+  left: var(--shift);
+  height: var(--lift);
+  border-left: 1px solid var(--a-muted);
+}
+
+.part--under::after {
+  top: auto;
+  bottom: calc(100% + 2px);
+}
+
+.floor {
+  position: absolute;
+  width: 23%;
+  margin: 0;
+  color: var(--a-text-2);
+  line-height: 1.45;
+}
+
+.floor strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.floor--cloud { top: 3.5%; left: 77%; }
+.floor--server { top: 68%; left: 77%; }
+.floor--disks { top: 87%; left: 77%; }
+
+.weak ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem 2.5rem;
+  margin: 1.5rem 0 0;
+  list-style: none;
+}
+
+.weak strong {
+  display: block;
+}
+
+.server-rest > .arch-prose {
+  margin-top: 3rem;
+}
+
+@media (max-width: 960px) {
+  .part {
+    font-size: 0.875rem;
+  }
+
+  .floor {
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+
+  .floor strong {
+    margin-bottom: 0.15rem;
+    font-size: 1.1875rem;
+  }
+
+  .floor--server { top: 66%; }
+
+  .part--watch {
+    --lift: 20px;
+  }
+}
+
+@media (max-width: 720px) {
+  .tries__still,
+  .tries__film {
+    aspect-ratio: 1170 / 1752;
+  }
+
+  .tries__spot--app {
+    inset: 79% 5% 6.5% 76%;
+  }
+
+  .tries__spot--power {
+    inset: 37% 45% 56% 48%;
+  }
+
+  .tries__list {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 0.75rem;
+  }
+
+  .is-live .tries__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1rem;
+  }
+
+  .tries__list strong {
+    font-size: 1.125rem;
+  }
+
+  .tries__answer {
+    min-height: 9.25rem;
+    font-size: 1.0625rem;
+  }
+
+  .parts__stage {
+    margin-inline: -16px;
+  }
+
+  .part {
+    --left: var(--tall-left);
+    --top: var(--tall-top);
+    --lift: var(--tall-lift);
+  }
+
+  /* At the picture's right edge, so the name hangs under the belt and ends near its point. */
+  .part--code {
+    --shift: 82%;
+    --drop: 8px;
+  }
+
+  .floor--cloud { top: 1.2%; left: 45%; width: 51%; }
+  .floor--server { top: 64.8%; left: 39%; width: 60%; }
+  .floor--disks { top: 84%; left: 15%; width: 80%; }
+
+  .weak ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 360px) {
+  .part {
+    font-size: 0.8125rem;
+  }
+
+  .part--watch {
+    --shift: 78%;
+  }
+
+  .floor {
+    font-size: 0.875rem;
+  }
+}
+
 /* /agents/: a red house of five rooms (DESIGN.md "The house"). A room keeps its picture's shape and
    grows when its text needs more, which stays in the empty part of the wall: the left of a wide
    room, the upper half of a tall one. */
@@ -1800,9 +1768,6 @@ html:not([lang="et"]) .arch-lang-note {
 }
 
 @media (max-width: 760px) {
-  .arch-columns,
-  .arch-row,
-  .arch-blocks,
   .arch-pick,
   .arch-history__list {
     grid-template-columns: minmax(0, 1fr);

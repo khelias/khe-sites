@@ -19,75 +19,200 @@
 
 <!-- site-header home=landing rooms theme -->
 
-<main class="arch">
-  <header class="arch-hero">
-    <div class="arch-hero__text">
-      <p class="arch-kicker" data-i18n="kicker"></p>
-      <h1 id="arch-title" data-i18n="headline"></h1>
-      <p class="arch-lead" data-i18n="lead"></p>
-      <p class="arch-lead" data-i18n-html="leadHow"></p>
-    </div>
+<main>
+  <header class="arch server-top">
+    <h1 data-i18n="serverHeadline"></h1>
+    <p class="arch-lead" data-i18n="serverLead"></p>
   </header>
 
-  <nav class="arch-nav" aria-label="On this page" data-i18n-aria="tocLabel">
-    <ol>
-      <li><a href="#estate"><span data-i18n="navEstate"></span></a></li>
-      <li><a href="#shipping"><span data-i18n="navShipping"></span></a></li>
-      <li><a href="#uptime"><span data-i18n="navUptime"></span></a></li>
-    </ol>
-  </nav>
-
-  <section class="arch-section" id="estate" aria-labelledby="estate-title">
-    <h2 id="estate-title" data-i18n="estateTitle"></h2>
-    <p class="arch-prose" data-i18n="estateIntro"></p>
-    <!-- view:estate -->
-    <details class="arch-details">
-      <summary data-i18n="blocksSummary"></summary>
-      <!-- blocks -->
-    </details>
-  </section>
-
-  <section class="arch-section" id="shipping" aria-labelledby="shipping-title">
-    <h2 id="shipping-title" data-i18n="shippingTitle"></h2>
-    <p class="arch-prose" data-i18n="shippingIntro"></p>
-    <!-- view:shipping -->
-    <p class="arch-note" data-i18n="shippingNote"></p>
-    <p class="arch-prose arch-crosslink" data-i18n-html="shippingBefore"></p>
-  </section>
-
-  <section class="arch-section" id="uptime" aria-labelledby="uptime-title">
-    <h2 id="uptime-title" data-i18n="uptimeTitle"></h2>
-    <div class="arch-columns">
-      <div>
-        <h3 class="arch-tag arch-tag--buys" data-i18n="layersLabel"></h3>
-        <ol class="arch-layers">
-          <li><span class="arch-tag">1</span><span><strong data-i18n="layer1Title"></strong><span data-i18n="layer1Desc"></span></span><span class="arch-tag" data-i18n="layer1Time"></span></li>
-          <li><span class="arch-tag">2</span><span><strong data-i18n="layer2Title"></strong><span data-i18n="layer2Desc"></span></span><span class="arch-tag" data-i18n="layer2Time"></span></li>
-          <li><span class="arch-tag">3</span><span><strong data-i18n="layer3Title"></strong><span data-i18n="layer3Desc"></span></span><span class="arch-tag" data-i18n="layer3Time"></span></li>
-          <li><span class="arch-tag">4</span><span><strong data-i18n="layer4Title"></strong><span data-i18n="layer4Desc"></span></span><span class="arch-tag" data-i18n="layer4Time"></span></li>
-          <li><span class="arch-tag">5</span><span><strong data-i18n="layer5Title"></strong><span data-i18n="layer5Desc"></span></span><span class="arch-tag" data-i18n="layer5Time"></span></li>
-          <li><span class="arch-tag">6</span><span><strong data-i18n="layer6Title"></strong><span data-i18n="layer6Desc"></span></span><span class="arch-tag" data-i18n="layer6Time"></span></li>
-        </ol>
-        <p class="arch-note" data-i18n="backupLine"></p>
-      </div>
-      <div>
-        <h3 class="arch-tag arch-tag--costs" data-i18n="weakLabel"></h3>
-        <ul class="arch-list">
-          <li><strong data-i18n="weak1Title"></strong> <span data-i18n="weak1Body"></span></li>
-          <li><strong data-i18n="weak2Title"></strong> <span data-i18n="weak2Body"></span></li>
-          <li><strong data-i18n="weak3Title"></strong> <span data-i18n="weak3Body"></span></li>
-        </ul>
-        <h3 class="arch-tag" data-i18n="nextLabel"></h3>
-        <ul class="arch-next">
-          <li data-i18n="next2"></li>
-          <li data-i18n-html="next3"></li>
-          <li data-i18n="next4"></li>
-        </ul>
-      </div>
+  <section class="tries" aria-labelledby="tries-title">
+    <h2 class="visually-hidden" id="tries-title" data-i18n="triesTitle"></h2>
+    <p class="visually-hidden" data-i18n="roomAlt"></p>
+    <div class="tries__stage">
+      <picture>
+        <source media="(max-width: 720px)" srcset="/architecture/server/rest-tall.webp" width="1170" height="1752">
+        <img class="tries__still" src="/architecture/server/rest-wide.webp" width="2160" height="1161" alt="" fetchpriority="high">
+      </picture>
+      <img class="tries__still tries__end" alt="" hidden>
+      <video class="tries__film" muted playsinline aria-hidden="true" tabindex="-1"></video>
+    </div>
+    <div class="arch tries__below">
+      <ul class="tries__list">
+        <li data-try="open"><strong data-i18n="tryOpen"></strong><p data-i18n="tryOpenAnswer"></p></li>
+        <li data-try="app"><strong data-i18n="tryApp"></strong><p data-i18n="tryAppAnswer"></p></li>
+        <li data-try="hang"><strong data-i18n="tryHang"></strong><p data-i18n="tryHangAnswer"></p></li>
+        <li data-try="power"><strong data-i18n="tryPower"></strong><p data-i18n="tryPowerAnswer"></p></li>
+      </ul>
+      <p class="tries__answer" aria-live="polite"></p>
     </div>
   </section>
+  <script>
+    // Inline, so the answers never flash before the buttons. Without it the room is at rest and all four
+    // answers are read under it. A film lies over the resting picture, from which each of them starts;
+    // one that ends elsewhere leaves its last picture there. With no film, the picture alone changes.
+    (() => {
+      // Each one's picture is the end of a film that stays there, or the middle of one that mends itself.
+      const TRIES = {
+        open: {
+          stays: true,
+          film: { wide: '/architecture/server/open-wide.mp4', tall: '/architecture/server/open-tall.mp4' },
+          picture: { wide: '/architecture/server/open-wide.webp', tall: '/architecture/server/open-tall.webp' },
+        },
+        app: { picture: { wide: '/architecture/server/app-wide.webp', tall: '/architecture/server/app-tall.webp' } },
+        hang: { picture: { wide: '/architecture/server/hang-wide.webp', tall: '/architecture/server/hang-tall.webp' } },
+        power: { picture: { wide: '/architecture/server/power-wide.webp', tall: '/architecture/server/power-tall.webp' } },
+      };
+      const PATIENCE = 4000; // ms without a moving picture
+      const FADE = 300; // ms, .tries__film and .tries__end
 
-  <p class="arch-prose arch-onward" data-i18n-html="onwardDecisions"></p>
+      const stage = document.querySelector('.tries__stage');
+      const film = stage.querySelector('.tries__film');
+      const end = stage.querySelector('.tries__end');
+      const answer = document.querySelector('.tries__answer');
+      const narrow = matchMedia('(max-width: 720px)');
+      const calm = matchMedia('(prefers-reduced-motion: reduce)');
+      const moves = () => !calm.matches && !navigator.connection?.saveData;
+      const shape = () => (narrow.matches ? 'tall' : 'wide');
+      const buttons = new Map();
+      let turn = 0; // the press that is showing; an older one's timers and events do nothing
+      let shown = null;
+      let timer;
+
+      stage.parentElement.classList.add('is-live');
+      for (const item of document.querySelectorAll('.tries__list > li')) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.setAttribute('aria-pressed', 'false');
+        const name = item.querySelector('strong');
+        name.replaceWith(button);
+        button.append(name);
+        button.addEventListener('click', () => play(item.dataset.try));
+        buttons.set(item.dataset.try, button);
+      }
+      // Two things in the picture are shortcuts to their buttons, for a pointer.
+      for (const key of ['app', 'power']) {
+        const spot = document.createElement('span');
+        spot.className = `tries__spot tries__spot--${key}`;
+        spot.addEventListener('click', () => play(key));
+        stage.append(spot);
+      }
+
+      const later = (then, ms) => {
+        clearTimeout(timer);
+        const mine = turn;
+        timer = setTimeout(() => mine === turn && then(), ms);
+      };
+      const uncover = () => {
+        film.classList.remove('is-on');
+        film.pause();
+      };
+      const drop = () => {
+        uncover();
+        film.removeAttribute('src'); // or it goes on downloading
+        film.load();
+      };
+
+      function showPicture(key) {
+        const mine = turn;
+        const picture = TRIES[key].picture[shape()];
+        if (end.getAttribute('src') !== picture) end.src = picture;
+        end.hidden = false;
+        end.decode().catch(() => {}).then(() => {
+          if (mine !== turn) return;
+          end.classList.add('is-on');
+          later(film.ended ? uncover : drop, FADE);
+        });
+      }
+
+      function play(key) {
+        turn += 1;
+        const mine = turn;
+        shown = key;
+        for (const [name, button] of buttons) button.setAttribute('aria-pressed', String(name === key));
+        answer.textContent = buttons.get(key).nextElementSibling.textContent;
+        // back to the resting picture first, from whatever is on it
+        const covered = film.classList.contains('is-on') || end.classList.contains('is-on');
+        uncover();
+        end.classList.remove('is-on');
+        const movie = moves() && TRIES[key].film?.[shape()];
+        later(() => {
+          if (!movie) {
+            drop();
+            showPicture(key);
+            return;
+          }
+          const giveUp = () => {
+            if (mine !== turn) return;
+            film.onplaying = null;
+            if (!film.classList.contains('is-on')) drop();
+            showPicture(key);
+          };
+          film.onplaying = () => {
+            if (mine !== turn) return;
+            clearTimeout(timer);
+            film.classList.add('is-on');
+            if (TRIES[key].stays) end.src = TRIES[key].picture[shape()]; // here before the film ends
+          };
+          film.onwaiting = () => mine === turn && later(giveUp, PATIENCE);
+          film.onerror = giveUp;
+          film.onended = () => {
+            if (mine !== turn) return;
+            if (TRIES[key].stays) showPicture(key);
+            else uncover();
+          };
+          later(giveUp, PATIENCE);
+          if (film.getAttribute('src') === movie) film.currentTime = 0;
+          else film.src = movie;
+          film.play().catch((error) => error.name !== 'AbortError' && giveUp());
+        }, covered && !calm.matches ? FADE : 0);
+      }
+
+      narrow.addEventListener('change', () => {
+        if (!shown) return;
+        turn += 1;
+        clearTimeout(timer);
+        uncover();
+        showPicture(shown);
+      });
+
+      // A page opens by itself once, when the visitor reaches the room, but not on Back.
+      const cameBack = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+      if (cameBack || !moves() || !('IntersectionObserver' in window)) return;
+      answer.classList.add('is-coming');
+      const reached = new IntersectionObserver((entries) => {
+        const { intersectionRect, boundingClientRect } = entries.at(-1);
+        if (!shown && intersectionRect.height < 0.6 * Math.min(boundingClientRect.height, innerHeight)) return;
+        reached.disconnect();
+        const still = stage.querySelector('.tries__still');
+        still.decode().catch(() => {}).then(() => shown || play('open'));
+      }, { threshold: Array.from({ length: 21 }, (_, step) => step / 20) });
+      reached.observe(stage);
+    })();
+  </script>
+
+  <div class="arch server-rest">
+    <section class="parts" id="estate" aria-labelledby="parts-title">
+      <h2 id="parts-title" data-i18n="partsTitle"></h2>
+      <p class="visually-hidden" data-i18n="partsAlt"></p>
+      <div class="parts__stage">
+        <picture>
+          <source media="(max-width: 720px)" srcset="/architecture/server/house-tall.webp" width="1170" height="2970">
+          <img class="parts__still" src="/architecture/server/house-wide.webp" width="2160" height="1719" alt="" loading="lazy">
+        </picture>
+        <!-- parts -->
+      </div>
+    </section>
+    <section class="weak" id="uptime" aria-labelledby="weak-title">
+      <h2 id="weak-title" data-i18n="weakTitle"></h2>
+      <ul>
+        <li><strong data-i18n="weak1Title"></strong> <span data-i18n="weak1Body"></span></li>
+        <li><strong data-i18n="weak2Title"></strong> <span data-i18n="weak2Body"></span></li>
+        <li><strong data-i18n="weak3Title"></strong> <span data-i18n="weak3Body"></span></li>
+      </ul>
+    </section>
+
+    <p class="arch-prose" id="shipping" data-i18n-html="onward"></p>
+  </div>
 </main>
 
 <!-- site-footer -->

@@ -1,10 +1,10 @@
 # The films of khe.ee
 
 The Blender scenes behind khe.ee's first six seconds, the pictures of its
-shared links and the rooms on `/agents/`. Nothing here is deployed; the results
-are in `src/landing/opening/`, `src/landing/share/` and
-`src/landing/agents/rooms/`. `kit.py` holds the
-helpers both share.
+shared links, the rooms on `/agents/` and the server's room on
+`/architecture/`. Nothing here is deployed; the results are in
+`src/landing/opening/`, `src/landing/share/`, `src/landing/agents/rooms/` and
+`src/landing/architecture/server/`. `kit.py` holds the helpers they share.
 
 It runs on a Mac with Blender 5.3 (another place: `BLENDER`) and an Apple font,
 beside checkouts of khe-house3d (the demo house) and khe-workshop (the printed
@@ -63,3 +63,32 @@ the scene below. A room's last frame is its still, rendered again larger.
 
 A new wall colour changes
 `--wall` in `site.css` too, which shows until the picture is there.
+
+## The server's room on /architecture/
+
+`server.py` models the room, whose four films `open`, `app`, `hang` and `power`
+start from the same picture, and the `house` that comes apart. It has the eight
+boxes of `worlds.py`, so it needs the demo house too (`film/house.sh`). An
+answer's picture is its film's last frame, or for `app` and `hang`, which end
+as they began, one from the middle.
+
+    film/render.sh server:power look/power- 576 310 16 0 999 10    # a look
+
+    film/render.sh server:open server/big/rest-wide- 2160 1161 72 0 0 1
+    film/render.sh server:open server/big/open-wide- 2160 1161 72 999 999 1
+    film/render.sh server:app server/big/app-wide- 2160 1161 72 36 36 1
+    film/render.sh server:hang server/big/hang-wide- 2160 1161 72 50 50 1
+    film/render.sh server:power server/big/power-wide- 2160 1161 72 999 999 1
+    film/render.sh server:house server/big/house-wide- 2160 1719 72 999 999 1
+
+    film/render.sh server:power server/power-wide/ 1440 774 40 0 999 1
+    film/render.sh server:house server/house-wide/ 1440 1146 48 0 999 1
+
+The tall ones are 1170 by 1752 and 780 by 1168, the house 1170 by 2970 and 780
+by 1980.
+
+    python film/enc_server.py rest open app hang power house    # the pictures
+    python film/enc_server.py film:power                        # and a film
+
+The house's render writes `names-wide.json` and `names-tall.json`, where its
+parts' names go on the page.

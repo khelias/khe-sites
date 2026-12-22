@@ -5,7 +5,7 @@ import { dirname, join, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { AGENT_LOOP_SHAPE, checkDecisions, loadSources, parseAgentLoop, parseDecision, runReportingSourceErrors, SITE, SourceError } from './architecture-sources.mjs';
 import { adrLinkRewriter, MarkdownError, renderInlineMarkdown, renderMarkdown } from './markdown.mjs';
-import { views } from './architecture-model.mjs';
+import { resilienceAnswers } from './architecture-model.mjs';
 import { ARCHITECTURE_PAGES, modelMismatches } from './render-architecture.mjs';
 import { WORKSHOP_BASE, workshopRoot } from './workshop-room.mjs';
 import { LANGUAGE_PAGES, pageFile, pageUrl, REDIRECT } from './language-pages.mjs';
@@ -477,20 +477,6 @@ await runReportingSourceErrors(async () => {
     execFileSync(process.execPath, ['--check', join(root, script)], { stdio: 'inherit' });
   }
 
-  for (const view of views) {
-    const [wide, narrow] = ['wide', 'narrow'].map((name) => view.layouts[name]);
-    const wideIds = Object.keys(wide.nodes).sort().join(' ');
-    const narrowIds = Object.keys(narrow.nodes).sort().join(' ');
-    if (wideIds !== narrowIds) throw new Error(`Diagram ${view.id}: the wide layout names ${wideIds}, the narrow one ${narrowIds}`);
-    for (const [name, layout] of Object.entries(view.layouts)) {
-      for (const [id, [x, y, w, h]] of Object.entries(layout.nodes)) {
-        if (x < 0 || y < 0 || x + w > layout.width || y + h > layout.height) {
-          throw new Error(`Diagram ${view.id} (${name}): ${id} at [${x}, ${y}, ${w}, ${h}] leaves the ${layout.width}x${layout.height} layout`);
-        }
-      }
-    }
-  }
-
   const css = await readFile(join(root, 'src/shared/site.css'), 'utf8');
   const archCss = css.slice(css.indexOf('/* Architecture */'), css.indexOf('/* End architecture */'));
   if (!archCss || css.indexOf('/* End architecture */') < 0) throw new Error('site.css has no Architecture section markers');
@@ -532,28 +518,13 @@ await runReportingSourceErrors(async () => {
       }
     }
   }
-  // Each page, in both languages, draws two SVGs and a text list per view whose `page` it is, and
-  // no other diagram.
   for (const prefix of ['', 'en/']) {
     const filled = {};
     for (const { page, path: sourcePath } of ARCHITECTURE_PAGES) {
       const path = `${prefix}${sourcePath}`;
       const html = await readFile(join(landing, path), 'utf8');
       filled[page] = html;
-      const pageViews = views.filter((view) => view.page === page);
-      const svgCount = (html.match(/<svg class="arch-svg\b/g) || []).length;
-      if (svgCount !== 2 * pageViews.length) throw new Error(`dist/landing/${path} has ${svgCount} diagram <svg>, expected ${2 * pageViews.length}`);
       if (html.includes('<!--')) throw new Error(`dist/landing/${path} still has an unfilled placeholder`);
-      for (const view of pageViews) {
-        const start = html.indexOf(`<figure class="arch-figure" data-view="${view.id}"`);
-        const figure = start < 0 ? '' : html.slice(start, html.indexOf('</figure>', start));
-        const textStart = figure.indexOf('class="visually-hidden"');
-        const text = textStart < 0 ? '' : figure.slice(textStart);
-        if (!text) throw new Error(`dist/landing/${path} has no text list for the ${view.id} diagram`);
-        for (const edge of view.layouts.narrow.edges) {
-          if (!text.includes(`data-edge="${edge.from}:${edge.to}"`)) throw new Error(`The ${view.id} text list lacks the edge ${edge.from} -> ${edge.to}`);
-        }
-      }
     }
     // /agents/ shows the snapshot's numbers (every page's empty-element check above covers
     // data-metric) and the house's five rooms, each a still with a film and its first picture in both shapes.
@@ -566,13 +537,24 @@ await runReportingSourceErrors(async () => {
       const files = new Set([...room.matchAll(ASSET_REFERENCE)].map(([, path]) => path.replace(/.*-(?=(wide|tall))/, '')));
       if (files.size !== 6) throw new Error(`a room in dist/landing/${prefix}agents/index.html names ${[...files].join(', ')}, expected a still, a film and a first picture in both shapes`);
     }
+    // /architecture/: the four answers, the pictures of each in both shapes (a film is optional, the
+    // picture it falls back to is not), the room at rest and the house with a name on every part.
     const mainPage = filled.architecture;
-    const uptime = mainPage.slice(mainPage.indexOf('id="uptime"'), mainPage.indexOf('</section>', mainPage.indexOf('id="uptime"')));
-    const layerList = uptime.match(/<ol class="arch-layers">([\s\S]*?)<\/ol>/);
-    const layerRows = layerList ? (layerList[1].match(/<li\b/g) || []).length : 0;
-    const homelabLayers = sources.homelab.resilienceLayers.length;
-    if (layerRows !== homelabLayers) {
-      throw new Error(`#uptime lists ${layerRows} resilience layers, khe-homelab's ARCHITECTURE.md has ${homelabLayers}`);
+    const tries = [...mainPage.matchAll(/<li data-try="(\w+)">/g)].map((match) => match[1]);
+    const told = new Set(Object.values(resilienceAnswers).filter(Boolean));
+    for (const answer of told) if (!tries.includes(answer)) throw new Error(`a resilience layer is told by the answer ${answer}, which dist/landing/${prefix}architecture/index.html lacks`);
+    const serverFiles = new Set([...mainPage.matchAll(ASSET_REFERENCE)].map(([, file]) => file).filter((file) => file.startsWith('/architecture/server/')).map((file) => file.slice('/architecture/server/'.length)));
+    for (const name of [...tries, 'rest', 'house']) {
+      for (const shape of ['wide', 'tall']) {
+        if (!serverFiles.has(`${name}-${shape}.webp`)) throw new Error(`dist/landing/${prefix}architecture/index.html does not name /architecture/server/${name}-${shape}.webp`);
+      }
+    }
+    for (const file of serverFiles) {
+      const other = file.replace(/-(wide|tall)/, (match, shape) => `-${shape === 'wide' ? 'tall' : 'wide'}`);
+      if (!serverFiles.has(other)) throw new Error(`dist/landing/${prefix}architecture/index.html names ${file} but not ${other}`);
+    }
+    for (const file of await readdir(join(landing, 'architecture', 'server'))) {
+      if (!serverFiles.has(file)) throw new Error(`dist/landing/architecture/server/${file} is on no page`);
     }
     // The register lives on /architecture/decisions/ at id="decisions", where the ADR pages and the
     // key decisions' last cell link it.
@@ -742,7 +724,7 @@ await runReportingSourceErrors(async () => {
         throw new Error(`dist/landing/${page} is not data-theme="dark"; the house view has no light theme`);
       }
       // The stamper sees only a URL written whole, so a film's name put together in script would be cached unstamped.
-      if (/\/(?:opening|rooms)\/(?![\w-]+\.\w+\?v=\w+["'])/.test(html)) throw new Error(`dist/${site}/${page} names a film or its picture without ?v=; write its whole URL`);
+      if (/\/(?:opening|rooms|architecture\/server)\/(?![\w-]+\.\w+\?v=\w+["'])/.test(html)) throw new Error(`dist/${site}/${page} names a film or its picture without ?v=; write its whole URL`);
       for (const [reference, path, version] of html.matchAll(ASSET_REFERENCE)) {
         if (!versions.has(path)) {
           const asset = join(siteDist, path);

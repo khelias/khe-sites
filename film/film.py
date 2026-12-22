@@ -9,7 +9,6 @@ import os
 import sys
 import time
 
-import bmesh
 import bpy
 from mathutils import Matrix, Vector
 
@@ -33,60 +32,6 @@ SHARE = {
     "adventure": (-0.175, -0.175, 1.25, 31),
 }
 D2 = math.radians
-
-
-SH = lettered()
-INN = mat("2a1216", 0.7)
-
-
-def shell(par, p, th):
-    """an open-front box; its outer faces carry their part of the letters, by where they sit in the closed cube"""
-    a, b = 0.496, 0.464
-    M = Matrix.Rotation(th, 3, "Z")
-    bm = bmesh.new()
-    uvl = bm.loops.layers.uv.new("UV")
-    V = lambda x, y, z: bm.verts.new((x, y, z))
-    o = {}
-    i = {}
-    for x in (-1, 1):
-        for y in (-1, 1):
-            for z in (-1, 1):
-                o[x, y, z] = V(x * a, y * a, z * a)
-                i[x, y, z] = V(x * b, -a if y < 0 else b, z * b)
-    quads = [
-        ((-1, 1, -1), (-1, 1, 1), (1, 1, 1), (1, 1, -1)),
-        ((-1, -1, -1), (-1, -1, 1), (-1, 1, 1), (-1, 1, -1)),
-        ((1, 1, -1), (1, 1, 1), (1, -1, 1), (1, -1, -1)),
-        ((-1, -1, 1), (1, -1, 1), (1, 1, 1), (-1, 1, 1)),
-        ((-1, 1, -1), (1, 1, -1), (1, -1, -1), (-1, -1, -1)),
-    ]
-    for q in quads:
-        f = bm.faces.new([o[k] for k in q])
-        f.normal_update()
-        c = M @ f.calc_center_median() + p
-        n = M @ f.normal
-        for l in f.loops:
-            w = M @ l.vert.co + p
-            g = None
-            if n.z > 0.9 and c.z > 0.9:
-                g = ((w.x + 1) / 2, (1 - w.y) / 2, 0)
-            elif n.x < -0.9 and c.x < -0.9:
-                g = ((1 - w.y) / 2, (1 - w.z) / 2, 1)
-            elif n.y < -0.9 and c.y < -0.9:
-                g = ((w.x + 1) / 2, (1 - w.z) / 2, 2)
-            l[uvl].uv = ((g[0] + g[2]) / 3, 1 - g[1]) if g else (-1, -1)
-        f = bm.faces.new([i[k] for k in reversed(q)])
-        f.material_index = 1
-        for l in f.loops:
-            l[uvl].uv = (-1, -1)
-    fr = [(-1, -1, -1), (1, -1, -1), (1, -1, 1), (-1, -1, 1)]
-    for k in range(4):
-        f = bm.faces.new((o[fr[k]], o[fr[(k + 1) % 4]], i[fr[(k + 1) % 4]], i[fr[k]]))
-        for l in f.loops:
-            l[uvl].uv = (-1, -1)
-    ob = fin(bm, SH, "shell", par, (0, 0, 0), (0, 0, 0), bevel=0.016, seg=4)
-    ob.data.materials.append(INN)
-    return ob
 
 
 # which small cube holds which world: its place in the closed cube, the turn that hides its opening inside
@@ -127,7 +72,7 @@ for i, ((p, th), fn) in enumerate(cast):
     p = Vector(p)
     th = D2(th)
     E = empty(root)
-    shell(E, p, th)
+    worlds.shell(E, p, th)
     q, yw = spot(i)
     a0 = C0 + th
     a0 = (a0 + math.pi) % (2 * math.pi) - math.pi
