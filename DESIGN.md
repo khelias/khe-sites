@@ -163,7 +163,8 @@ light `paper`), so its text keeps the darker `trips-text`.
 The frontmatter holds the light theme. Dark values live only in the CSS, and
 the consent banner (`src/shared/analytics-consent.js`) carries its own copy of
 the four it uses in both themes, so it renders on the game pages too. The
-`obsidian` tokens are the showcase band's: dark in both themes, so
+`obsidian` tokens are the showcase band's, used by the workshop's room
+(khe-workshop) and no page here: dark in both themes, so
 `obsidian-ink` and `obsidian-muted` keep one value.
 
 | Token | Light | Dark | Use |
@@ -329,7 +330,8 @@ side from 1240px up, the landing's stage, which fills the window ("The
 opening"), and `/ha/`, whose demo window is the screen less 40px a
 side (24px below 1100px) and fills the height under its title, so the
 dashboard keeps its widest layout; below 736px the title is hidden and the
-window runs edge to edge under the header. The header height is
+window runs edge to edge under the header; the house on `/agents/` stands
+10px outside the column a side ("The house"). The header height is
 `@khelias/ui`'s own (4.25rem + 1px, 5rem + 1px from 1024px, plus the top
 safe-area inset). No page scrolls sideways at 320px.
 
@@ -358,6 +360,21 @@ A world is modelled for its project, never a screenshot of the page and never
 anything of the real house or family: the house is the demo house, the parts in
 the workshop are published ones. A project past the eighth gets its own still
 in a row under the stage and is not in the film; from about twelve, group them.
+
+### The house
+
+`/agents/` is a red house cut open, five rooms tall, and the rooms tell how a
+change is made: the drawing of what is wanted, the plan, the building, the
+check and the finished KHE cube. The rooms are Blender scenes from the
+landing's world; their text is HTML in the empty part of the wall, the left of
+a wide room and, from 720px down, the upper half of a tall one. A room keeps
+its picture's shape and grows when its text needs more. The walls keep their
+colours in both themes, each with a text colour of its own.
+
+A room has a title and one short paragraph, no step number, icon or legend.
+The numbers stand inside the sentences, from the agent loop's snapshot, and
+each sentence stays true at any count. The process is shown in general, never
+as one task's story.
 
 ### Decisions page and ADR pages
 
@@ -388,8 +405,8 @@ set with `position: relative` and `padding-left` on the item.
 Flat. The header is opaque `paper` with no rule under it, no blur and no
 shadow, so its contrast never depends on what scrolls under it. Sections and
 rows are separated by space and a `rule` or `rule-strong` hairline; depth
-comes from the obsidian band, where `/agents/` sets its numbers, and on the
-landing from the boxes' own rendered light, not from shadow.
+comes from the rendered light of the landing's boxes and the rooms on
+`/agents/`, not from shadow.
 The exceptions float over the page on `surface` with a `rule-strong` edge
 and a soft shadow: the rooms list, and the consent banner, a pill at the
 bottom centre with its question and two equal buttons.
@@ -406,6 +423,11 @@ opening except Back. Any tap, scroll or key ends it, and until the names show
 the tap does nothing else. It lies over the still it ends in, so with
 reduced motion, a data saver, no script, or no moving picture for 4 seconds the
 page is simply the still.
+
+A room on `/agents/` moves once, for about four seconds, when most of it
+shows, and then stays its still. Nothing waits for it: the page scrolls and
+the text reads as usual. The same exceptions leave the still, and the films
+load only as their rooms near.
 
 ## Focus
 

@@ -6,8 +6,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-import imageio_ffmpeg as f
 import numpy as np
+from encode import command
 from PIL import Image
 
 HERE = Path(__file__).resolve().parent
@@ -33,46 +33,8 @@ W, H = load(fs[0]).size
 B = {"dark": (15, 15, 16), "light": (245, 245, 241)}
 P = {}
 for n in B:
-    P[n] = subprocess.Popen(
-        [
-            f.get_ffmpeg_exe(),
-            "-y",
-            "-loglevel",
-            "error",
-            "-f",
-            "rawvideo",
-            "-pix_fmt",
-            "rgb24",
-            "-s",
-            f"{W}x{H}",
-            "-r",
-            "30",
-            "-i",
-            "-",
-            "-vf",
-            "scale=in_range=pc:out_range=tv:out_color_matrix=bt709",
-            "-pix_fmt",
-            "yuv420p",
-            "-colorspace",
-            "bt709",
-            "-color_primaries",
-            "bt709",
-            "-color_trc",
-            "iec61966-2-1",
-            "-color_range",
-            "tv",
-            "-movflags",
-            "+faststart",
-            "-preset",
-            "slow",
-            "-crf",
-            "23",
-            "-g",
-            "250",
-            f"{out}{shape}-{n}.mp4",
-        ],
-        stdin=subprocess.PIPE,
-    )
+    raw = ["-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "30", "-i", "-"]
+    P[n] = subprocess.Popen(command(raw, f"{out}{shape}-{n}.mp4", 23), stdin=subprocess.PIPE)
 for i, p in enumerate(fs):
     x = load(p)
     for n, c in B.items():
