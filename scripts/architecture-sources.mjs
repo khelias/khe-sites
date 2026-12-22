@@ -322,17 +322,6 @@ export function resilienceLayerTitles(doc) {
   });
 }
 
-function byCategory(servicesRoot, composeFiles) {
-  return composeFiles.reduce((acc, file) => {
-    const parts = relative(servicesRoot, file).split(sep);
-    const category = parts[0] || 'other';
-    const stack = parts[1] || 'unknown';
-    if (!acc[category]) acc[category] = [];
-    if (!acc[category].includes(stack)) acc[category].push(stack);
-    return acc;
-  }, {});
-}
-
 export async function loadHomelab(homelabRoot) {
   const servicesRoot = join(homelabRoot, 'services');
   if (!existsSync(servicesRoot)) {
@@ -342,7 +331,7 @@ export async function loadHomelab(homelabRoot) {
   const architecture = await readSource(join(homelabRoot, 'ARCHITECTURE.md'), 'HOMELAB_ROOT');
   return {
     composeFiles: composeFiles.length,
-    groups: byCategory(servicesRoot, composeFiles),
+    groups: [...new Set(composeFiles.map((file) => relative(servicesRoot, file).split(sep)[0]))],
     resilienceLayers: resilienceLayerTitles(architecture),
   };
 }

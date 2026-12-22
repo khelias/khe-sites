@@ -1,170 +1,44 @@
-// The architecture page's diagrams as code. Elements carry either a literal
-// `name` (repo names are not translated) or a `label` key into
-// src/landing/architecture/copy.js; `sub` is the smaller line under it and
-// `tag` the mono line above it. `repo` and `groups` tie an element to
-// khe-architecture ESTATE.md and the khe-homelab service groups; check.mjs
-// fails when the two sides disagree. The repo elements appear in no view: they
-// feed the building-block rows under the estate diagram.
+// What the build and the check know of the home server page and the decisions page.
 
-export const elements = {
-  people: { kind: 'boundary', label: 'groupPeople', style: 'band' },
-  host: { kind: 'boundary', label: 'groupHost', style: 'host', repo: 'khe-homelab' },
-  outside: { kind: 'boundary', label: 'groupOutside', style: 'dashed' },
-  household: { kind: 'person', label: 'elHousehold', sub: 'elHouseholdSub' },
-  visitors: { kind: 'person', label: 'elVisitors', sub: 'elVisitorsSub' },
-  guests: { kind: 'person', label: 'elGuests', sub: 'elGuestsSub' },
-  cloudflare: { kind: 'external', label: 'elCloudflare', sub: 'elCloudflareSub' },
-  edge: { kind: 'platform', label: 'elEdge', sub: 'elEdgeSub', groups: ['core'] },
-  runtime: { kind: 'platform', label: 'elRuntime', sub: 'elRuntimeSub', groups: ['apps'] },
-  family: { kind: 'platform', label: 'elFamily', sub: 'elFamilySub', groups: ['media'] },
-  observability: { kind: 'platform', label: 'elObservability', sub: 'elObservabilitySub', groups: ['observability'] },
-  backup: { kind: 'platform', label: 'elBackup', sub: 'elBackupSub' },
-  runner: { kind: 'platform', label: 'elRunner', sub: 'elRunnerSub' },
-  house: { kind: 'platform', label: 'elHouse', sub: 'elHouseSub', groups: ['home'] },
-  agentVm: { kind: 'platform', label: 'elAgentVm', sub: 'elAgentVmSub' },
-  github: { kind: 'external', label: 'elGithub', sub: 'elGithubSub' },
-  r2: { kind: 'external', label: 'elR2', sub: 'elR2Sub' },
-  telegram: { kind: 'external', label: 'elTelegram', sub: 'elTelegramSub' },
-  aiApis: { kind: 'external', label: 'elAiApis', sub: 'elAiApisSub' },
-
-  'khe-study': { kind: 'product', name: 'khe-study', repo: 'khe-study' },
-  'khe-ai-adventure': { kind: 'product', name: 'khe-ai-adventure', repo: 'khe-ai-adventure' },
-  'khe-trips': { kind: 'product', name: 'khe-trips', repo: 'khe-trips' },
-  'khe-albums': { kind: 'product', name: 'khe-albums', repo: 'khe-albums' },
-  'khe-bunny-tales': { kind: 'product', name: 'khe-bunny-tales', repo: 'khe-bunny-tales' },
-  'khe-stories': { kind: 'product', name: 'khe-stories', repo: 'khe-stories' },
-  'khe-deals': { kind: 'product', name: 'khe-deals', repo: 'khe-deals' },
-  'khe-deals-watches': { kind: 'repo', name: 'khe-deals-watches', repo: 'khe-deals-watches' },
-  'khe-sites': { kind: 'product', name: 'khe-sites', repo: 'khe-sites' },
-  'khe-ui': { kind: 'repo', name: 'khe-ui', repo: 'khe-ui' },
-  'khe-workspace': { kind: 'repo', name: 'khe-workspace', repo: 'khe-workspace' },
-  'khe-architecture': { kind: 'repo', name: 'khe-architecture', repo: 'khe-architecture' },
-  'khe-meta': { kind: 'repo', name: 'khe-meta', repo: 'khe-meta' },
-  khelias: { kind: 'repo', name: 'khelias', repo: 'khelias' },
-  'khelias-github': { kind: 'repo', name: '.github', repo: '.github' },
-  'ha-estfeed': { kind: 'repo', name: 'ha-estfeed', repo: 'ha-estfeed' },
-  'khe-home-assistant': { kind: 'repo', name: 'khe-home-assistant', repo: 'khe-home-assistant' },
-  'khe-workshop': { kind: 'repo', name: 'khe-workshop', repo: 'khe-workshop' },
-  'khe-workshop-data': { kind: 'repo', name: 'khe-workshop-data', repo: 'khe-workshop-data' },
-  'khe-house3d': { kind: 'repo', name: 'khe-house3d', repo: 'khe-house3d' },
-  'khe-makett': { kind: 'repo', name: 'khe-makett', repo: 'khe-makett' },
-  'khe-kavand': { kind: 'repo', name: 'khe-kavand', repo: 'khe-kavand' },
-
-  fromPush: { kind: 'boundary', label: 'groupFromPush', style: 'rule' },
-  push: { kind: 'step', owner: 'agent', tag: 'tagAgent', label: 'elPush', sub: 'elPushSub' },
-  ci: { kind: 'step', owner: 'machine', tag: 'tagCi', label: 'elCi', sub: 'elCiSub' },
-  ghcr: { kind: 'step', owner: 'machine', tag: 'tagRegistry', label: 'elGhcr', sub: 'elGhcrSub' },
-  pinPr: { kind: 'step', owner: 'machine', tag: 'tagHomelab', label: 'elPinPr', sub: 'elPinPrSub' },
-  deploy: { kind: 'step', owner: 'machine', tag: 'tagVm', label: 'elDeploy', sub: 'elDeploySub' },
+// The parts of the house on /architecture/, in reading order: each one's copy key, and how its
+// name stands off the point the render gives it in film/names-SHAPE.json. `under` puts it below
+// the point; `wide` and `tall` lift it by that many pixels, on a line, clear of its neighbours.
+export const houseParts = {
+  visitor: { label: 'partVisitor' },
+  gate: { label: 'partGate' },
+  copies: { label: 'partCopies', wide: 22, tall: 22 },
+  backups: { label: 'partBackups' },
+  pages: { label: 'partPages' },
+  photos: { label: 'partPhotos', wide: 14, tall: 14 },
+  passwords: { label: 'partPasswords' },
+  home: { label: 'partHome', wide: 16, tall: 20 },
+  watch: { label: 'partWatch', under: true, wide: 46, tall: 26 },
+  agent: { label: 'partAgent' },
+  code: { label: 'partCode' },
+  phone: { label: 'partPhone', under: true },
 };
 
-// Each view has a wide layout (desktop) and a narrow one (phones), naming the
-// same nodes. Node geometry is [x, y, width, height] in the layout's own
-// coordinates. Edges route orthogonally (render-architecture.mjs).
-const column = (ids, x, y, w, h, step) => Object.fromEntries(ids.map((id, i) => [id, [x, y + i * step, w, h]]));
-const row = (ids, x, y, w, h, step) => Object.fromEntries(ids.map((id, i) => [id, [x + i * step, y, w, h]]));
-const chain = (ids) => ids.slice(1).map((id, i) => ({ from: ids[i], to: id }));
-const shipping = ['push', 'ci', 'ghcr', 'pinPr', 'deploy'];
+// Where each khe-homelab service group stands in the house. Check fails when a group is missing
+// here or names no part, so a new one is not left out of the page unnoticed.
+export const serviceGroupParts = {
+  core: ['gate', 'passwords', 'watch'],
+  apps: ['pages'],
+  media: ['photos'],
+  observability: ['watch'],
+  home: ['home'],
+};
 
-// `page` is the built page a view is drawn on, one of ARCHITECTURE_PAGES in
-// render-architecture.mjs.
-export const views = [
-  {
-    id: 'estate',
-    page: 'architecture',
-    title: 'viewEstateTitle',
-    desc: 'viewEstateDesc',
-    focus: 'cloudflare',
-    layouts: {
-      wide: {
-        width: 1192,
-        height: 400,
-        nodes: {
-          people: [0, 40, 184, 320],
-          host: [488, 0, 432, 400],
-          outside: [1016, 0, 176, 400],
-          household: [16, 80, 152, 80],
-          visitors: [16, 172, 152, 80],
-          guests: [16, 264, 152, 80],
-          cloudflare: [264, 152, 144, 96],
-          edge: [504, 48, 192, 72],
-          runtime: [712, 48, 192, 72],
-          family: [504, 136, 192, 72],
-          observability: [712, 136, 192, 72],
-          backup: [504, 224, 192, 72],
-          runner: [712, 224, 192, 72],
-          house: [504, 312, 192, 72],
-          agentVm: [712, 312, 192, 72],
-          github: [1024, 40, 160, 72],
-          r2: [1024, 128, 160, 72],
-          telegram: [1024, 216, 160, 72],
-          aiApis: [1024, 304, 160, 72],
-        },
-        edges: [
-          { from: 'people', to: 'cloudflare', label: 'relHttps' },
-          { from: 'cloudflare', to: 'host', label: 'relTunnel' },
-          { from: 'github', to: 'host', label: 'relImages' },
-          { from: 'host', to: 'r2', label: 'relBackups' },
-          { from: 'host', to: 'telegram', label: 'relAlerts' },
-          { from: 'host', to: 'aiApis', label: 'relAiCalls' },
-        ],
-      },
-      narrow: {
-        width: 342,
-        height: 1360,
-        nodes: {
-          people: [0, 0, 342, 236],
-          ...column(['household', 'visitors', 'guests'], 12, 36, 318, 56, 66),
-          cloudflare: [0, 300, 342, 64],
-          host: [0, 428, 342, 566],
-          ...column(['edge', 'runtime', 'family', 'observability', 'backup', 'runner', 'house', 'agentVm'], 12, 464, 318, 56, 66),
-          outside: [0, 1058, 342, 302],
-          ...column(['github', 'r2', 'telegram', 'aiApis'], 12, 1094, 318, 56, 66),
-        },
-        edges: [
-          { from: 'people', to: 'cloudflare', label: 'relHttps' },
-          { from: 'cloudflare', to: 'host', label: 'relTunnel' },
-          { from: 'host', to: 'outside', label: 'relHostOutside' },
-        ],
-      },
-    },
-  },
-  {
-    id: 'shipping',
-    page: 'architecture',
-    title: 'viewShippingTitle',
-    desc: 'viewShippingDesc',
-    focus: 'deploy',
-    layouts: {
-      wide: {
-        width: 1152,
-        height: 132,
-        nodes: {
-          fromPush: [0, 0, 1152, 132],
-          ...row(shipping, 0, 44, 192, 88, 240),
-        },
-        edges: chain(shipping),
-      },
-      narrow: {
-        width: 342,
-        height: 532,
-        nodes: {
-          fromPush: [0, 0, 342, 532],
-          ...column(shipping, 12, 36, 318, 64, 104),
-        },
-        edges: chain(shipping),
-      },
-    },
-  },
-];
-
-// The building-block rows under the estate diagram, in reading order.
-export const blockCards = [
-  { group: 'groupProducts', ids: ['khe-study', 'khe-ai-adventure', 'khe-trips', 'khe-albums', 'khe-bunny-tales', 'khe-stories', 'khe-deals', 'khe-deals-watches', 'khe-kavand', 'khe-sites', 'khe-ui'] },
-  { group: 'groupPlatform', repo: 'khe-homelab', ids: ['edge', 'runtime', 'family', 'observability', 'backup', 'runner', 'agentVm'] },
-  { group: 'groupHouse', ids: ['house', 'khe-home-assistant', 'khe-house3d', 'khe-makett', 'khe-workshop', 'khe-workshop-data'] },
-  { group: 'groupMeta', ids: ['khe-workspace', 'khe-architecture', 'khe-meta', 'khelias', 'khelias-github', 'ha-estfeed'] },
-];
+// Which of the page's four answers tells of each layer in khe-homelab's "## Resilience", by its
+// title there; null says the page leaves it out. Check fails when a title changes, which asks for
+// a look at the page's words.
+export const resilienceAnswers = {
+  'Kernel hang: hardware watchdog': 'hang',
+  'Unhealthy container: autoheal sidecar': 'app',
+  'Runaway service: Compose resource limits': null, // prevents a fault, so there is nothing to see
+  'Service down: Uptime Kuma + Telegram push': 'power',
+  'Whole homelab or its alerting down: checks from outside': 'power',
+  'Whole homelab down, static copy at the edge': 'power',
+};
 
 // The five decisions section: each names its ADRs and a copy-key prefix
 // (`<key>Title`, `<key>Buys`, `<key>Costs`).

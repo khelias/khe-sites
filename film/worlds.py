@@ -7,11 +7,66 @@ import random
 import bmesh
 import bpy
 from kit import *
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 # every world: build(par, t0) in a box x -.46..46, y -.46 (open front)..46, z 0...92; t0 is when it wakes
 R = random.Random(7)
 W = 0.462
+
+SH = lettered()
+INN = mat("2a1216", 0.7)
+
+
+def shell(par, p=None, th=0):
+    """an open-front box; given its place in the closed cube, its outer faces carry their part of the letters"""
+    a, b = 0.496, 0.464
+    M = Matrix.Rotation(th, 3, "Z")
+    bm = bmesh.new()
+    uvl = bm.loops.layers.uv.new("UV")
+    V = lambda x, y, z: bm.verts.new((x, y, z))
+    o = {}
+    i = {}
+    for x in (-1, 1):
+        for y in (-1, 1):
+            for z in (-1, 1):
+                o[x, y, z] = V(x * a, y * a, z * a)
+                i[x, y, z] = V(x * b, -a if y < 0 else b, z * b)
+    quads = [
+        ((-1, 1, -1), (-1, 1, 1), (1, 1, 1), (1, 1, -1)),
+        ((-1, -1, -1), (-1, -1, 1), (-1, 1, 1), (-1, 1, -1)),
+        ((1, 1, -1), (1, 1, 1), (1, -1, 1), (1, -1, -1)),
+        ((-1, -1, 1), (1, -1, 1), (1, 1, 1), (-1, 1, 1)),
+        ((-1, 1, -1), (1, 1, -1), (1, -1, -1), (-1, -1, -1)),
+    ]
+    for q in quads:
+        f = bm.faces.new([o[k] for k in q])
+        f.normal_update()
+        c = M @ f.calc_center_median() + (p or Vector())
+        n = M @ f.normal
+        for l in f.loops:
+            w = M @ l.vert.co + (p or Vector())
+            g = None
+            if p is None:
+                pass
+            elif n.z > 0.9 and c.z > 0.9:
+                g = ((w.x + 1) / 2, (1 - w.y) / 2, 0)
+            elif n.x < -0.9 and c.x < -0.9:
+                g = ((1 - w.y) / 2, (1 - w.z) / 2, 1)
+            elif n.y < -0.9 and c.y < -0.9:
+                g = ((w.x + 1) / 2, (1 - w.z) / 2, 2)
+            l[uvl].uv = ((g[0] + g[2]) / 3, 1 - g[1]) if g else (-1, -1)
+        f = bm.faces.new([i[k] for k in reversed(q)])
+        f.material_index = 1
+        for l in f.loops:
+            l[uvl].uv = (-1, -1)
+    fr = [(-1, -1, -1), (1, -1, -1), (1, -1, 1), (-1, -1, 1)]
+    for k in range(4):
+        f = bm.faces.new((o[fr[k]], o[fr[(k + 1) % 4]], i[fr[(k + 1) % 4]], i[fr[k]]))
+        for l in f.loops:
+            l[uvl].uv = (-1, -1)
+    ob = fin(bm, SH, "shell", par, (0, 0, 0), (0, 0, 0), bevel=0.016, seg=4)
+    ob.data.materials.append(INN)
+    return ob
 
 
 def back(m, par, h=0.93):
@@ -22,8 +77,8 @@ def back(m, par, h=0.93):
 
 
 def house(par, t0):
-    src = (sibling("khe-house3d") / "scripts/house3d_stills.py").read_text().replace("main(sys.argv)", "")
-    H = {}
+    src = (sibling("khe-house3d") / "scripts/house3d_stills.py").read_text()
+    H = {"__name__": "house3d_stills"}
     exec(compile(src, "h", "exec"), H)
     s = H["Scene"].__new__(H["Scene"])
     s.src = OUT_DIR / "house/away"

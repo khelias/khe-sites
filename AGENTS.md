@@ -40,16 +40,16 @@ stricter and stays.
 src/
   landing/   khe.ee
     architecture/  the home server page: copy.js (en/et strings of all
-             three architecture pages), architecture.js; its diagrams and
-             building blocks are rendered into it at build time
+             three architecture pages), architecture.js; server/ has its
+             pictures and films
       decisions/   the five key decisions and the register, rendered at
              build time; the ADR pages are built beside it
     agents/  agentic development (home room): how a change is made, as
              five rooms, where the agents run; rooms/ has the films
   games/     games.khe.ee launcher shell
   shared/    cross-site assets, copied into each site's /assets/ at build
-film/        the Blender scenes of the landing's opening and of the rooms on
-             /agents/; never deployed
+film/        the Blender scenes of the landing's opening, the rooms on
+             /agents/ and the server's room; never deployed
 scripts/
   build.mjs                build dist/
   check.mjs                static checks
@@ -58,7 +58,8 @@ scripts/
                            dist/landing/ha/demo/ and writes /ha/ around it
   workshop-room.mjs        runs khe-workshop's room build into
                            dist/landing/workshop/
-  architecture-model.mjs   diagram elements, edges and layout
+  architecture-model.mjs   the house's parts, what of khe-homelab they and
+                           the answers stand for, the decisions' topics
   render-architecture.mjs  renders the three pages in both languages, the ADR
                            pages and their sitemap entries
   language-pages.mjs       the khe.ee pages built once per language: head,
@@ -306,28 +307,18 @@ reaches khe.ee at the next deploy here.
   hand-written `?v=` in a source and on a built link whose hash does not
   match its file. Relative URLs (khe-home-assistant's files under `/ha/`) and
   fonts are not stamped.
-- `scripts/architecture-model.mjs` must name every repo in `ESTATE.md` and
-  every khe-homelab service group, and nothing else; check fails otherwise.
-  The repo elements appear in no diagram; they feed the building-block rows
-  in the estate section's `<details>`.
-- Each view (`estate`, `shipping`) names the `page` it is drawn on
-  (`architecture`; `ARCHITECTURE_PAGES` in
-  `render-architecture.mjs` lists the pages and their markers, and check
-  counts each page's diagrams from it). Each has two layouts, `wide` and
-  `narrow`, each with its own geometry and edges, and both naming the same
-  nodes (check enforces it). The build draws one SVG per layout; CSS shows
-  the wide one from 1240px (where the column fits the 1192-unit layout
-  unscaled) and the narrow one, at most 420px, below. Diagram text is drawn once per
-  language in a `<g lang>` and word-wrapped at build, and the build fails
-  when a wrapped label overflows its box in either language. The text
-  equivalent is a visually hidden list built from the narrow layout.
+- `scripts/architecture-model.mjs` ties `/architecture/` to khe-homelab: every
+  service group has a part in the house (`serviceGroupParts`), and every layer
+  of its `## Resilience` list, by its title, the answer that tells of it or
+  `null` (`resilienceAnswers`). A group or a title that changes there fails
+  the build here, which asks for a look at the page's words; no text is copied.
 - The three pages share `copy.js`, `architecture.js` and the
   `architecture-page` body class; `body[data-page]` picks each one's title
   and description (`title` for the server page, `<page>PageTitle` for the
-  others). `/architecture/` (server room): hero, a row of in-page links,
-  `#estate`, `#shipping` (the delivery view, from the push to the deploy),
-  `#uptime` (one row per resilience layer in khe-homelab's `ARCHITECTURE.md`; check compares
-  the counts), then a line to the decisions page.
+  others). `/architecture/` (server room; `DESIGN.md` "The server's room"): the
+  room with its four answers, the house taken apart (`#estate`), the weak spots
+  (`#uptime`) and a line to the decisions and agents pages (`#shipping`); the
+  ids are older links' addresses.
   `/architecture/decisions/` (server room): `#key-decisions` (from
   `keyDecisions` in the model) and `#decisions`, the register, which check
   requires there and nowhere else: one table of the decisions in force
@@ -341,7 +332,7 @@ reaches khe.ee at the next deploy here.
   and its source, and ends with the previous and next decision in its list; `repoDecisionDirs` in the model lists the public repos that keep
   their own decisions; the ADR pages' breadcrumb links it, and
   khe-homelab's landing nginx and edge fallback serve the bare directory
-  (no redirect). `/agents/` (home room), no diagram: the house
+  (no redirect). `/agents/` (home room): the house
   of five rooms (`DESIGN.md` "The house"), then `#where` (estate ADR-027) and
   `#weak`. The numbers in its sentences are from khe-architecture's
   `metrics/agent-loop.json`, which the workspace agent refreshes weekly
@@ -350,6 +341,14 @@ reaches khe.ee at the next deploy here.
   that is not whole (`parseAgentLoop`) and fills each `data-metric` element;
   check fails on an empty one. A sentence with a number is split around it in
   `copy.js`, since the page's script writes its strings again.
+- The server's room: an inline script turns the four headings into buttons and
+  lays a film or a picture over the resting picture. An answer without a `film`
+  in its `TRIES` shows its picture alone, so a film is added by rendering it
+  (`film/README.md`) and naming it there, whole, for the stamper. `stays` says
+  that the film ends in the answer's picture, not back at rest. Check wants
+  every answer's picture in both shapes, and no file in
+  `src/landing/architecture/server/` that the page does not name. The names on
+  the house lie at the points in `film/names-*.json`, which its render writes.
 - A room on `/agents/` is a still, with a film over it that plays once. An
   inline script puts the film's first picture up before first paint, loads
   the film as the room nears and uncovers the still at the end or on any
@@ -358,9 +357,7 @@ reaches khe.ee at the next deploy here.
   whole in the markup, for the stamper.
 - All text uses Familjen Grotesk (`DESIGN.md` "Typography"; the variable latin and
   latin-ext files and their `OFL.txt` in `src/shared/fonts/`), mono labels
-  the system mono stack. `scripts/render-architecture.mjs` estimates its
-  advance for the diagram word-wrap, so a font change re-measures it.
-  Check fails when `site-header.css` or `site.css` loads a font file that is
+  the system mono stack. Check fails when `site-header.css` or `site.css` loads a font file that is
   not there.
 - This repo's own decisions are in `docs/decisions/`, in the estate ADRs'
   heading and status pattern.
@@ -386,8 +383,8 @@ reaches khe.ee at the next deploy here.
   block or the two dark blocks differ. The pre-family tokens (`--bg`,
   `--text*`, `--border*`, `--card-bg`, `--accent*`, `--display-font`, `--serif`) are
   gone, and check fails when one comes back in a source file. The
-  architecture pages' `--a-*` names alias the family tokens; only the
-  diagram tokens keep values of their own. `--a-accent` is the page's
+  architecture pages' `--a-*` names alias the family tokens; only
+  `--a-proposed` and `--a-person` keep values of their own. `--a-accent` is the page's
   `--room`, and the accent ink and soft fill are mixed from the room's
   tokens, so `/agents/` (home room) shows no server teal.
 - Every built page's `<html>` carries `data-room` (`home`, `server`,

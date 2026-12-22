@@ -1,9 +1,4 @@
 {
-  "version": "0.4.0",
-  "files": {
-    "src/shared/site.css": {
-      "palette": 2,
-      "tracking": 1
-    }
-  }
+  "version": "0.14.1",
+  "files": {}
 }

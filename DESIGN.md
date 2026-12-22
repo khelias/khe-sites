@@ -325,8 +325,8 @@ its own serif as the fallback.
 
 Content is one column, `width: min(1080px, 100%)`, with a gutter of
 `max(16px, env(safe-area-inset-*))`; the header's inner row has the same
-width, on every page. Only the wide architecture diagrams leave it, by 80px a
-side from 1240px up, the landing's stage, which fills the window ("The
+width, on every page. Only the server's room on `/architecture/` leaves it,
+edge to edge up to 1500px ("The server's room"), the landing's stage, which fills the window ("The
 opening"), and `/ha/`, whose demo window is the screen less 40px a
 side (24px below 1100px) and fills the height under its title, so the
 dashboard keeps its widest layout; below 736px the title is hidden and the
@@ -376,11 +376,29 @@ The numbers stand inside the sentences, from the agent loop's snapshot, and
 each sentence stays true at any count. The process is shown in general, never
 as one task's story.
 
+### The server's room
+
+`/architecture/` opens with a room the visitor can break: a window with a
+cloud outside, the server on a table, and a cord from it to each of the
+landing's eight boxes on the wall. Four plain buttons under it open a page,
+crash an app, freeze the server or cut the power. The picture changes, or a
+film plays, and one short answer says what happens; pressing the same button
+again shows it again. The room keeps its colours in both themes and its
+corners are 12px from 1500px up, where the page shows beside it. In the tall
+shape, from 720px down, the server stands over the boxes and the buttons are
+two by two.
+
+Under it the house stands taken apart, one floor for each place the server
+depends on: the cloud, the server, the two disks. A name stands at its thing,
+on a short line where it is lifted clear of a neighbour, and is HTML, as is
+everything else said there. The weak spots follow, in words. Nothing in the
+pictures is the real server, home or family.
+
 ### Decisions page and ADR pages
 
 The five key decisions are rows of two equal halves: the decision, and its
 `Pluss` and `Miinus`, each cued by colour and a rule above it (solid in the
-room's accent, dashed in the diagram's warm tone), so they differ in more
+room's accent, dashed in a warm tone), so they differ in more
 than hue. The register is one table per topic, under a search and topic
 buttons that the script shows; without it every decision is listed and the
 controls stay hidden. The decisions that left the register fold under one
@@ -405,8 +423,8 @@ set with `position: relative` and `padding-left` on the item.
 Flat. The header is opaque `paper` with no rule under it, no blur and no
 shadow, so its contrast never depends on what scrolls under it. Sections and
 rows are separated by space and a `rule` or `rule-strong` hairline; depth
-comes from the rendered light of the landing's boxes and the rooms on
-`/agents/`, not from shadow.
+comes from the rendered light of the landing's boxes, the server's room and
+the rooms on `/agents/`, not from shadow.
 The exceptions float over the page on `surface` with a `rule-strong` edge
 and a soft shadow: the rooms list, and the consent banner, a pill at the
 bottom centre with its question and two equal buttons.
@@ -428,6 +446,13 @@ A room on `/agents/` moves once, for about four seconds, when most of it
 shows, and then stays its still. Nothing waits for it: the page scrolls and
 the text reads as usual. The same exceptions leave the still, and the films
 load only as their rooms near.
+
+In the server's room "someone opens a page" plays once by itself when most of
+the room shows, but not on Back; the rest waits for a press. A film starts
+from the resting picture, and a press fades back to it first (0.3 seconds).
+With reduced motion, a data saver, no film, or none moving for 4 seconds, the
+picture alone changes. Without script the four answers are read under the
+resting room.
 
 ## Focus
 

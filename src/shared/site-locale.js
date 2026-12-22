@@ -50,7 +50,6 @@ export const PAGE_LINKS = {
   home: '/',
   privacy: '/privacy/',
   architecture: '/architecture/',
-  shipping: '/architecture/#shipping',
   register: '/architecture/decisions/',
   agents: '/agents/',
   workshop: '/workshop/',

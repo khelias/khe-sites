@@ -2,12 +2,11 @@
 
 import glob
 import os
-import subprocess
 import sys
 from pathlib import Path
 
 import numpy as np
-from encode import command
+from encode import on_ground
 from PIL import Image
 
 HERE = Path(__file__).resolve().parent
@@ -28,23 +27,4 @@ def load(n):
 shape = sys.argv[1]
 fs = sorted({p.split("/")[-1][:4] for p in glob.glob(f"{shape}/[0-9]*.png")})
 out = str(HERE.parent / "src/landing/opening") + "/"
-W, H = load(fs[0]).size
-# the encoder lands two or three steps under these in Chrome, on the page's own ground
-B = {"dark": (15, 15, 16), "light": (245, 245, 241)}
-P = {}
-for n in B:
-    raw = ["-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "30", "-i", "-"]
-    P[n] = subprocess.Popen(command(raw, f"{out}{shape}-{n}.mp4", 23), stdin=subprocess.PIPE)
-for i, p in enumerate(fs):
-    x = load(p)
-    for n, c in B.items():
-        b = Image.new("RGBA", x.size, (*c, 255))
-        b.alpha_composite(x)
-        r = b.convert("RGB")
-        d = r.tobytes()
-        P[n].stdin.write(d)
-        if i == 0:
-            r.save(f"{out}{shape}-{n}-start.webp", quality=82, method=6)
-for q in P.values():
-    q.stdin.close()
-    q.wait()
+on_ground((load(n) for n in fs), out + shape)
