@@ -48,6 +48,7 @@ src/
              change, the agent loop's numbers, where the agents run
   games/     games.khe.ee launcher shell
   shared/    cross-site assets, copied into each site's /assets/ at build
+film/        the Blender scenes of the landing's opening; never deployed
 scripts/
   build.mjs                build dist/
   check.mjs                static checks
@@ -294,7 +295,7 @@ reaches khe.ee at the next deploy here.
   `site.css` sets its `--khe-footer-*` values from the family tokens and
   places it per page. Every page but `/ha/` and `/ha/demo/` has exactly one (check).
 - Nothing in the sources carries `?v=`: after the pages are built, the build
-  stamps every root-relative `.css`, `.js`, `.json` and picture URL in
+  stamps every root-relative `.css`, `.js`, `.json`, picture and film URL in
   them, and in the `.css` and `.js` files those link, with the first 10 hex
   of the built file's SHA-256, so a change to `site.css` or a replaced
   picture needs no hand edit. The share images' absolute URLs are not
@@ -382,29 +383,26 @@ reaches khe.ee at the next deploy here.
   tokens, so `/agents/` (home room) shows no server teal.
 - Every built page's `<html>` carries `data-room` (`home`, `server`,
   `trips`, `house`, `games`, `stories`, `workshop`; check), which sets `--room` (fills, dots) and
-  `--room-text` (text, the `.ee`, focus). A landing card
+  `--room-text` (text, the `.ee`, focus). A landing box
   sets its own `data-room` for its hover and focus accent. `/ha/` and
   `/ha/demo/` get `data-room="house" data-theme="dark"`: the house view has
   no light theme yet, so their header stays dark (check).
-- The landing shows eight picture cards (`DESIGN.md` "Cards and bands"), each
-  a screenshot of its own public page, `src/landing/card-<name>.webp` at
-  1120x700, all taken one way: Playwright (khe-trips' copy, no dependency
-  here) at a 1120x700 viewport, device scale 2, dark colour scheme, consent
-  stored as `denied` under `khe.analyticsConsent.v1` before load; the site
-  header cut off the top, with the demo line and, on `/trips/`, the band of
-  the header's colour under it; a left-aligned 16:10 clip of the rest of the
-  viewport, scaled with Lanczos to 1120x700, webp quality 82. The pages:
-  `/ha/demo/`, `/workshop/` (its card grid), `/stories/`, `/trips/`
-  (the shelf), `/architecture/` and `/agents/` scrolled so "Kogu pilt" and
-  "Kuidas muudatus valmib" sit 32px under the header, games.khe.ee `/study/`
-  with Laevade uputamine: korrutustabel opened from the hub, its intro closed
-  and shots answered until a hit shows, and `/adventure/`'s genre choice. The
-  pictures stay dark in the light theme. Retake one when its page visibly
-  changes, and the stories one when a story it shows is unpublished (estate
-  ADR-029). The trips picture shows the demo's CC BY-SA 4.0 photos (khe-trips
-  `content/demo/photos.json`), so `tripsCredit` under the grid names their
-  authors and the picture is CC BY-SA, not MIT (README "Licence"); a retake
-  showing other photos changes both.
+- The landing opens with a film in which the KHE cube comes apart into its
+  eight links (`DESIGN.md` "The opening"). The film (`src/landing/opening/`,
+  one per shape and theme) lies over `end-wide.webp` or `end-tall.webp`, the
+  page at rest; each link's place is a share of the stage, copied from
+  `film/spots-*.json` into its `style`, so a render that moves the boxes
+  changes both (check). The inline script names every film and poster as a
+  whole string, for the stamper (check). Playing stops for a theme that
+  really changed only: `theme.js` rewrites a stored choice as it loads. A
+  server without Range (the edge fallback, Python's `http.server`) may leave
+  Safari with the still. The scenes and the render commands are in
+  [`film/`](film/README.md), which the build ignores.
+- A new project on the landing past the eighth: render its box alone
+  (`film/README.md`), save it as `src/landing/opening/box-<name>.webp`, and add
+  after `.opening__stage` a `<ul class="opening__more">` whose `<li class="box">`
+  holds the same link as the others, with the picture as an `<img>` in
+  `.box__picture`. The film stays as it is.
 - The landing and games pages, and their privacy pages, keep their copy in an
   inline `COPY` (the header and footer strings come from `site-locale.js`); check fails when a `data-i18n`, `data-i18n-html` or
   `data-i18n-aria` key of the source page is missing from its `et` or `en`.

@@ -4,3 +4,5 @@ node_modules/
 tmp-screens/
 .DS_Store
 .claude/worktrees/
+film/out/
+__pycache__/

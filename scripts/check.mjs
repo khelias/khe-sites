@@ -730,6 +730,8 @@ await runReportingSourceErrors(async () => {
       if (house && theme !== 'dark') {
         throw new Error(`dist/landing/${page} is not data-theme="dark"; the house view has no light theme`);
       }
+      // The stamper sees only a URL written whole, so a film's name put together in script would be cached unstamped.
+      if (/\/opening\/(?![\w-]+\.\w+\?v=\w+["'])/.test(html)) throw new Error(`dist/${site}/${page} names an /opening/ file without ?v=; write its whole URL`);
       for (const [reference, path, version] of html.matchAll(ASSET_REFERENCE)) {
         if (!versions.has(path)) {
           const asset = join(siteDist, path);
@@ -739,6 +741,17 @@ await runReportingSourceErrors(async () => {
           throw new Error(`dist/${site}/${page} links ${reference}, but the built file's hash is ${versions.get(path)}`);
         }
       }
+    }
+  }
+
+  // Each link on the landing's stage lies where the film's render put its box.
+  const landingPage = await readFile(join(root, 'src', 'landing', 'index.html'), 'utf8');
+  for (const shape of ['wide', 'tall']) {
+    const spots = JSON.parse(await readFile(join(root, 'film', `spots-${shape}.json`), 'utf8'));
+    const sides = ['left', 'top', 'width'].map((side) => [...landingPage.matchAll(new RegExp(`--${shape}-${side}: ([\\d.]+)`, 'g'))].map((match) => Number(match[1])));
+    const placed = sides[0].map((_, box) => sides.map((side) => side[box]));
+    if (JSON.stringify(placed) !== JSON.stringify(spots.map((spot) => spot.slice(0, 3)))) {
+      throw new Error(`src/landing/index.html places its boxes differently from film/spots-${shape}.json`);
     }
   }
 

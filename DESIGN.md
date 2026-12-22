@@ -126,7 +126,7 @@ its own look: Unejänku (khe-stories), the Home Assistant dashboard, Tarkade
 Mängud (khe-study) and AI Seiklus (khe-ai-adventure)
 ([estate ADR-035](https://github.com/khelias/khe-architecture/blob/main/decisions/035-family-shell-and-design-check-with-its-exceptions.md)
 points 1, 10 and 13). The ground, ink and obsidian are the "Nordic contrast"
-values chosen on 2026-11-23: a pale stone ground with dark showcase bands.
+values chosen on 2026-11-23: a pale stone ground with a dark showcase band.
 
 This file is the one source of the family values. Other repos keep only their
 own room in their design docs and cite this one. The tokens live in
@@ -179,10 +179,10 @@ the four it uses in both themes, so it renders on the game pages too. The
 | code-bg | #e9e9e1 | #202528 | inline code |
 | chip | #ecece5 | #202528 | the header's filled buttons; `muted` on it is 4.55:1 and 4.87:1 |
 | obsidian | #121416 | #14171a | the showcase band's ground |
-| obsidian-2 | #1c1f23 | #1d2226 | a picture well inside the band |
-| obsidian-ink | #f3f3ee | #f3f3ee | titles in the band |
-| obsidian-muted | #9da3a8 | #9da3a8 | kickers and running text in the band |
-| obsidian-rule | #2c3136 | #2a3036 | the band's edges and picture frames in dark |
+| obsidian-2 | #1c1f23 | #1d2226 | a surface inside the band |
+| obsidian-ink | #f3f3ee | #f3f3ee | titles on the band |
+| obsidian-muted | #9da3a8 | #9da3a8 | labels and running text on the band |
+| obsidian-rule | #2c3136 | #2a3036 | the band's edges in dark |
 | home | #d12839 | #f65d65 | Home accent and text |
 | server | #1f685c | #7ccbb9 | Server accent and text |
 | trips | #b55231 | #ea946d | Trips fills and marks |
@@ -296,9 +296,10 @@ devices (tried 2026-11-17), and system type with a reading serif suits a
 story, not a shell. Familjen was chosen over Schibsted Grotesk and Hanken
 Grotesk from renders of the landing at desktop and phone width.
 
-- `display` 500, clamp(2rem, 4.6vw, 3.375rem) / 1.06, -0.025em: the landing's
-  one sentence, under the portrait, name and role in `context` and `small`;
-  the games hub title in the same style at its own size
+- `display` 500, clamp(2rem, 4.6vw, 3.375rem) / 1.06, -0.025em: the games hub
+  title and the landing's one sentence, each at its own size; the landing's
+  scales with its stage, 22px to 46px, beside the portrait, name and role in
+  `context` and `small`, and under them on a phone
 - `title` 500 34px, -0.02em; `heading` 500 22px
 - `context` 500 17px: a page's context name, such as the landing's name
 - `header-title` 500 20px / 1.25, 22px from 1024px and 18px at 520px and
@@ -324,7 +325,8 @@ its own serif as the fallback.
 Content is one column, `width: min(1080px, 100%)`, with a gutter of
 `max(16px, env(safe-area-inset-*))`; the header's inner row has the same
 width, on every page. Only the wide architecture diagrams leave it, by 80px a
-side from 1240px up, and `/ha/`, whose demo window is the screen less 40px a
+side from 1240px up, the landing's stage, which fills the window ("The
+opening"), and `/ha/`, whose demo window is the screen less 40px a
 side (24px below 1100px) and fills the height under its title, so the
 dashboard keeps its widest layout; below 736px the title is hidden and the
 window runs edge to edge under the header. The header height is
@@ -333,30 +335,27 @@ safe-area inset). No page scrolls sideways at 320px.
 
 Grids are equal: two columns, `repeat(2, minmax(0, 1fr))`, one column at
 760px and below. No asymmetric splits and no rows that mix two and three
-items. The one exception is the ADR page's rail (below).
+items. The exceptions are the landing's boxes and the ADR page's rail (below).
 
-### Cards and bands
+### The opening
 
-The landing shows its projects as picture cards, all alike: a 16:10 picture
-(`aspect-ratio: 16 / 10`, `object-fit: cover`, 12px corner, one `rule`
-hairline), then the kicker (`label` size with the room's dot), the title and
-one line. A card is a link with no shadow and no fill; its title underlines
-in the room's accent on hover. The order is house, workshop, stories, trips,
-server, the home room's agents card, then the two games: the two spatial pieces
-(the house and the workshop) sit in the obsidian band, then three pairs on the
-ground. In one column, on a phone, a `rule` hairline starts each next card,
-so a card's text cannot read as the caption of the picture below it.
+The landing is one stage: the KHE cube, eight small cubes, comes apart into
+eight open boxes, a small rendered world per project, and the boxes are the
+page's links. The order is house, workshop, stories, trips, server, the home
+room's agents, then the two games. The statement and the name sit above them
+on the ground, with no band and no card around anything.
 
-The obsidian band runs the full width on `obsidian` in both themes, with
-`obsidian-ink` titles and `obsidian-muted` text; in dark an `obsidian-rule`
-edge above and below separates it from the ground. In light a room's dot is
-mixed toward `obsidian-ink` so it holds on the dark ground. `/agents/` sets its
-numbers on the same ground.
+The stage keeps the film's shape: 1440 by 820 with four boxes in a row, sized
+so that all eight fit the window, and from 720px down 390 by 1040 with two in
+a row, which scrolls. A box is a picture, its name, and where the stage is
+wider than 1100px its kind; a name wraps to two lines at most and underlines in
+the room's accent on hover. The boxes look the same in both themes; only the
+ground behind them changes.
 
-Each picture is a screenshot of the card's own public page, all taken the same
-way (`AGENTS.md` has the recipe), so they stay dark in the light theme too. A
-credits line under the grid names the authors of third-party photos a picture
-shows.
+A world is modelled for its project, never a screenshot of the page and never
+anything of the real house or family: the house is the demo house, the parts in
+the workshop are published ones. A project past the eighth gets its own still
+in a row under the stage and is not in the film; from about twelve, group them.
 
 ### Decisions page and ADR pages
 
@@ -387,8 +386,8 @@ set with `position: relative` and `padding-left` on the item.
 Flat. The header is opaque `paper` with no rule under it, no blur and no
 shadow, so its contrast never depends on what scrolls under it. Sections and
 rows are separated by space and a `rule` or `rule-strong` hairline; depth
-comes from the obsidian band, not from shadow. A picture card is a picture
-and text, not a raised box.
+comes from the obsidian band, where `/agents/` sets its numbers, and on the
+landing from the boxes' own rendered light, not from shadow.
 The exceptions float over the page on `surface` with a `rule-strong` edge
 and a soft shadow: the rooms list, and the consent banner, a pill at the
 bottom centre with its question and two equal buttons.
@@ -397,9 +396,14 @@ bottom centre with its question and two equal buttons.
 
 Hover rules sit inside `@media (hover: hover) and (pointer: fine)`; the press
 state is `:active`. A games row's arrow moves 2px on hover and stays put under
-`prefers-reduced-motion: reduce`; a landing card has no arrow, and its title
-underlines on hover. Every hit area is at least 44px. The
+`prefers-reduced-motion: reduce`. Every hit area is at least 44px. The
 package's own press scale has no reduced-motion rule yet (a khe-ui follow-up).
+
+The landing's film is the one long movement: 6.4 seconds, silent, on every
+opening except Back. Any tap, scroll or key ends it, and until the names show
+the tap does nothing else. It lies over the still it ends in, so with
+reduced motion, a data saver, no script, or no moving picture for 4 seconds the
+page is simply the still.
 
 ## Focus
 

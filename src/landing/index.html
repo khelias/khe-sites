@@ -19,81 +19,169 @@
 <!-- site-header home=landing theme -->
 
 <main class="landing">
-  <section class="landing-hero" aria-labelledby="landing-title">
-    <div class="landing-wrap">
-      <div class="hero-who">
-        <picture class="hero-portrait">
-          <source srcset="/portrait.webp" type="image/webp">
-          <img src="/portrait.jpg" width="192" height="192" alt="">
-        </picture>
+  <section class="opening" aria-label="Projects" data-i18n-aria="projectsLabel">
+    <div class="opening__stage">
+      <picture>
+        <source media="(max-width: 720px)" srcset="/opening/end-tall.webp" width="1170" height="3120">
+        <img class="opening__still" src="/opening/end-wide.webp" width="2880" height="1640" alt="" fetchpriority="low">
+      </picture>
+      <video class="opening__film" muted playsinline aria-hidden="true" tabindex="-1"></video>
+      <div class="opening__text">
+        <div class="hero-who">
+          <picture class="hero-portrait">
+            <source srcset="/portrait.webp" type="image/webp">
+            <img src="/portrait.jpg" width="192" height="192" alt="">
+          </picture>
+          <div>
+            <h1 class="hero-who__name">Kaido Henrik Elias</h1>
+            <p class="hero-who__role"><span data-i18n="role"></span>, Tallinn</p>
+          </div>
+        </div>
         <div>
-          <h1 class="hero-who__name" id="landing-title">Kaido Henrik Elias</h1>
-          <p class="hero-who__role"><span data-i18n="role"></span>, Tallinn</p>
+          <p class="hero-statement" data-i18n="lead"></p>
+          <p class="landing-contact"><span data-i18n="contactLead"></span> <a href="mailto:kaidoelias@gmail.com?subject=KHE.ee" data-link="contact" data-i18n="contactLink"></a>.</p>
         </div>
       </div>
-      <p class="hero-statement" data-i18n="lead"></p>
-      <p class="landing-contact"><span data-i18n="contactLead"></span> <a href="mailto:kaidoelias@gmail.com?subject=KHE.ee" data-link="contact" data-i18n="contactLink"></a>.</p>
+      <ul class="opening__boxes">
+        <li class="box" style="--wide-left: 9.47; --wide-top: 16.14; --wide-width: 16.81; --tall-left: 8.51; --tall-top: 18.13; --tall-width: 38.13">
+          <a data-room="house" href="/ha/?lang=et" data-link="house3d">
+            <span class="box__picture"></span>
+            <span class="box__name" data-i18n="houseTitle"></span>
+            <span class="box__kind" data-i18n="houseKicker"></span>
+          </a>
+        </li>
+        <li class="box" style="--wide-left: 31.05; --wide-top: 16.26; --wide-width: 16.47; --tall-left: 53.37; --tall-top: 18.13; --tall-width: 38.13">
+          <a data-room="workshop" href="/workshop/?lang=et" data-link="workshop">
+            <span class="box__picture"></span>
+            <span class="box__name" data-i18n="workshopTitle"></span>
+            <span class="box__kind" data-i18n="workshopKicker"></span>
+          </a>
+        </li>
+        <li class="box" style="--wide-left: 52.48; --wide-top: 16.26; --wide-width: 16.47; --tall-left: 8.53; --tall-top: 38.19; --tall-width: 38.1">
+          <a data-room="stories" href="/stories/?lang=et" data-link="stories">
+            <span class="box__picture"></span>
+            <span class="box__name" data-i18n="storiesTitle"></span>
+            <span class="box__kind" data-i18n="storiesKicker"></span>
+          </a>
+        </li>
+        <li class="box" style="--wide-left: 73.71; --wide-top: 16.14; --wide-width: 16.81; --tall-left: 53.36; --tall-top: 38.19; --tall-width: 38.1">
+          <a data-room="trips" href="/trips/?lang=et" data-link="trips">
+            <span class="box__picture"></span>
+            <span class="box__name" data-i18n="tripsTitle"></span>
+            <span class="box__kind" data-i18n="tripsKicker"></span>
+          </a>
+        </li>
+        <li class="box" style="--wide-left: 9.61; --wide-top: 57.99; --wide-width: 16.75; --tall-left: 8.56; --tall-top: 58.18; --tall-width: 38.08">
+          <a data-room="server" href="/architecture/?lang=et" data-link="architecture">
+            <span class="box__picture"></span>
+            <span class="box__name" data-i18n="serverTitle"></span>
+            <span class="box__kind" data-i18n="serverKicker"></span>
+          </a>
+        </li>
+        <li class="box" style="--wide-left: 31.11; --wide-top: 58.05; --wide-width: 16.42; --tall-left: 53.36; --tall-top: 58.18; --tall-width: 38.08">
+          <a data-room="home" href="/agents/?lang=et" data-link="agents">
+            <span class="box__picture"></span>
+            <span class="box__name" data-i18n="agentsTitle"></span>
+            <span class="box__kind" data-i18n="agentsKicker"></span>
+          </a>
+        </li>
+        <li class="box" style="--wide-left: 52.47; --wide-top: 58.05; --wide-width: 16.42; --tall-left: 8.59; --tall-top: 78.11; --tall-width: 38.05">
+          <a class="card-study" data-room="games" href="https://games.khe.ee/study/?lang=et" data-link="study">
+            <span class="box__picture"></span>
+            <span class="box__name" data-i18n="studyTitle"></span>
+            <span class="box__kind" data-i18n="studyKicker"></span>
+          </a>
+        </li>
+        <li class="box" style="--wide-left: 73.63; --wide-top: 57.99; --wide-width: 16.75; --tall-left: 53.36; --tall-top: 78.11; --tall-width: 38.05">
+          <a class="card-adventure" data-room="games" href="https://games.khe.ee/adventure/?lang=et" data-link="adventure">
+            <span class="box__picture"></span>
+            <span class="box__name" data-i18n="adventureTitle"></span>
+            <span class="box__kind" data-i18n="adventureKicker"></span>
+          </a>
+        </li>
+      </ul>
     </div>
   </section>
+  <!-- Inline, so the still never flashes before the film. The still is the page; the film only
+       lies over it, and any input, a stall or a refusal to play uncovers it. -->
+  <script>
+    (() => {
+      const FILMS = {
+        wide: {
+          dark: ['/opening/wide-dark.mp4', '/opening/wide-dark-start.webp'],
+          light: ['/opening/wide-light.mp4', '/opening/wide-light-start.webp'],
+        },
+        tall: {
+          dark: ['/opening/tall-dark.mp4', '/opening/tall-dark-start.webp'],
+          light: ['/opening/tall-light.mp4', '/opening/tall-light-start.webp'],
+        },
+      };
+      const NAMES_AT = 2.45; // seconds: the boxes have landed (T1 in film/film.py)
+      const PATIENCE = 4000; // ms without a moving picture
 
-  <section class="landing-band" aria-label="Projects" data-i18n-aria="projectsLabel">
-    <div class="landing-wrap show-grid">
-      <a class="show-card" data-room="house" href="/ha/?lang=et" data-link="house3d">
-        <span class="show-card__media"><img src="/card-house.webp" width="1120" height="700" alt=""></span>
-        <span class="show-card__kicker"><span class="show-card__dot" aria-hidden="true"></span><span data-i18n="houseKicker"></span></span>
-        <h2 class="show-card__title" data-i18n="houseTitle"></h2>
-        <span class="show-card__desc" data-i18n="houseDesc"></span>
-      </a>
-      <a class="show-card" data-room="workshop" href="/workshop/?lang=et" data-link="workshop">
-        <span class="show-card__media"><img src="/card-workshop.webp" width="1120" height="700" alt=""></span>
-        <span class="show-card__kicker"><span class="show-card__dot" aria-hidden="true"></span><span data-i18n="workshopKicker"></span></span>
-        <h2 class="show-card__title" data-i18n="workshopTitle"></h2>
-        <span class="show-card__desc" data-i18n="workshopDesc"></span>
-      </a>
-    </div>
-  </section>
+      const cameBack = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+      if (cameBack || navigator.connection?.saveData || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  <section class="landing-gallery" aria-label="More projects" data-i18n-aria="moreProjectsLabel">
-    <div class="landing-wrap show-grid">
-      <a class="show-card" data-room="stories" href="/stories/?lang=et" data-link="stories">
-        <span class="show-card__media"><img src="/card-stories.webp" width="1120" height="700" alt="" loading="lazy"></span>
-        <span class="show-card__kicker"><span class="show-card__dot" aria-hidden="true"></span><span data-i18n="storiesKicker"></span></span>
-        <h2 class="show-card__title" data-i18n="storiesTitle"></h2>
-        <span class="show-card__desc" data-i18n="storiesDesc"></span>
-      </a>
-      <a class="show-card" data-room="trips" href="/trips/?lang=et" data-link="trips">
-        <span class="show-card__media"><img src="/card-trips.webp" width="1120" height="700" alt="" loading="lazy"></span>
-        <span class="show-card__kicker"><span class="show-card__dot" aria-hidden="true"></span><span data-i18n="tripsKicker"></span></span>
-        <h2 class="show-card__title" data-i18n="tripsTitle"></h2>
-        <span class="show-card__desc" data-i18n="tripsDesc"></span>
-      </a>
-      <a class="show-card" data-room="server" href="/architecture/?lang=et" data-link="architecture">
-        <span class="show-card__media"><img src="/card-server.webp" width="1120" height="700" alt="" loading="lazy"></span>
-        <span class="show-card__kicker"><span class="show-card__dot" aria-hidden="true"></span><span data-i18n="serverKicker"></span></span>
-        <h2 class="show-card__title" data-i18n="serverTitle"></h2>
-        <span class="show-card__desc" data-i18n="serverDesc"></span>
-      </a>
-      <a class="show-card" data-room="home" href="/agents/?lang=et" data-link="agents">
-        <span class="show-card__media"><img src="/card-agents.webp" width="1120" height="700" alt="" loading="lazy"></span>
-        <span class="show-card__kicker"><span class="show-card__dot" aria-hidden="true"></span><span data-i18n="agentsKicker"></span></span>
-        <h2 class="show-card__title" data-i18n="agentsTitle"></h2>
-        <span class="show-card__desc" data-i18n="agentsDesc"></span>
-      </a>
-      <a class="show-card card-study" data-room="games" href="https://games.khe.ee/study/?lang=et" data-link="study">
-        <span class="show-card__media"><img src="/card-study.webp" width="1120" height="700" alt="" loading="lazy"></span>
-        <span class="show-card__kicker"><span class="show-card__dot" aria-hidden="true"></span><span data-i18n="studyKicker"></span></span>
-        <h2 class="show-card__title" data-i18n="studyTitle"></h2>
-        <span class="show-card__desc" data-i18n="studyDesc"></span>
-      </a>
-      <a class="show-card card-adventure" data-room="games" href="https://games.khe.ee/adventure/?lang=et" data-link="adventure">
-        <span class="show-card__media"><img src="/card-adventure.webp" width="1120" height="700" alt="" loading="lazy"></span>
-        <span class="show-card__kicker"><span class="show-card__dot" aria-hidden="true"></span><span data-i18n="adventureKicker"></span></span>
-        <h2 class="show-card__title" data-i18n="adventureTitle"></h2>
-        <span class="show-card__desc" data-i18n="adventureDesc"></span>
-      </a>
-    </div>
-    <p class="landing-wrap landing-credits" data-i18n-html="tripsCredit"></p>
-  </section>
+      const root = document.documentElement;
+      const stage = document.querySelector('.opening__stage');
+      const film = stage.querySelector('.opening__film');
+      const narrow = matchMedia('(max-width: 720px)');
+      const shape = narrow.matches ? 'tall' : 'wide';
+      const themeNow = () => root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      const theme = themeNow();
+      const inputs = ['pointerdown', 'wheel', 'touchmove', 'keydown'];
+      // The toggle's script writes a stored choice again as it loads, which changes nothing.
+      const themeWatch = new MutationObserver(() => themeNow() !== theme && rest());
+      let stall;
+
+      function rest() {
+        if (!stage.classList.contains('is-playing')) return;
+        clearTimeout(stall);
+        themeWatch.disconnect();
+        narrow.removeEventListener('change', rest);
+        for (const type of inputs) removeEventListener(type, skip);
+        film.pause();
+        film.removeAttribute('src'); // and load(): drops what is still downloading
+        film.load();
+        stage.classList.remove('is-playing', 'is-nameless');
+      }
+      function wait() {
+        clearTimeout(stall);
+        stall = setTimeout(rest, PATIENCE);
+      }
+      // Before the names show, a tap is spent on ending the film: the click it turns into must not
+      // open the link that lies unseen under it.
+      function skip(event) {
+        if (event.type === 'pointerdown' && stage.contains(event.target) && stage.classList.contains('is-nameless')) {
+          const swallow = (click) => {
+            click.preventDefault();
+            click.stopPropagation();
+          };
+          // A swipe turns into no click, so the next touch starts afresh.
+          const letGo = () => removeEventListener('click', swallow, true);
+          addEventListener('click', swallow, { capture: true, once: true });
+          addEventListener('pointercancel', letGo, { once: true });
+          setTimeout(() => addEventListener('pointerdown', letGo, { capture: true, once: true }));
+        }
+        rest();
+      }
+
+      for (const type of inputs) addEventListener(type, skip, { passive: true });
+      themeWatch.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+      film.addEventListener('timeupdate', () => {
+        if (film.currentTime >= NAMES_AT) stage.classList.remove('is-nameless');
+      });
+      film.addEventListener('waiting', wait);
+      film.addEventListener('playing', () => clearTimeout(stall));
+      narrow.addEventListener('change', rest);
+      film.addEventListener('pause', rest); // its end, or the browser's own when the page is left
+      film.addEventListener('error', rest);
+      [film.src, film.poster] = FILMS[shape][theme];
+      stage.classList.add('is-playing', 'is-nameless');
+      wait();
+      film.play().catch(rest);
+    })();
+  </script>
 </main>
 
 <!-- site-footer -->
@@ -106,71 +194,51 @@
       title: "Kaido Henrik Elias, tarkvaraarhitekt",
       description: "Tarkvaraarhitekt Tallinnas. Ehitan vabal ajal kodu ja pere jaoks tarkvara, 3D-prinditavaid detaile, koduautomaatikat, mänge ja unejutte.",
       projectsLabel: "Projektid",
-      moreProjectsLabel: "Veel projekte",
       role: "Tarkvaraarhitekt",
       lead: "Mulle lihtsalt meeldib asju ehitada.",
       contactLead: "Kui mõni asi siin huvi pakub,",
       contactLink: "kirjuta mulle",
       houseKicker: "Koduautomaatika · demo",
       houseTitle: "Maja 3D-mudel",
-      houseDesc: "Pööratav näidismaja Home Assistanti töölaua koopias: proovi läbi valgus, küte, andurid ja stsenaariumid.",
       workshopKicker: "Töökoda",
       workshopTitle: "Prinditavad detailid",
-      workshopDesc: "Kodu jaoks OpenSCAD-is tehtud 3D-detailid: keera mudelit, lõika pooleks ja keri prinditööd kiht haaval.",
       storiesKicker: "Jutud",
       storiesTitle: "Jänkupere unejutud",
-      storiesDesc: "Pere unejutud oma piltidega. Ette loeb arvuti isa häälega.",
       tripsKicker: "retk · demo",
       tripsTitle: "Reisid aastate kaupa",
-      tripsDesc: "Reisi planeerimine ja jagamine väljamõeldud pere näitel.",
       serverKicker: "Taristu",
       serverTitle: "Koduserver",
-      serverDesc: "Kõik khe.ee lehed ja rakendused töötavad ühes koduserveris. Arhitektuur, käikulaskmine ja kirjapandud otsused.",
       agentsKicker: "Töövoog",
       agentsTitle: "Agentidega arendus",
-      agentsDesc: "Mina annan suuna ja kiidan plaani heaks. Agendid kirjutavad, kontrollivad ja avaldavad koodi.",
       studyKicker: "Õppemängud",
       studyTitle: "Tarkade mängud",
-      studyDesc: "Lühikesed harjutusmängud lastele Eesti õppekava järgi: arvutamine, kell, sõnad ja loogika.",
       adventureKicker: "Seltskonnamäng",
       adventureTitle: "AI Seiklus",
-      adventureDesc: "Ühel telefonil mängitav lugu täiskasvanutele: salajased rollid, ühised näidikud ja AI-jutustaja.",
-      tripsCredit: 'Reiside pildi fotod: <a href="https://commons.wikimedia.org/wiki/File:Hietaliete_forest_in_snow_with_reindeer_sled.jpg">Jacek Rużyczka</a>, <a href="https://commons.wikimedia.org/wiki/File:Rome_(IT),_Kolosseum_--_2013_--_3400.jpg">Dietmar Rabich</a> ja <a href="https://commons.wikimedia.org/wiki/File:Rund%C4%81les_pils_20.jpg">FrDr</a> (Wikimedia Commons). Pilt on kärbitud ekraanipilt, litsents <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.',
     },
     en: {
       title: "Kaido Henrik Elias, software architect",
       description: "Software architect in Tallinn. In my free time I build software, 3D-printed parts, home automation, games, and bedtime stories for my home and family.",
       projectsLabel: "Projects",
-      moreProjectsLabel: "More projects",
       role: "Software architect",
       lead: "I just like building things.",
       contactLead: "If anything here interests you,",
       contactLink: "write to me",
       houseKicker: "Home automation · demo",
       houseTitle: "The house in 3D",
-      houseDesc: "A demo house you can turn around, on a copy of a Home Assistant dashboard: try the lights, heating, sensors and scenarios.",
       workshopKicker: "Workshop",
       workshopTitle: "Printable parts",
-      workshopDesc: "3D parts for the home, made in OpenSCAD: turn the model, cut it in half and scroll through the print layer by layer.",
       storiesKicker: "Stories",
       storiesTitle: "The bunny family’s bedtime stories",
-      storiesDesc: "The family’s bedtime stories with their own pictures, read by a computer in Dad’s voice.",
       tripsKicker: "retk · demo",
       tripsTitle: "Trips, year by year",
-      tripsDesc: "Planning and sharing trips, with an invented family as the example.",
       serverKicker: "Infrastructure",
       serverTitle: "The home server",
-      serverDesc: "Every page and app on khe.ee runs on one server at home. The architecture, how changes go live and the decisions behind it.",
       agentsKicker: "Workflow",
       agentsTitle: "Agentic development",
-      agentsDesc: "I set the direction and approve the plan. Agents write, check and publish the code.",
       studyKicker: "Learning games",
       studyTitle: "Smart Games",
-      studyDesc: "Short practice games for children, following the Estonian curriculum: arithmetic, the clock, words and logic.",
       adventureKicker: "Party game",
       adventureTitle: "AI Adventure",
-      adventureDesc: "A story for adults, played on one phone: secret roles, shared gauges and an AI narrator.",
-      tripsCredit: 'Photos in the trips picture: <a href="https://commons.wikimedia.org/wiki/File:Hietaliete_forest_in_snow_with_reindeer_sled.jpg">Jacek Rużyczka</a>, <a href="https://commons.wikimedia.org/wiki/File:Rome_(IT),_Kolosseum_--_2013_--_3400.jpg">Dietmar Rabich</a> and <a href="https://commons.wikimedia.org/wiki/File:Rund%C4%81les_pils_20.jpg">FrDr</a> (Wikimedia Commons). The picture is a cropped screenshot under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.',
     },
   };
 
