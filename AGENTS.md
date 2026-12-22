@@ -140,8 +140,9 @@ out at the commit pinned in the "Checkout khe-workspace" step. When
 khe-workspace changes the script or the rules, move the pin here in a
 commit of its own, once that khe-workspace commit is on GitHub. The gitleaks
 version and its SHA-256 are the job's `env`. A diff under
-`.github/workflows/` gets a person's look before the push, so the agent
-hands that push over: a PR can weaken its own required job.
+`.github/workflows/` gets a security review before the push, since a PR can
+weaken its own required job; one that widens permissions, secrets or runner
+access is the operator's to push.
 
 Automated writers
 ([estate ADR-007](https://github.com/khelias/khe-architecture/blob/main/decisions/007-automated-writers.md)): Renovate
