@@ -60,7 +60,10 @@ homelab does not.
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE), except `src/landing/card-trips.webp`, a cropped
-screenshot of Wikimedia Commons photos, which is
-[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) with its
-authors named in the landing's credits line.
+MIT, see [LICENSE](LICENSE), except the parts shown in the landing's opening
+(`src/landing/opening/`), which keep the licences they have in
+[khe-workshop](https://github.com/khelias/khe-workshop/blob/main/LICENSE-MODELS):
+the Estonia puzzle and the relief egg are CC BY-NC 4.0, the Soma egg and the
+yarn bowl CC BY 4.0. The puzzle's shape is from the open data of the
+[Republic of Estonia Land and Spatial Development Board](https://geoportaal.maaruum.ee/opendata-licence)
+and [Natural Earth](https://www.naturalearthdata.com).

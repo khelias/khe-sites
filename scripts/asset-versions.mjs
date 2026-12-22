@@ -3,10 +3,11 @@ import { existsSync } from 'node:fs';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-// A root-relative .css, .js, .json or picture URL in an attribute, an import or a url(), with
-// any ?v= it has. Pictures are stamped because the server caches them for 30 days under one
-// URL. Only .css and .js are read for further URLs; the rest are hashed as they are.
-export const ASSET_REFERENCE = /(?<=["'(])(\/[\w./-]+\.(?:css|js|json|webp|avif|png|jpg|jpeg|gif|svg|ico))(?:\?v=(\w*))?(?=["')])/g;
+// A root-relative .css, .js, .json, picture or film URL in an attribute, an import, a script's
+// string or a url(), with any ?v= it has. Pictures are stamped because the server caches them for
+// 30 days under one URL, films because it leaves their caching to the browser. Only .css and .js
+// are read for further URLs; the rest are hashed as they are.
+export const ASSET_REFERENCE = /(?<=["'(])(\/[\w./-]+\.(?:css|js|json|webp|avif|png|jpg|jpeg|gif|svg|ico|mp4))(?:\?v=(\w*))?(?=["')])/g;
 const LINKS_FURTHER = /\.(?:css|js)$/;
 
 export function assetVersion(content) {
