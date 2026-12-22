@@ -44,11 +44,12 @@ src/
              building blocks are rendered into it at build time
       decisions/   the five key decisions and the register, rendered at
              build time; the ADR pages are built beside it
-    agents/  agentic development (home room): the steps of a planned
-             change, the agent loop's numbers, where the agents run
+    agents/  agentic development (home room): how a change is made, as
+             five rooms, where the agents run; rooms/ has the films
   games/     games.khe.ee launcher shell
   shared/    cross-site assets, copied into each site's /assets/ at build
-film/        the Blender scenes of the landing's opening; never deployed
+film/        the Blender scenes of the landing's opening and of the rooms on
+             /agents/; never deployed
 scripts/
   build.mjs                build dist/
   check.mjs                static checks
@@ -339,15 +340,21 @@ reaches khe.ee at the next deploy here.
   and its source, and ends with the previous and next decision in its list; `repoDecisionDirs` in the model lists the public repos that keep
   their own decisions; the ADR pages' breadcrumb links it, and
   khe-homelab's landing nginx and edge fallback serve the bare directory
-  (no redirect). `/agents/` (home room), no diagram: `#path`, the steps
-  a planned change takes, as a timeline with no counts; `#numbers`, the
-  agent loop's totals and findings bars from khe-architecture's
+  (no redirect). `/agents/` (home room), no diagram: the house
+  of five rooms (`DESIGN.md` "The house"), then `#where` (estate ADR-027) and
+  `#weak`. The numbers in its sentences are from khe-architecture's
   `metrics/agent-loop.json`, which the workspace agent refreshes weekly
-  ([estate ADR-044](https://github.com/khelias/khe-architecture/blob/main/decisions/044-agent-loop-numbers-are-a-counts-only-snapshot-here.md));
-  then `#where` (estate ADR-027) and `#weak`. The build throws on a snapshot
-  with a missing or unknown key or a count that is not whole
-  (`parseAgentLoop`), fills each `data-metric` element and writes the bar
-  widths inline, scaled to the longest row; check fails on an empty one.
+  ([estate ADR-044](https://github.com/khelias/khe-architecture/blob/main/decisions/044-agent-loop-numbers-are-a-counts-only-snapshot-here.md)).
+  The build throws on a snapshot with a missing or unknown key or a count
+  that is not whole (`parseAgentLoop`) and fills each `data-metric` element;
+  check fails on an empty one. A sentence with a number is split around it in
+  `copy.js`, since the page's script writes its strings again.
+- A room on `/agents/` is a still, with a film over it that plays once. An
+  inline script puts the film's first picture up before first paint, loads
+  the film as the room nears and uncovers the still at the end or on any
+  trouble. Each room has six files in `src/landing/agents/rooms/`: still,
+  film and first picture, `wide` and `tall` (check). Their addresses stand
+  whole in the markup, for the stamper.
 - All text uses Familjen Grotesk (`DESIGN.md` "Typography"; the variable latin and
   latin-ext files and their `OFL.txt` in `src/shared/fonts/`), mono labels
   the system mono stack. `scripts/render-architecture.mjs` estimates its

@@ -11,6 +11,8 @@
   <link rel="preload" href="/assets/fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="modulepreload" href="/assets/site-locale.js">
   <link rel="modulepreload" href="/assets/theme.js">
+  <link rel="preload" as="image" href="/agents/rooms/direction-wide-start.webp" media="(min-width: 720.02px) and (prefers-reduced-motion: no-preference)">
+  <link rel="preload" as="image" href="/agents/rooms/direction-tall-start.webp" media="(max-width: 720px) and (prefers-reduced-motion: no-preference)">
   <link rel="stylesheet" href="/assets/site-header.css">
   <link rel="stylesheet" href="/assets/site.css">
   <script defer src="/assets/analytics-consent.js" data-analytics-token="58734ed4ae1e4b4e8a8f8f7d50ff74f2" data-analytics-privacy-url="/privacy/"></script>
@@ -20,111 +22,91 @@
 <!-- site-header home=landing rooms theme -->
 
 <main class="arch">
-  <header class="arch-hero">
-    <div class="arch-hero__text">
-      <p class="arch-kicker" data-i18n="agentsKicker"></p>
-      <h1 id="arch-title" data-i18n="agentsHeadline"></h1>
-      <p class="arch-lead" data-i18n="agentsLead"></p>
-    </div>
-  </header>
+  <h1 class="house-title" data-i18n="agentsHeadline"></h1>
 
-  <section class="arch-section arch-path" id="path" aria-labelledby="path-title">
-    <div class="arch-path__intro">
-      <h2 id="path-title" data-i18n="agentsPathTitle"></h2>
-      <p class="visually-hidden" data-i18n="agentsLegend"></p>
-      <ul class="arch-legend">
-        <li class="arch-step--me"><span class="arch-step__mark" aria-hidden="true"></span><span data-i18n="whoMe"></span></li>
-        <li class="arch-step--separate"><span class="arch-step__mark" aria-hidden="true"></span><span data-i18n="whoSeparate"></span></li>
-        <li class="arch-step--agent"><span class="arch-step__mark" aria-hidden="true"></span><span data-i18n="whoAgent"></span></li>
-        <li class="arch-step--script"><span class="arch-step__mark" aria-hidden="true"></span><span data-i18n="whoScript"></span></li>
-      </ul>
-    </div>
-    <ol class="arch-timeline">
-      <li class="arch-step arch-step--me">
-        <span class="arch-step__mark" aria-hidden="true"></span>
-        <div>
-          <p class="arch-step__head"><span class="arch-step__title" data-i18n="step01Title"></span> <span class="arch-step__who">01 · <span data-i18n="whoMe"></span></span></p>
-          <p class="arch-step__body" data-i18n-html="step01Body"></p>
-        </div>
-      </li>
-      <li class="arch-step arch-step--agent">
-        <span class="arch-step__mark" aria-hidden="true"></span>
-        <div>
-          <p class="arch-step__head"><span class="arch-step__title" data-i18n="step02Title"></span> <span class="arch-step__who">02 · <span data-i18n="whoAgent"></span></span></p>
-          <p class="arch-step__body" data-i18n-html="step02Body"></p>
-        </div>
-      </li>
-      <li class="arch-step arch-step--separate">
-        <span class="arch-step__mark" aria-hidden="true"></span>
-        <div>
-          <p class="arch-step__head"><span class="arch-step__title" data-i18n="step03Title"></span> <span class="arch-step__who">03 · <span data-i18n="whoSeparate"></span></span></p>
-          <p class="arch-step__body" data-i18n-html="step03Body"></p>
-        </div>
-      </li>
-      <li class="arch-step arch-step--me">
-        <span class="arch-step__mark" aria-hidden="true"></span>
-        <div>
-          <p class="arch-step__head"><span class="arch-step__title" data-i18n="step04Title"></span> <span class="arch-step__who">04 · <span data-i18n="whoMe"></span></span></p>
-          <p class="arch-step__body" data-i18n-html="step04Body"></p>
-        </div>
-      </li>
-      <li class="arch-step arch-step--agent">
-        <span class="arch-step__mark" aria-hidden="true"></span>
-        <div>
-          <p class="arch-step__head"><span class="arch-step__title" data-i18n="step05Title"></span> <span class="arch-step__who">05 · <span data-i18n="whoAgent"></span></span></p>
-          <p class="arch-step__body" data-i18n-html="step05Body"></p>
-        </div>
-      </li>
-      <li class="arch-step arch-step--separate">
-        <span class="arch-step__mark" aria-hidden="true"></span>
-        <div>
-          <p class="arch-step__head"><span class="arch-step__title" data-i18n="step06Title"></span> <span class="arch-step__who">06 · <span data-i18n="whoSeparate"></span></span></p>
-          <p class="arch-step__body" data-i18n-html="step06Body"></p>
-        </div>
-      </li>
-      <li class="arch-step arch-step--agent">
-        <span class="arch-step__mark" aria-hidden="true"></span>
-        <div>
-          <p class="arch-step__head"><span class="arch-step__title" data-i18n="step07Title"></span> <span class="arch-step__who">07 · <span data-i18n="whoAgent"></span></span></p>
-          <p class="arch-step__body" data-i18n-html="step07Body"></p>
-        </div>
-      </li>
-      <li class="arch-step arch-step--script">
-        <span class="arch-step__mark" aria-hidden="true"></span>
-        <div>
-          <p class="arch-step__head"><span class="arch-step__title" data-i18n="step08Title"></span> <span class="arch-step__who">08 · <span data-i18n="whoScript"></span></span></p>
-          <p class="arch-step__body" data-i18n-html="step08Body"></p>
-        </div>
-      </li>
-      <li class="arch-step arch-step--agent">
-        <span class="arch-step__mark" aria-hidden="true"></span>
-        <div>
-          <p class="arch-step__head"><span class="arch-step__title" data-i18n="step09Title"></span> <span class="arch-step__who">09 · <span data-i18n="whoAgent"></span></span></p>
-          <p class="arch-step__body" data-i18n-html="step09Body"></p>
-        </div>
-      </li>
-      <li class="arch-step arch-step--agent">
-        <span class="arch-step__mark" aria-hidden="true"></span>
-        <div>
-          <p class="arch-step__head"><span class="arch-step__title" data-i18n="step10Title"></span> <span class="arch-step__who">10 · <span data-i18n="whoAgent"></span></span></p>
-          <p class="arch-step__body" data-i18n-html="step10Body"></p>
-        </div>
-      </li>
-    </ol>
-  </section>
+  <!-- rooms -->
+  <script>
+    // Inline, so a room's end never flashes before its film. The still is the page; a film lies over
+    // it once, when its room is reached, and any trouble uncovers the still. The landing's film has
+    // the same guards and patience.
+    (() => {
+      const PATIENCE = 4000; // ms without a moving picture
+      const FADE = 300; // ms, .room__film.is-over
+      const cameBack = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+      if (cameBack || navigator.connection?.saveData || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!('IntersectionObserver' in window)) return;
 
-  <section class="arch-section arch-numbers" id="numbers" aria-labelledby="numbers-title">
-    <h2 id="numbers-title"><span data-i18n="agentsNumbersTitle"></span>, <span class="arch-period" data-metric="period"></span></h2>
-    <ul class="arch-totals">
-      <li><span class="arch-total__value" data-metric="plans"></span><span data-i18n="agentsTotalPlans"></span></li>
-      <li><span class="arch-total__value" data-metric="median"></span><span data-i18n="agentsTotalMedian"></span></li>
-      <li><span class="arch-total__value" data-metric="reverted"></span><span data-i18n="agentsTotalReverted"></span></li>
-      <li><span class="arch-total__value" data-metric="looked"></span><span data-i18n="agentsTotalLooked"></span></li>
-    </ul>
-    <h3 data-i18n="agentsFoundTitle"></h3>
-    <!-- agents-findings -->
-    <p class="arch-found-legend"><span class="arch-found-legend__item"><span class="arch-bar__acted" aria-hidden="true"></span><span data-i18n="agentsActed"></span></span><span class="arch-found-legend__item"><span class="arch-bar__dropped" aria-hidden="true"></span><span data-i18n="agentsDropped"></span></span><span data-i18n="agentsSource"></span></p>
-  </section>
+      const narrow = matchMedia('(max-width: 720px)');
+      const shape = narrow.matches ? 'tall' : 'wide';
+      const rests = [];
+
+      for (const [index, room] of document.querySelectorAll('.room').entries()) {
+        const film = room.querySelector('.room__film');
+        const still = room.querySelector('.room__still');
+        let stall;
+        let playing = false;
+
+        const showStart = () => {
+          approaching.disconnect();
+          if (!film.poster) film.poster = film.dataset[`${shape}Start`];
+        };
+        const load = () => {
+          near.disconnect();
+          showStart();
+          if (film.src) return;
+          film.preload = 'auto';
+          film.src = film.dataset[shape];
+        };
+        const whenIn = (rootMargin, then) => new IntersectionObserver((entries) => entries.some((entry) => entry.isIntersecting) && then(), { rootMargin });
+        const approaching = whenIn('150% 0%', showStart);
+        const near = whenIn('25% 0%', load);
+        // Reached: most of the room shows, or on a low screen it fills most of the window. A jump
+        // down the page can get here before the observers above, so it loads the film too.
+        const reached = new IntersectionObserver((entries) => {
+          const { intersectionRect, boundingClientRect } = entries.at(-1);
+          if (playing || intersectionRect.height < 0.6 * Math.min(boundingClientRect.height, innerHeight)) return;
+          playing = true;
+          reached.disconnect();
+          load();
+          wait();
+          film.play().catch(rest);
+        }, { threshold: Array.from({ length: 21 }, (_, step) => step / 20) });
+
+        async function rest() {
+          if (!room.classList.contains('is-moving')) return;
+          clearTimeout(stall);
+          for (const observer of [approaching, near, reached]) observer.disconnect();
+          room.classList.replace('is-moving', 'is-still');
+          film.pause();
+          if (playing) {
+            still.loading = 'eager';
+            await still.decode().catch(() => {});
+          }
+          film.classList.add('is-over');
+          // Drops what is still downloading, once the fade is over: without a film its first picture would show.
+          setTimeout(() => {
+            film.removeAttribute('src');
+            film.load();
+          }, FADE);
+        }
+        function wait() {
+          clearTimeout(stall);
+          stall = setTimeout(rest, PATIENCE);
+        }
+
+        room.classList.add('is-moving');
+        if (index === 0) showStart();
+        film.addEventListener('waiting', () => playing && wait());
+        film.addEventListener('playing', () => clearTimeout(stall));
+        film.addEventListener('pause', rest); // its end, or the browser's own when the page is left
+        film.addEventListener('error', rest);
+        for (const observer of [approaching, near, reached]) observer.observe(room);
+        rests.push(rest);
+      }
+      narrow.addEventListener('change', () => rests.forEach((rest) => rest()));
+    })();
+  </script>
+  <p class="house-source"><span data-metric="plans"></span> <span data-i18n="agentsPlans"></span> <span class="arch-period" data-metric="period"></span>. <span data-i18n="agentsSource"></span></p>
 
   <div class="arch-section arch-pair">
     <section id="where" aria-labelledby="where-title">
@@ -136,7 +118,7 @@
       <h2 id="weak-title" data-i18n="agentsWeakTitle"></h2>
       <p class="arch-prose" data-i18n-html="agentsWeak1"></p>
       <p class="arch-prose" data-i18n-html="agentsWeak2"></p>
-      <p class="arch-prose" data-i18n-html="agentsWeak3"></p>
+      <p class="arch-prose"><span data-i18n-html="agentsWeak3"></span> <span data-metric="looked"></span> <span data-i18n="agentsWeak3Of"></span> <span data-metric="plans"></span><span data-i18n="agentsWeak3After"></span></p>
     </section>
   </div>
 

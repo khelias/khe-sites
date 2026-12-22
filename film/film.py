@@ -10,7 +10,6 @@ import time
 
 import bmesh
 import bpy
-import numpy as np
 from mathutils import Matrix, Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -18,72 +17,13 @@ import worlds
 from kit import *
 
 A = sys.argv[sys.argv.index("--") + 1 :]
-SHAPE, OUT = A[0], str(OUT_DIR / A[1])
+SHAPE, OUT = A[0], f"{OUT_DIR}/{A[1]}"
 WX, HY, SPP, F0, F1, ST = map(int, A[2:8])
 solo = SHAPE[6:] if SHAPE.startswith("world:") else None
 D2 = math.radians
 
 
-# the letters of @khelias/ui's mark.svg, K on the top, H on the left, E on the right, side by side in one picture
-def letters():
-    n = 1024
-    st = [
-        [[(0.3, 0.24), (0.3, 0.76)], [(0.7, 0.24), (0.33, 0.5), (0.7, 0.76)]],
-        [[(0.3, 0.24), (0.3, 0.76)], [(0.7, 0.24), (0.7, 0.76)], [(0.3, 0.5), (0.7, 0.5)]],
-        [
-            [(0.32, 0.24), (0.32, 0.76)],
-            [(0.32, 0.24), (0.7, 0.24)],
-            [(0.32, 0.5), (0.62, 0.5)],
-            [(0.32, 0.76), (0.7, 0.76)],
-        ],
-    ]
-    u, v = np.meshgrid((np.arange(n) + 0.5) / n, (np.arange(n) + 0.5) / n)
-    A = []
-    for L in st:
-        d = np.full((n, n), 9.0)
-        for s in L:
-            for p, q in zip(s, s[1:]):
-                p, q = np.array(p), np.array(q)
-                w = q - p
-                t = np.clip(((u - p[0]) * w[0] + (v - p[1]) * w[1]) / (w @ w), 0, 1)
-                d = np.minimum(d, np.hypot(u - p[0] - t * w[0], v - p[1] - t * w[1]))
-        A.append(np.clip((0.09 - d) * n / 1.5 + 0.5, 0, 1))
-    a = np.hstack(A)[::-1]
-    im = bpy.data.images.new("letters", 3 * n, n, float_buffer=False)
-    im.colorspace_settings.name = "Non-Color"
-    px = np.ones((n, 3 * n, 4), np.float32)
-    px[:, :, :3] = a[:, :, None]
-    im.pixels.foreach_set(px.ravel())
-    im.pack()
-    return im
-
-
-def shell_mat():
-    m = mat("d12839", 0.30, coat=0.5, name="shell")
-    nt = m.node_tree
-    b = nt.nodes["Principled BSDF"]
-    L = nt.links.new
-    uv = nt.nodes.new("ShaderNodeUVMap")
-    uv.uv_map = "UV"
-    t = nt.nodes.new("ShaderNodeTexImage")
-    t.image = letters()
-    t.extension = "CLIP"
-    mx = nt.nodes.new("ShaderNodeMix")
-    mx.data_type = "RGBA"
-    mx.inputs["A"].default_value = lin("d12839")
-    mx.inputs["B"].default_value = lin("f6f6f2")
-    bp = nt.nodes.new("ShaderNodeBump")
-    bp.inputs["Strength"].default_value = 0.6
-    bp.inputs["Distance"].default_value = 0.006
-    L(uv.outputs[0], t.inputs[0])
-    L(t.outputs[0], mx.inputs["Factor"])
-    L(mx.outputs["Result"], b.inputs["Base Color"])
-    L(t.outputs[0], bp.inputs["Height"])
-    L(bp.outputs[0], b.inputs["Normal"])
-    return m
-
-
-SH = shell_mat()
+SH = lettered()
 INN = mat("2a1216", 0.7)
 
 
@@ -280,46 +220,8 @@ if not solo:  # where each box lands, as shares of the frame, for the page's lin
     (HERE / f"spots-{SHAPE}.json").write_text(json.dumps(R_) + "\n")
 frames = list(range(F0, F1 + 1, ST))
 bake(range(max(0, F0 - 1), F1 + 2) if ST == 1 else sorted({x for f in frames for x in (f - 1, f, f + 1)}))
-sc.render.engine = "CYCLES"
-pr = bpy.context.preferences.addons["cycles"].preferences
-for kd in ("OPTIX", "METAL", "CUDA"):
-    try:
-        pr.compute_device_type = kd
-    except TypeError:
-        continue
-    pr.get_devices()
-    on = [d for d in pr.devices if d.type == kd]
-    if on:
-        for d in pr.devices:
-            d.use = d.type == kd
-        sc.cycles.device = "GPU"
-        print("GPU", kd)
-        break
-sc.cycles.samples = SPP
-sc.cycles.use_adaptive_sampling = True
-sc.cycles.adaptive_threshold = 0.03
-sc.cycles.use_denoising = True
-sc.cycles.max_bounces = 6
-sc.cycles.diffuse_bounces = 3
-sc.cycles.transparent_max_bounces = 12
-sc.cycles.sample_clamp_indirect = 6
-sc.render.use_persistent_data = False  # kept data lost the boxes' back walls in long runs
+cycles(SPP, WX, HY)
 sc.render.film_transparent = True
-sc.render.use_motion_blur = False
-sc.render.resolution_x, sc.render.resolution_y = WX, HY
-sc.render.fps = FPS
-sc.view_settings.view_transform = "AgX"
-sc.view_settings.look = "AgX - Medium High Contrast"
-sc.view_settings.exposure = 0.25
-sc.render.image_settings.file_format = "PNG"
-sc.render.image_settings.color_mode = "RGBA"
-
-
-def shoot(fp):
-    if os.path.exists(fp):
-        return
-    sc.render.filepath = fp
-    bpy.ops.render.render(write_still=True)
 
 
 for f in frames:

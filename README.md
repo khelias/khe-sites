@@ -17,8 +17,8 @@ anyone curious how one family's sites and homelab fit together.
   diagram, how a change reaches it from a push, how it stays up and where it
   is weak), its [decisions](https://khe.ee/architecture/decisions/) (the ones
   that shape it most, the register and every estate decision on its own page) and
-  [agentic development](https://khe.ee/agents/) (the steps a planned change
-  takes, and what the agents' checks found)
+  [agentic development](https://khe.ee/agents/) (how a change is made,
+  room by room, and where that is weak)
 - [khe.ee/ha](https://khe.ee/ha/) - the Home Assistant 3D house view on a
   made-up house, built from
   [khe-home-assistant](https://github.com/khelias/khe-home-assistant)

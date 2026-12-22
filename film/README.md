@@ -1,22 +1,27 @@
-# The landing's opening
+# The films of khe.ee
 
-The Blender scenes behind khe.ee's first six seconds. `worlds.py` models the
-eight boxes, `film.py` closes them into the KHE cube and flies them to the
-page's grid, `kit.py` holds the helpers. Nothing here is deployed; the results
-are in `src/landing/opening/`.
+The Blender scenes behind khe.ee's first six seconds and the rooms on
+`/agents/`. Nothing here is deployed; the results are in
+`src/landing/opening/` and `src/landing/agents/rooms/`. `kit.py` holds the
+helpers both share.
 
 It runs on a Mac with Blender 5.3 (another place: `BLENDER`) and an Apple font,
 beside checkouts of khe-house3d (the demo house) and khe-workshop (the printed
-parts), or with `KHE_REPOS` naming their folder. `enc.py`, `stills.py` and
-`edge.py` need numpy, Pillow and imageio-ffmpeg:
+parts), or with `KHE_REPOS` naming their folder; the rooms need neither. The
+scripts run with `python` need numpy, Pillow and imageio-ffmpeg:
 `uv run --with numpy,pillow,imageio-ffmpeg python film/enc.py wide`.
 
-## A look at one box
+## The opening
+
+`worlds.py` models the eight boxes, `film.py` closes them into the KHE cube
+and flies them to the page's grid.
+
+### A look at one box
 
     film/house.sh                                        # once, the demo house
     film/render.sh world:trips solo/trips- 800 800 64 190 190 1
 
-## The whole film
+### The whole film
 
     film/render.sh wide wide/ 1440 820 30 0 190 1
     film/render.sh tall tall/ 660 1760 30 0 190 1
@@ -32,3 +37,21 @@ changed scene needs its frames in `film/out/` deleted first. The frames of
 the flight are rendered as four moments each, which `enc.py` averages into
 motion blur. Each run writes `spots-wide.json` or `spots-tall.json`: where the
 boxes land, for the links' `style` in `src/landing/index.html`.
+
+## The rooms on /agents/
+
+`rooms.py` models the five rooms, `direction`, `plan`, `build`, `check` and
+`live`, each in a wide shape with the scene on the right and a tall one with
+the scene below. A room's last frame is its still, rendered again larger.
+
+    film/render.sh room:check look/check- 720 308 16 0 999 25    # a look
+
+    film/render.sh room:check rooms/check-wide/ 1440 616 32 0 999 1
+    film/render.sh room:check rooms/check-tall/ 780 960 32 0 999 1
+    film/render.sh room:check rooms/big/check-wide- 2160 924 96 999 999 1
+    film/render.sh room:check rooms/big/check-tall- 1170 1440 96 999 999 1
+
+    python film/enc_rooms.py check
+
+A new wall colour changes
+`--wall` in `site.css` too, which shows until the picture is there.

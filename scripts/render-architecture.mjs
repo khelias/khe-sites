@@ -528,47 +528,47 @@ function period(since, until) {
   return `<span lang="et">${et}</span><span lang="en">${en}</span>`;
 }
 
-function duration(minutes) {
-  const hours = Math.floor(minutes / 60);
-  if (!hours) return `${minutes} min`;
-  return minutes % 60 ? `${hours} h ${minutes % 60} min` : `${hours} h`;
-}
+// The rooms of the house on /agents/, in the order of a change: each one's name in
+// src/landing/agents/rooms/ and its sentence, with the snapshot's numbers inside it.
+const text = (key) => `<span data-i18n="${key}"></span>`;
+const metric = (name) => `<span data-metric="${name}"></span>`;
+const rooms = [
+  { name: 'direction', title: 'roomDirectionTitle', body: text('roomDirectionBody') },
+  { name: 'plan', title: 'roomPlanTitle', body: `${text('roomPlanBody')} ${metric('planFixes')} ${text('roomPlanAfter')}` },
+  { name: 'build', title: 'roomBuildTitle', body: text('roomBuildBody') },
+  { name: 'check', title: 'roomCheckTitle', body: `${text('roomCheckBody')} ${metric('workFixes')} ${text('roomCheckAfter')}` },
+  { name: 'live', title: 'roomLiveTitle', body: `${metric('pushed')} ${text('roomLiveBody')} ${metric('reverted')}${text('roomLiveAfter')}` },
+];
 
-// The findings rows on /agents/: what each check acted on and dropped, with
-// code and security review as one row, the bars scaled to the longest.
-export function findingRows(loop) {
-  const sum = (a, b) => Object.fromEntries(Object.keys(a).map((key) => [key, a[key] + b[key]]));
-  return [
-    { title: 'step03Title', who: 'whoSeparate', counts: loop.planReview },
-    { title: 'step06Title', who: 'whoSeparate', counts: loop.planCheck },
-    { title: 'agentsCodeRow', who: 'whoAgent', counts: sum(loop.codeReview, loop.securityReview) },
-  ];
+function renderRooms() {
+  const items = rooms.map(({ name, title, body }, index) => {
+    const file = (rest) => `/agents/rooms/${name}-${rest}`;
+    return `<li class="room room--${name}">
+      <picture>
+        <source media="(max-width: 720px)" srcset="${file('tall.webp')}" width="1170" height="1440">
+        <img class="room__still" src="${file('wide.webp')}" width="2160" height="924" alt=""${index ? ' loading="lazy"' : ''}>
+      </picture>
+      <video class="room__film" muted playsinline aria-hidden="true" tabindex="-1" preload="none" data-wide="${file('wide.mp4')}" data-wide-start="${file('wide-start.webp')}" data-tall="${file('tall.mp4')}" data-tall-start="${file('tall-start.webp')}"></video>
+      <div class="room__text">
+        <h2 data-i18n="${title}"></h2>
+        <p>${body}</p>
+      </div>
+    </li>`;
+  });
+  return `<ol class="house">${items.join('')}</ol>`;
 }
 
 // Every value a data-metric element on /agents/ can name, as HTML.
 function agentLoopMetrics(loop) {
-  const looked = loop.plans - loop.operator.notRun - loop.operator.pending;
   return {
     period: period(loop.since, loop.until),
     plans: String(loop.plans),
-    median: loop.planToPush.count ? duration(loop.planToPush.medianMinutes) : '–',
-    reverted: `${loop.revertedPlans} / ${loop.pushedPlans}`,
-    looked: `${looked} / ${loop.plans}`,
+    looked: String(loop.plans - loop.operator.notRun - loop.operator.pending),
+    planFixes: String(loop.planReview.acted),
+    workFixes: String(loop.planCheck.acted + loop.codeReview.acted + loop.securityReview.acted),
+    pushed: String(loop.pushedPlans),
+    reverted: String(loop.revertedPlans),
   };
-}
-
-function renderFindings(loop) {
-  const rows = findingRows(loop);
-  const longest = Math.max(1, ...rows.map(({ counts }) => counts.acted + counts.dropped));
-  const width = (count) => `${round((100 * count) / longest)}%`;
-  const items = rows.map(({ title, who, counts }) => {
-    const dropped = counts.dropped > 0;
-    const bar = `<span class="arch-bar" aria-hidden="true"><span class="arch-bar__acted" style="width: ${width(counts.acted)}"></span>${dropped ? `<span class="arch-bar__dropped" style="width: ${width(counts.dropped)}"></span>` : ''}</span>`;
-    const acted = `<strong>${counts.acted} <span data-i18n="${counts.acted === 1 ? 'agentsFix' : 'agentsFixes'}"></span></strong>`;
-    const droppedText = dropped ? `, ${counts.dropped} <span data-i18n="agentsDroppedCount"></span>` : '';
-    return `<li class="arch-found"><p class="arch-found__name"><span class="arch-found__title" data-i18n="${title}"></span><span class="arch-found__who" data-i18n="${who}"></span></p><div class="arch-found__data">${bar}<p class="arch-found__count">${acted}${droppedText}</p></div></li>`;
-  });
-  return `<ul class="arch-found-list">${items.join('')}</ul>`;
 }
 
 // Fills every empty data-metric element; a name the values lack fails the build.
@@ -595,7 +595,7 @@ export const ARCHITECTURE_PAGES = [
   {
     path: 'agents/index.html',
     page: 'agents',
-    markers: (sources) => ({ 'agents-findings': renderFindings(sources.agentLoop) }),
+    markers: () => ({ rooms: renderRooms() }),
     metrics: (sources) => agentLoopMetrics(sources.agentLoop),
   },
 ];

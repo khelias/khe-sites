@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { AGENT_LOOP_SHAPE, checkDecisions, loadSources, parseAgentLoop, parseDecision, runReportingSourceErrors, SITE, SourceError } from './architecture-sources.mjs';
 import { adrLinkRewriter, MarkdownError, renderInlineMarkdown, renderMarkdown } from './markdown.mjs';
 import { views } from './architecture-model.mjs';
-import { ARCHITECTURE_PAGES, findingRows, modelMismatches } from './render-architecture.mjs';
+import { ARCHITECTURE_PAGES, modelMismatches } from './render-architecture.mjs';
 import { WORKSHOP_BASE, workshopRoot } from './workshop-room.mjs';
 import { LANGUAGE_PAGES, pageFile, pageUrl, REDIRECT } from './language-pages.mjs';
 import { ASSET_REFERENCE, assetVersion, builtPages as listBuiltPages } from './asset-versions.mjs';
@@ -556,12 +556,16 @@ await runReportingSourceErrors(async () => {
       }
     }
     // /agents/ shows the snapshot's numbers (every page's empty-element check above covers
-    // data-metric), and every findings row has its bar.
-    if (!filled.agents.includes(' data-metric="')) throw new Error(`dist/landing/${prefix}agents/index.html shows no data-metric number`);
-    const rowCount = findingRows(sources.agentLoop).length;
-    const foundRows = (filled.agents.match(/<li class="arch-found">/g) || []).length;
-    const bars = (filled.agents.match(/class="arch-bar__acted" style="width: /g) || []).length;
-    if (foundRows !== rowCount || bars !== rowCount) throw new Error(`dist/landing/${prefix}agents/index.html has ${foundRows} findings rows and ${bars} bars, expected ${rowCount} of each`);
+    // data-metric) and the house's five rooms, each a still with a film and its first picture in both shapes.
+    for (const name of ['planFixes', 'workFixes', 'pushed', 'reverted', 'looked', 'plans', 'period']) {
+      if (!filled.agents.includes(` data-metric="${name}"`)) throw new Error(`dist/landing/${prefix}agents/index.html does not show the snapshot's ${name}`);
+    }
+    const rooms = filled.agents.match(/<li class="room [\s\S]*?<\/li>/g) || [];
+    if (rooms.length !== 5) throw new Error(`dist/landing/${prefix}agents/index.html has ${rooms.length} rooms, expected 5`);
+    for (const room of rooms) {
+      const files = new Set([...room.matchAll(ASSET_REFERENCE)].map(([, path]) => path.replace(/.*-(?=(wide|tall))/, '')));
+      if (files.size !== 6) throw new Error(`a room in dist/landing/${prefix}agents/index.html names ${[...files].join(', ')}, expected a still, a film and a first picture in both shapes`);
+    }
     const mainPage = filled.architecture;
     const uptime = mainPage.slice(mainPage.indexOf('id="uptime"'), mainPage.indexOf('</section>', mainPage.indexOf('id="uptime"')));
     const layerList = uptime.match(/<ol class="arch-layers">([\s\S]*?)<\/ol>/);
@@ -731,7 +735,7 @@ await runReportingSourceErrors(async () => {
         throw new Error(`dist/landing/${page} is not data-theme="dark"; the house view has no light theme`);
       }
       // The stamper sees only a URL written whole, so a film's name put together in script would be cached unstamped.
-      if (/\/opening\/(?![\w-]+\.\w+\?v=\w+["'])/.test(html)) throw new Error(`dist/${site}/${page} names an /opening/ file without ?v=; write its whole URL`);
+      if (/\/(?:opening|rooms)\/(?![\w-]+\.\w+\?v=\w+["'])/.test(html)) throw new Error(`dist/${site}/${page} names a film or its picture without ?v=; write its whole URL`);
       for (const [reference, path, version] of html.matchAll(ASSET_REFERENCE)) {
         if (!versions.has(path)) {
           const asset = join(siteDist, path);
