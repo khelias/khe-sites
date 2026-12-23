@@ -58,7 +58,10 @@
           film: { wide: '/architecture/server/open-wide.mp4', tall: '/architecture/server/open-tall.mp4' },
           picture: { wide: '/architecture/server/open-wide.webp', tall: '/architecture/server/open-tall.webp' },
         },
-        app: { picture: { wide: '/architecture/server/app-wide.webp', tall: '/architecture/server/app-tall.webp' } },
+        app: {
+          film: { wide: '/architecture/server/app-wide.mp4', tall: '/architecture/server/app-tall.mp4' },
+          picture: { wide: '/architecture/server/app-wide.webp', tall: '/architecture/server/app-tall.webp' },
+        },
         hang: { picture: { wide: '/architecture/server/hang-wide.webp', tall: '/architecture/server/hang-tall.webp' } },
         power: {
           stays: true,
@@ -172,7 +175,7 @@
       }
 
       narrow.addEventListener('change', () => {
-        if (!shown) return;
+        if (!shown || (film.ended && !TRIES[shown].stays)) return; // back at rest, whose picture changes by itself
         turn += 1;
         clearTimeout(timer);
         uncover();
