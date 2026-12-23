@@ -122,10 +122,10 @@ every room. The family covers the shared chrome
 and the khe.ee pages themselves: the landing, `/architecture/`, its decisions
 page and the ADR pages, `/agents/`, `/workshop/`, the games hub, the privacy
 and 404 pages and the `/ha/` page around the demo window. The content of the product rooms keeps
-its own look: Unejänku (khe-stories), the Home Assistant dashboard, Tarkade
-Mängud (khe-study) and AI Seiklus (khe-ai-adventure)
+its own look: Unejänku (khe-stories), the Home Assistant dashboard, Nupukas
+(khe-study) and AI Seiklus (khe-ai-adventure)
 ([estate ADR-035](https://github.com/khelias/khe-architecture/blob/main/decisions/035-family-shell-and-design-check-with-its-exceptions.md)
-points 1, 10 and 13). The ground, ink and obsidian are the "Nordic contrast"
+points 1, 10, 13 and 17). The ground, ink and obsidian are the "Nordic contrast"
 values chosen on 2026-11-23: a pale stone ground with a dark showcase band.
 
 This file is the one source of the family values. Other repos keep only their
@@ -149,9 +149,9 @@ from the Colors table below.
 | House | khe.ee/ha | `house` | `house` |
 | Games | the games.khe.ee hub and its privacy page | `games` | `games` |
 
-AI Seiklus (`adventure`) and Tarkade mängud (`study`) live inside the Games
-room: their colours mark their rows on the hub and the `.ee` of their own
-headers. `study` is proposed; khe-study has no single accent yet.
+AI Seiklus (`adventure`) and Nupukas (`study`) live inside the Games room:
+their colours mark their rows on the hub, and `adventure` the `.ee` of its own
+header. Nupukas has no KHE header (estate ADR-035 point 17).
 
 `data-room` on `<html>` maps the room to two properties: `--room` for fills
 and dots, `--room-text` for text, the `.ee` and the focus ring. Trips is the
@@ -194,7 +194,7 @@ the four it uses in both themes, so it renders on the game pages too. The
 | house-ground | #e4eaee | #070d1d | the house drawing's ground only |
 | games | #8a5b12 | #e2b253 | Games hub accent and text |
 | adventure | #9a6420 | #e5ad5e | AI Seiklus (dark only in the game) |
-| study | #2f6b3a | #7cc28a | Tarkade mängud |
+| study | #2f6b3a | #7cc28a | Nupukas on the hub |
 
 `primary` in the frontmatter is `ink`: the family's one filled button is ink
 on paper, so no tool invents a primary hue.
@@ -250,7 +250,7 @@ The KHE.ee mark leads to the khe.ee front page from every room. After it,
 on every page but the khe.ee landing, the current room's name with a chevron
 ("Mängud ⌄") opens the rooms list: every room in a fixed order, each with
 its dot, its name and a short note, the current one marked with a check. Inside
-an app the app's name follows after a slash ("Mängud ⌄ / Tarkade mängud"). On a
+an app the app's name follows after a slash ("Mängud ⌄ / AI Seiklus"). On a
 phone, from 520px down to just above 360px, an app's header shows the room's
 chevron without its name, so the app's name fits; beside an app's own action
 the app's name gives way instead. A
@@ -271,9 +271,8 @@ ground, the type, the surfaces, the controls, dialogs, notifications, menus
 and lists around a room's content use the values and rules in this file.
 Play areas, canvases, maps and the house drawing keep their own look, within
 the design check's baseline, which only shrinks. A room whose shell does not
-meet this yet says so in its `AGENTS.md`. The content of Tarkade mängud and AI
-Seiklus keeps its own look, set in each repo's design docs, with the chrome
-around it on the family
+meet this yet says so in its `AGENTS.md`. The content of AI Seiklus keeps its own
+look, set in its repo's design docs, with the chrome around it on the family
 ([estate ADR-035](https://github.com/khelias/khe-architecture/blob/main/decisions/035-family-shell-and-design-check-with-its-exceptions.md) point 13).
 The Stories room's content keeps
 its own look, system type, a reading serif, large radii and a material behind

@@ -57,11 +57,11 @@
   <ul>
     <li data-i18n-html="storageLocale">The language choice is stored under <code>app_locale</code>, so it carries between the launcher and the games.</li>
     <li data-i18n-html="storageConsent">The analytics choice is stored under <code>khe.analyticsConsent.v1</code>.</li>
-    <li data-i18n-html="storageStudy"><strong>Smart Games (/study/)</strong> stores game state, such as level progress, in the browser. The server never receives it.</li>
+    <li data-i18n-html="storageStudy"><strong>Nupukas (/study/)</strong> stores game state, such as level progress, in the browser. The server never receives it.</li>
     <li data-i18n-html="storageAdventure"><strong>AI Adventure (/adventure/)</strong> stores game settings and state in the browser.</li>
     <li data-i18n-html="storageLocal">All of it stays in your browser's <code>localStorage</code> until you clear it.</li>
-    <li data-i18n-html="storageView"><code>khe-view:/study/</code> and <code>khe-view:/adventure/</code> note whether you came to a game from another khe.ee or games.khe.ee page, so the game keeps the site's header for the rest of the visit. The game reads where the visit came from in your browser, and nothing is sent anywhere. They stay in <code>sessionStorage</code> until you close the tab.</li>
-    <li data-i18n-html="storageOffline"><strong>Smart Games</strong> and <strong>AI Adventure</strong> set up a service worker in your browser, which keeps the game's own files in the browser's cache (Cache Storage), so the game opens without a connection. The cache holds no personal data and nothing in it is sent to the site. To remove it, clear the data of games.khe.ee in your browser's settings, which also clears your game progress, and uninstall the app if you installed it.</li>
+    <li data-i18n-html="storageView"><code>khe-view:/adventure/</code> notes whether you came to AI Adventure from another khe.ee or games.khe.ee page, so the game keeps the site's header for the rest of the visit. The game reads where the visit came from in your browser, and nothing is sent anywhere. It stays in <code>sessionStorage</code> until you close the tab.</li>
+    <li data-i18n-html="storageOffline"><strong>Nupukas</strong> and <strong>AI Adventure</strong> set up a service worker in your browser, which keeps the game's own files in the browser's cache (Cache Storage), so the game opens without a connection. The cache holds no personal data and nothing in it is sent to the site. To remove it, clear the data of games.khe.ee in your browser's settings, which also clears your game progress, and uninstall the app if you installed it.</li>
   </ul>
 
   <h2 data-i18n="adventureHeading">AI Adventure</h2>
@@ -133,11 +133,11 @@
       storageHeading: 'Brauseri salvestus',
       storageLocale: '<code>app_locale</code> hoiab sinu keelevalikut, et see kehtiks nii mängude avalehel kui ka mängudes.',
       storageConsent: 'Analüütikavalik salvestatakse väljale <code>khe.analyticsConsent.v1</code>.',
-      storageStudy: '<strong>Tarkade mängud (/study/)</strong> salvestavad mänguseisu, näiteks taseme edenemise, brauserisse. Serverisse seda ei saadeta.',
+      storageStudy: '<strong>Nupukas (/study/)</strong> salvestab mänguseisu, näiteks taseme edenemise, brauserisse. Serverisse seda ei saadeta.',
       storageAdventure: '<strong>AI Seiklus (/adventure/)</strong> salvestab mänguseaded ja mänguseisu brauserisse.',
       storageLocal: 'Kõik see jääb sinu brauseri kohalikku salvestusruumi (<code>localStorage</code>), kuni sa selle kustutad.',
-      storageView: '<code>khe-view:/study/</code> ja <code>khe-view:/adventure/</code> jätavad meelde, kas tulid mängu juurde mõnelt teiselt khe.ee või games.khe.ee lehelt, et mäng näitaks ülejäänud külastuse ajal saidi päist. Mäng vaatab sinu brauseris, kust külastus algas, ja midagi ei saadeta kuhugi. Väärtused jäävad seansi salvestusruumi (<code>sessionStorage</code>), kuni sa vahekaardi sulged.',
-      storageOffline: '<strong>Tarkade mängud</strong> ja <strong>AI Seiklus</strong> seavad sinu brauseris sisse taustaskripti (service worker), mis hoiab mängu enda faile brauseri vahemälus (Cache Storage), et mäng avaneks ka ilma võrguta. Vahemälus ei ole isikuandmeid ja sealt ei saadeta saidile midagi. Eemaldamiseks kustuta brauseri seadetes saidi games.khe.ee andmed (see kustutab ka mänguseisu). Kui oled rakenduse paigaldanud, eemalda ka see.',
+      storageView: '<code>khe-view:/adventure/</code> jätab meelde, kas tulid AI Seikluse juurde mõnelt teiselt khe.ee või games.khe.ee lehelt, et mäng näitaks ülejäänud külastuse ajal saidi päist. Mäng vaatab sinu brauseris, kust külastus algas, ja midagi ei saadeta kuhugi. Väärtus jääb seansi salvestusruumi (<code>sessionStorage</code>), kuni sa vahekaardi sulged.',
+      storageOffline: '<strong>Nupukas</strong> ja <strong>AI Seiklus</strong> seavad sinu brauseris sisse taustaskripti (service worker), mis hoiab mängu enda faile brauseri vahemälus (Cache Storage), et mäng avaneks ka ilma võrguta. Vahemälus ei ole isikuandmeid ja sealt ei saadeta saidile midagi. Eemaldamiseks kustuta brauseri seadetes saidi games.khe.ee andmed (see kustutab ka mänguseisu). Kui oled rakenduse paigaldanud, eemalda ka see.',
       adventureHeading: 'AI Seiklus',
       adventureAge: 'AI Seiklus on mõeldud ainult täiskasvanutele (18+).',
       adventureBody: 'Loo kirjutamiseks saadab AI Seiklus mängijate sisestatud teksti selle saidi serveri kaudu tehisintellekti teenusepakkujale. Saadetakse seltskonna kirjeldus koos selles olevate nimedega, koht, detail, iga käigu valikud ja vaba tekst, enda kirjutatud algus (kui see on olemas) ning mänguseaded.',
@@ -187,11 +187,11 @@
       storageHeading: 'Browser storage',
       storageLocale: 'The language choice is stored under <code>app_locale</code>, so it carries between the launcher and the games.',
       storageConsent: 'The analytics choice is stored under <code>khe.analyticsConsent.v1</code>.',
-      storageStudy: '<strong>Smart Games (/study/)</strong> stores game state, such as level progress, in the browser. The server never receives it.',
+      storageStudy: '<strong>Nupukas (/study/)</strong> stores game state, such as level progress, in the browser. The server never receives it.',
       storageAdventure: '<strong>AI Adventure (/adventure/)</strong> stores game settings and state in the browser.',
       storageLocal: 'All of it stays in your browser\'s <code>localStorage</code> until you clear it.',
-      storageView: '<code>khe-view:/study/</code> and <code>khe-view:/adventure/</code> note whether you came to a game from another khe.ee or games.khe.ee page, so the game keeps the site\'s header for the rest of the visit. The game reads where the visit came from in your browser, and nothing is sent anywhere. They stay in <code>sessionStorage</code> until you close the tab.',
-      storageOffline: '<strong>Smart Games</strong> and <strong>AI Adventure</strong> set up a service worker in your browser, which keeps the game\'s own files in the browser\'s cache (Cache Storage), so the game opens without a connection. The cache holds no personal data and nothing in it is sent to the site. To remove it, clear the data of games.khe.ee in your browser\'s settings, which also clears your game progress, and uninstall the app if you installed it.',
+      storageView: '<code>khe-view:/adventure/</code> notes whether you came to AI Adventure from another khe.ee or games.khe.ee page, so the game keeps the site\'s header for the rest of the visit. The game reads where the visit came from in your browser, and nothing is sent anywhere. It stays in <code>sessionStorage</code> until you close the tab.',
+      storageOffline: '<strong>Nupukas</strong> and <strong>AI Adventure</strong> set up a service worker in your browser, which keeps the game\'s own files in the browser\'s cache (Cache Storage), so the game opens without a connection. The cache holds no personal data and nothing in it is sent to the site. To remove it, clear the data of games.khe.ee in your browser\'s settings, which also clears your game progress, and uninstall the app if you installed it.',
       adventureHeading: 'AI Adventure',
       adventureAge: 'AI Adventure is for adults only (18+).',
       adventureBody: 'To write the story, AI Adventure sends what the players enter through this site\'s server to an AI provider: the group description with any names in it, the place, the detail, the choices and free text of each turn, and your own premise if you write one, together with the game settings.',
