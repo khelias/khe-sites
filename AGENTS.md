@@ -21,7 +21,8 @@ in every room, one accent per room shown in the chrome only in the `.ee` and
 as the room's dot in the rooms list (the mark's block is Home red in every
 room), light and dark following the system
 setting. khe-sites owns the family [`DESIGN.md`](DESIGN.md), the one source
-of the family values; the apps copy them into their `--khe-header-*` values.
+of the family values; the apps take the header's, the footer's and the
+typeface from `@khelias/ui`, whose colours check compares with it.
 `npm run check` starts with `khe-design-lint` from `@khelias/ui`, the family's
 design check (estate ADR-035 point 8; usage in khe-ui `AGENTS.md`), over
 `src/` against `khe-design-lint-baseline.json`. The
@@ -295,7 +296,7 @@ reaches khe.ee at the next deploy here.
   `renderSiteFooter` in the page's language: GitHub and LinkedIn with their
   marks, Privacy (`data-link="privacy"`), and the hosting line. Its strings
   are `SITE_FOOTER_COPY` in `site-locale.js`, merged like the header's;
-  `site.css` sets its `--khe-footer-*` values from the family tokens and
+  its look is the package's, and `site.css` sets only its focus colour and
   places it per page. Every page but `/ha/` and `/ha/demo/` has exactly one (check).
 - Nothing in the sources carries `?v=`: after the pages are built, the build
   stamps every root-relative `.css`, `.js`, `.json`, picture and film URL in
@@ -357,8 +358,8 @@ reaches khe.ee at the next deploy here.
   whole in the markup, for the stamper.
 - All text uses Familjen Grotesk (`DESIGN.md` "Typography"; the variable latin and
   latin-ext files and their `OFL.txt` come from `@khelias/ui`, and the build
-  copies them to `/assets/fonts/`), mono labels the system mono stack. Check fails when `site-header.css` or `site.css` loads a font file that is
-  not there.
+  copies them to `/assets/fonts/`), mono labels the system mono stack. Check fails when the
+  built `site-header.css` does not load both, or one was not built.
 - This repo's own decisions are in `docs/decisions/`, in the estate ADRs'
   heading and status pattern.
 - ADRs render through `scripts/markdown.mjs`, which throws with file and line
