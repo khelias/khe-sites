@@ -341,6 +341,67 @@ items. The exceptions are the landing's boxes, the ADR page's rail (below) and
 the workshop's cabinet, the landing's red box with five, three or two parts on
 a shelf by the window's width.
 
+### The lit world
+
+The rendered pictures of khe.ee, the landing's boxes, the rooms on `/agents/`
+and the home server's page, are one world: a toy theatre, modelled in Blender
+with the helpers in `film/kit.py`. A new picture starts from the nearest scene
+in `film/`. A room of the family with a look of its own keeps that ([estate
+ADR-035](https://github.com/khelias/khe-architecture/blob/main/decisions/035-family-shell-and-design-check-with-its-exceptions.md)).
+
+**What stands in it.** A small stage with walls, floor and an open front. On
+it one idea, read at a glance at 180px: a subject with a companion or two, or
+a few things that say it together, as the study's clock, abacus and sum do.
+Things are toys and models of real ones: simple solid shapes, true in their
+parts, a little too thick. The KHE cube, its red box or, in a room without
+either, one red thing ties each scene to the family. No people; a hand is a
+robot arm. Never the real house, server or family, never a screenshot, no logo
+of others: the house is the demo house, the parts in the workshop are
+published ones.
+
+**Colour.** One hue fills the walls, deep or pale, never grey, and a row of
+scenes never repeats it; a sky is a `gradient()` on the back wall, not a
+photo. Taken on the landing: dusk violet, ivory, night blue and sky above;
+dark teal, ivory, green and violet below. The things on the stage start from
+the toy box: Home red `#d12839`, teal `#2aa6a0`, yellow `#f2b632`, blue
+`#2d62b8`, ivory `#efece4`, charcoal `#2b2e33`. Orange, green and purple tell
+many small things apart; wood, plants and food keep their own colour.
+
+**Materials.** Walls, paper and grass are matte (roughness 0.8 or more),
+things are painted and lacquered (0.3 to 0.45 with a coat), wood lies between
+(0.5 to 0.6). A floor is as its place would be, matte or glossy. A thing's
+edges are rounded by a bevel that catches the light. Grain, where wood or
+grass needs it, is a faint bump; only the demo house brings picture textures.
+
+**Light.** A large soft lamp from the upper front, in the middle or left of
+it, lights the stage. Its tint is near white, or leans to the scene's hue:
+blue at night, orange by a desk lamp. A weaker one opens the shadows; in the
+boxes it has another tint. The sky around stays near dark, so the corners fall
+off. A light in the scene, if it has one, is a `glow()` with a small lamp
+beside it, and may take over. `film.py` lights the boxes from outside too; a
+world adds only its own lamps. The view is `cycles()`'s, AgX.
+
+**Camera.** It looks in from the front, level or a little from above, and is
+the same for every box and every `/agents/` room, set by the runner and not
+the scene. Everything is sharp.
+
+**Words.** None in the picture, except letters that are things: the cube's K,
+H and E, letter and number blocks, a clock's face. Names and text are HTML, so
+one picture serves both languages: under a box or the server's room, on
+`/agents/` over the wall left empty, beside the scene or above it.
+
+**Movement.** A box wakes with its lights; then one thing happens once, eased
+with `ss()` or `out()`, in about 3 to 5 seconds, and it ends in a still that
+the page also shows without the film. Small life may go on beside it, such as
+blinking diodes. The camera stands still, save in the landing's opening. No
+loop, no sound.
+
+**Shapes and weight.** A room is composed twice, wide and tall, not cropped; a
+box is square. A still is a WebP of at most 170 KB, a film under 300 KB, the
+landing's opening 720 KB. The server page's house taken apart is the one
+exception: seen from outside, without perspective, on a pale ground, with the
+names beside its parts.
+
 ### The opening
 
 The landing is one stage: the KHE cube, eight small cubes, comes apart into
@@ -356,20 +417,16 @@ wider than 1100px its kind; a name wraps to two lines at most and underlines in
 the room's accent on hover. The boxes look the same in both themes; only the
 ground behind them changes.
 
-A world is modelled for its project, never a screenshot of the page and never
-anything of the real house or family: the house is the demo house, the parts in
-the workshop are published ones. A project past the eighth gets its own still
-in a row under the stage and is not in the film; from about twelve, group them.
+A project past the eighth gets its own still in a row under the stage and is
+not in the film; from about twelve, group them.
 
 ### The house
 
 `/agents/` is a red house cut open, five rooms tall, and the rooms tell how a
 change is made: the drawing of what is wanted, the plan, the building, the
-check and the finished KHE cube. The rooms are Blender scenes from the
-landing's world; their text is HTML in the empty part of the wall, the left of
-a wide room and, from 720px down, the upper half of a tall one. A room keeps
-its picture's shape and grows when its text needs more. The walls keep their
-colours in both themes, each with a text colour of its own.
+check and the finished KHE cube. A room keeps its picture's shape, tall from
+720px down, and grows when its text needs more. The walls keep their colours in
+both themes, each with a text colour of its own.
 
 A room has a title and one short paragraph, no step number, icon or legend.
 The numbers stand inside the sentences, from the agent loop's snapshot, and
@@ -391,8 +448,7 @@ two by two.
 Under it the house stands taken apart, one floor for each place the server
 depends on: the cloud, the server, the two disks. A name stands at its thing,
 on a short line where it is lifted clear of a neighbour, and is HTML, as is
-everything else said there. The weak spots follow, in words. Nothing in the
-pictures is the real server, home or family.
+everything else said there. The weak spots follow, in words.
 
 ### Decisions page and ADR pages
 
