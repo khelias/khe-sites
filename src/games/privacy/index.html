@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Privacy | KHE</title>
-  <meta name="description" content="Privacy notice for KHE Games, including analytics, browser local storage, AI Adventure providers, and hosting.">
+  <meta name="description" content="Privacy notice for KHE Games, including analytics, browser local storage, the AI Adventure game, and hosting.">
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://games.khe.ee/privacy">
   <link rel="alternate" hreflang="et" href="https://games.khe.ee/privacy?lang=et">
@@ -18,13 +18,13 @@
   <meta property="og:url" content="https://games.khe.ee/privacy">
   <meta property="og:site_name" content="KHE Games">
   <meta property="og:title" content="Privacy | KHE">
-  <meta property="og:description" content="Privacy notice for KHE Games, including analytics, browser local storage, AI Adventure providers, and hosting.">
+  <meta property="og:description" content="Privacy notice for KHE Games, including analytics, browser local storage, the AI Adventure game, and hosting.">
   <meta property="og:image" content="https://games.khe.ee/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Privacy | KHE">
-  <meta name="twitter:description" content="Privacy notice for KHE Games, including analytics, browser local storage, AI Adventure providers, and hosting.">
+  <meta name="twitter:description" content="Privacy notice for KHE Games, including analytics, browser local storage, the AI Adventure game, and hosting.">
   <meta name="twitter:image" content="https://games.khe.ee/og-image.png">
   <link rel="preload" href="/assets/fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="modulepreload" href="/assets/theme.js">
@@ -38,7 +38,7 @@
 
 <main>
   <h1 data-i18n="heading">Privacy</h1>
-  <p class="updated" data-i18n="updated">Last updated: 2026-11-27</p>
+  <p class="updated" data-i18n="updated">Last updated: 2026-12-23</p>
 
   <p data-i18n="intro">This notice explains what personal data games.khe.ee handles, why, and what your rights are. The site has no advertising and no user accounts, and it does no profiling or tracking for advertising.</p>
 
@@ -58,22 +58,17 @@
     <li data-i18n-html="storageLocale">The language choice is stored under <code>app_locale</code>, so it carries between the launcher and the games.</li>
     <li data-i18n-html="storageConsent">The analytics choice is stored under <code>khe.analyticsConsent.v1</code>.</li>
     <li data-i18n-html="storageStudy"><strong>Nupukas (/study/)</strong> stores game state, such as level progress, in the browser. The server never receives it.</li>
-    <li data-i18n-html="storageAdventure"><strong>AI Adventure (/adventure/)</strong> stores game settings and state in the browser.</li>
+    <li data-i18n-html="storageAdventure"><strong>AI Adventure (/adventure/)</strong> keeps the code of the game you are in and the key to your place in it, so you find your way back after a reload or after closing the tab. Both go when you leave the game or it ends.</li>
     <li data-i18n-html="storageLocal">All of it stays in your browser's <code>localStorage</code> until you clear it.</li>
     <li data-i18n-html="storageView"><code>khe-view:/adventure/</code> notes whether you came to AI Adventure from another khe.ee or games.khe.ee page, so the game keeps the site's header for the rest of the visit. The game reads where the visit came from in your browser, and nothing is sent anywhere. It stays in <code>sessionStorage</code> until you close the tab.</li>
     <li data-i18n-html="storageOffline"><strong>Nupukas</strong> and <strong>AI Adventure</strong> set up a service worker in your browser, which keeps the game's own files in the browser's cache (Cache Storage), so the game opens without a connection. The cache holds no personal data and nothing in it is sent to the site. To remove it, clear the data of games.khe.ee in your browser's settings, which also clears your game progress, and uninstall the app if you installed it.</li>
   </ul>
 
   <h2 data-i18n="adventureHeading">AI Adventure</h2>
-  <p data-i18n="adventureAge">AI Adventure is for adults only (18+).</p>
-  <p data-i18n="adventureBody">To write the story, AI Adventure sends what the players enter through this site's server to an AI provider: the group description with any names in it, the place, the detail, the choices and free text of each turn, and your own premise if you write one, together with the game settings.</p>
-  <p data-i18n="providersBody">The text goes to one of these providers:</p>
-  <ul>
-    <li data-i18n-html="geminiProvider"><strong>Google</strong> (Gemini API, the default). Because the game is run from the EEA, the <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">Gemini API terms</a> apply their paid-service data terms: Google does not use prompts and responses to improve its products, and logs them for a limited period only to detect abuse. Data may be processed in the United States and other countries; Google's <a href="https://business.safety.google/processorterms/" target="_blank" rel="noopener">data processing addendum</a> relies on the EU-U.S. Data Privacy Framework and Standard Contractual Clauses.</li>
-    <li data-i18n-html="anthropicProvider"><strong>Anthropic</strong> (Claude, used only if chosen in the game settings). Under its <a href="https://www.anthropic.com/legal/commercial-terms" target="_blank" rel="noopener">commercial terms</a>, Anthropic does not train models on API content. Anthropic is based in the United States; its <a href="https://www.anthropic.com/legal/data-processing-addendum" target="_blank" rel="noopener">data processing addendum</a> relies on Standard Contractual Clauses.</li>
-  </ul>
-  <p data-i18n="proxyBody">The server does not log what players enter. Its error logs may contain short fragments of the AI's response. To limit usage, it keeps request and token counters per IP address in memory for up to 24 hours.</p>
-  <p data-i18n-html="advice"><strong>Tip:</strong> entering names or other personal details is not required, and the game works with made-up names too. Enter only what everyone at the table is fine sending to the AI provider.</p>
+  <p data-i18n="adventureAge">Children may play too, together with an adult.</p>
+  <p data-i18n="adventureBody">The names and answers that players enter go to this site's server, which shows them to the others in the same game. They are not sent to an AI provider: the judge in the game does not use AI at the moment. This page will change before it does.</p>
+  <p data-i18n="proxyBody">The server keeps a game in memory only and does not log what players enter. A game is gone two hours after it was last played, or sooner when the server is updated. To limit misuse, the server counts per IP address how many games are opened and how many wrong codes are tried, in memory for about an hour.</p>
+  <p data-i18n-html="advice"><strong>Tip:</strong> first names or made-up names are enough. Do not enter surnames, addresses or anything the others at the table should not see.</p>
 
   <h2 data-i18n="hostingHeading">Hosting, recipients and transfers</h2>
   <ul>
@@ -87,15 +82,15 @@
     <li data-i18n="basisAnalytics">Analytics: your consent (GDPR Art. 6(1)(a)).</li>
     <li data-i18n="basisEdgeCounts">Visit totals: legitimate interest in knowing which pages are read (GDPR Art. 6(1)(f)).</li>
     <li data-i18n="basisHosting">Hosting, Cloudflare's security features, server logs and usage limits: legitimate interest in running the site securely, keeping it available and preventing abuse (GDPR Art. 6(1)(f)).</li>
-    <li data-i18n="basisAdventure">AI Adventure: legitimate interest in providing the game that the players start (GDPR Art. 6(1)(f)). Text is sent only when you start or continue a story.</li>
+    <li data-i18n="basisAdventure">AI Adventure: legitimate interest in providing the game that the players start (GDPR Art. 6(1)(f)).</li>
   </ul>
 
   <h2 data-i18n="retentionHeading">How long data is kept</h2>
   <ul>
     <li data-i18n-html="retentionCookie"><code>__cf_bm</code> cookie: about 30 minutes.</li>
     <li data-i18n="retentionLogs">Server logs: 30 days.</li>
-    <li data-i18n="retentionCounters">Usage counters: up to 24 hours, in memory only.</li>
-    <li data-i18n="retentionProviders">AI providers: under their own terms linked above.</li>
+    <li data-i18n="retentionCounters">Usage counters: about an hour, in memory only.</li>
+    <li data-i18n="retentionAdventure">A game of AI Adventure: up to two hours after it was last played, in memory only.</li>
     <li data-i18n-html="retentionStorage">Browser storage: until you clear it; the <code>khe-view:</code> keys: until you close the tab.</li>
     <li data-i18n="retentionOffline">The games' cache: until a newer version replaces it or you clear the site's data.</li>
     <li data-i18n="retentionAnalytics">Analytics: the site owner sees only aggregate statistics in Cloudflare.</li>
@@ -118,9 +113,9 @@
   const COPY = {
     et: {
       title: 'Privaatsus | KHE',
-      description: 'KHE Games privaatsusteave analüütika, brauseri kohaliku salvestuse, AI Seikluse teenusepakkujate ja majutuse kohta.',
+      description: 'KHE Games privaatsusteave analüütika, brauseri kohaliku salvestuse, AI Seikluse mängu ja majutuse kohta.',
       heading: 'Privaatsus',
-      updated: 'Uuendatud: 2026-11-27',
+      updated: 'Uuendatud: 2026-12-23',
       intro: 'Siin on kirjas, milliseid isikuandmeid games.khe.ee töötleb, miks ja millised õigused sul on. Saidil ei ole reklaame ega kasutajakontosid ning see ei profileeri sind ega jälgi sind reklaami eesmärgil.',
       controllerHeading: 'Vastutav töötleja ja kontakt',
       controllerBody: 'Vastutav töötleja on Kaido Henrik Elias, kes peab saiti games.khe.ee eraisikuna. Andmeid puudutavate küsimuste ja oma õiguste kasutamiseks kirjuta aadressil <a href="mailto:kaidoelias@gmail.com">kaidoelias@gmail.com</a>.',
@@ -134,18 +129,15 @@
       storageLocale: '<code>app_locale</code> hoiab sinu keelevalikut, et see kehtiks nii mängude avalehel kui ka mängudes.',
       storageConsent: 'Analüütikavalik salvestatakse väljale <code>khe.analyticsConsent.v1</code>.',
       storageStudy: '<strong>Nupukas (/study/)</strong> salvestab mänguseisu, näiteks taseme edenemise, brauserisse. Serverisse seda ei saadeta.',
-      storageAdventure: '<strong>AI Seiklus (/adventure/)</strong> salvestab mänguseaded ja mänguseisu brauserisse.',
+      storageAdventure: '<strong>AI Seiklus (/adventure/)</strong> hoiab brauseris mängu koodi ja sinu koha võtit, et saaksid pärast lehe uuesti laadimist või vahekaardi sulgemist mängu tagasi. Mõlemad kustuvad, kui lahkud mängust või mäng lõpeb.',
       storageLocal: 'Kõik see jääb sinu brauseri kohalikku salvestusruumi (<code>localStorage</code>), kuni sa selle kustutad.',
       storageView: '<code>khe-view:/adventure/</code> jätab meelde, kas tulid AI Seikluse juurde mõnelt teiselt khe.ee või games.khe.ee lehelt, et mäng näitaks ülejäänud külastuse ajal saidi päist. Mäng vaatab sinu brauseris, kust külastus algas, ja midagi ei saadeta kuhugi. Väärtus jääb seansi salvestusruumi (<code>sessionStorage</code>), kuni sa vahekaardi sulged.',
       storageOffline: '<strong>Nupukas</strong> ja <strong>AI Seiklus</strong> seavad sinu brauseris sisse taustaskripti (service worker), mis hoiab mängu enda faile brauseri vahemälus (Cache Storage), et mäng avaneks ka ilma võrguta. Vahemälus ei ole isikuandmeid ja sealt ei saadeta saidile midagi. Eemaldamiseks kustuta brauseri seadetes saidi games.khe.ee andmed (see kustutab ka mänguseisu). Kui oled rakenduse paigaldanud, eemalda ka see.',
       adventureHeading: 'AI Seiklus',
-      adventureAge: 'AI Seiklus on mõeldud ainult täiskasvanutele (18+).',
-      adventureBody: 'Loo kirjutamiseks saadab AI Seiklus mängijate sisestatud teksti selle saidi serveri kaudu tehisintellekti teenusepakkujale. Saadetakse seltskonna kirjeldus koos selles olevate nimedega, koht, detail, iga käigu valikud ja vaba tekst, enda kirjutatud algus (kui see on olemas) ning mänguseaded.',
-      providersBody: 'Tekst läheb ühele neist teenusepakkujatest:',
-      geminiProvider: '<strong>Google</strong> (Gemini API, vaikimisi). Kuna mängu pakutakse Euroopa Majanduspiirkonnast, kehtivad <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">Gemini API tingimuste</a> järgi tasulise teenuse andmetingimused: Google ei kasuta päringuid ega vastuseid oma toodete arendamiseks ning logib neid piiratud aja jooksul ainult kuritarvituste avastamiseks. Andmeid võidakse töödelda Ameerika Ühendriikides ja teistes riikides; Google\'i <a href="https://business.safety.google/processorterms/" target="_blank" rel="noopener">andmetöötluse lisa</a> tugineb ELi-USA andmekaitseraamistikule ja andmekaitse tüüptingimustele (Standard Contractual Clauses).',
-      anthropicProvider: '<strong>Anthropic</strong> (Claude, ainult siis, kui see on mänguseadetes valitud). <a href="https://www.anthropic.com/legal/commercial-terms" target="_blank" rel="noopener">Ärikasutuse tingimuste</a> järgi ei kasuta Anthropic API kaudu saadetud sisu mudelite treenimiseks. Anthropic asub Ameerika Ühendriikides; Anthropicu <a href="https://www.anthropic.com/legal/data-processing-addendum" target="_blank" rel="noopener">andmetöötluse lisa</a> tugineb andmekaitse tüüptingimustele (Standard Contractual Clauses).',
-      proxyBody: 'Server ei logi mängijate sisestatud teksti. Selle vealogid võivad sisaldada lühikesi katkendeid tehisintellekti vastusest. Kasutuse piiramiseks hoiab server iga IP-aadressi päringute ja tokenite loendureid mälus kuni 24 tundi.',
-      advice: '<strong>Soovitus:</strong> nimede ega muude isikuandmete sisestamine ei ole kohustuslik, mäng töötab ka väljamõeldud nimedega. Sisesta ainult seda, mida kõik laua taga olijad on nõus tehisintellekti teenusepakkujale saatma.',
+      adventureAge: 'Mängida võivad ka lapsed koos täiskasvanuga.',
+      adventureBody: 'Mängijate sisestatud nimed ja vastused jõuavad selle saidi serverisse, mis näitab neid teistele samas mängus. Tehisintellekti teenusepakkujale neid ei saadeta: mängu kohtunik praegu tehisintellekti ei kasuta. Enne kui see muutub, muutub ka see leht.',
+      proxyBody: 'Server hoiab mängu ainult mälus ega logi mängijate sisestatud teksti. Mäng kaob, kui seda pole kaks tundi mängitud, või varem, kui server uueneb. Kuritarvitamise piiramiseks loeb server, mitu mängu ühelt IP-aadressilt luuakse ja mitu valet koodi proovitakse. Need arvud on mälus umbes tunni.',
+      advice: '<strong>Soovitus:</strong> piisab eesnimest või väljamõeldud nimest. Ära sisesta perekonnanimesid, aadresse ega midagi, mida teised mängijad näha ei tohiks.',
       hostingHeading: 'Majutus, vastuvõtjad ja edastamine',
       hostingServer: 'Sait töötab koduserveris Eestis ja fondid ning skriptid tulevad sealt. Kui see ei vasta, näitab Cloudflare staatiliste lehtede koopiat.',
       hostingCloudflare: 'Avalik ligipääs käib läbi ettevõtte Cloudflare, Inc. teenuste (DNS, tunnel, TLS-ühenduse lõpp-punkt, botikaitse, külastuste loendus ja sinu nõusolekul analüütika). Cloudflare näeb päringu andmeid, näiteks IP-aadressi, URL-i ja brauseri tunnust (user agent). Cloudflare asub Ameerika Ühendriikides; andmete edastamine sinna põhineb Cloudflare\'i sertifitseeringul ELi-USA andmekaitseraamistikus (EU-U.S. Data Privacy Framework).',
@@ -154,12 +146,12 @@
       basisAnalytics: 'Analüütika: sinu nõusolek (isikuandmete kaitse üldmääruse ehk IKÜM art 6 lg 1 punkt a).',
       basisEdgeCounts: 'Külastuste koondarvud: õigustatud huvi teada, milliseid lehti loetakse (IKÜM art 6 lg 1 punkt f).',
       basisHosting: 'Majutus, Cloudflare\'i turvafunktsioonid, serveri logid ja kasutuspiirangud: õigustatud huvi hoida sait turvaline ja kättesaadav ning vältida kuritarvitamist (IKÜM art 6 lg 1 punkt f).',
-      basisAdventure: 'AI Seiklus: õigustatud huvi pakkuda mängu, mille mängijad ise käivitavad (IKÜM art 6 lg 1 punkt f). Tekst saadetakse ainult siis, kui mängijad lugu alustavad või seda jätkavad.',
+      basisAdventure: 'AI Seiklus: õigustatud huvi pakkuda mängu, mille mängijad ise käivitavad (IKÜM art 6 lg 1 punkt f).',
       retentionHeading: 'Kui kaua andmeid hoitakse',
       retentionCookie: 'Küpsis <code>__cf_bm</code>: umbes 30 minutit.',
       retentionLogs: 'Serveri logid: 30 päeva.',
-      retentionCounters: 'Kasutusloendurid: kuni 24 tundi, ainult mälus.',
-      retentionProviders: 'Tehisintellekti teenusepakkujad: nende endi ülal viidatud tingimuste järgi.',
+      retentionCounters: 'Kasutusloendurid: umbes tund, ainult mälus.',
+      retentionAdventure: 'AI Seikluse mäng: kuni kaks tundi pärast viimast mängimist, ainult mälus.',
       retentionStorage: 'Brauseri salvestus: kuni sa selle kustutad; väärtused <code>khe-view:</code>: kuni sa vahekaardi sulged.',
       retentionOffline: 'Mängude vahemälu: kuni uuem versioon selle asendab või sa saidi andmed kustutad.',
       retentionAnalytics: 'Analüütika: saidi omanik näeb Cloudflare\'is ainult koondstatistikat.',
@@ -172,9 +164,9 @@
     },
     en: {
       title: 'Privacy | KHE',
-      description: 'Privacy notice for KHE Games, including analytics, browser local storage, AI Adventure providers, and hosting.',
+      description: 'Privacy notice for KHE Games, including analytics, browser local storage, the AI Adventure game, and hosting.',
       heading: 'Privacy',
-      updated: 'Last updated: 2026-11-27',
+      updated: 'Last updated: 2026-12-23',
       intro: 'This notice explains what personal data games.khe.ee handles, why, and what your rights are. The site has no advertising and no user accounts, and it does no profiling or tracking for advertising.',
       controllerHeading: 'Controller and contact',
       controllerBody: 'The controller is Kaido Henrik Elias, who runs games.khe.ee as a private person. For questions about your data or to use your rights, write to <a href="mailto:kaidoelias@gmail.com">kaidoelias@gmail.com</a>.',
@@ -188,18 +180,15 @@
       storageLocale: 'The language choice is stored under <code>app_locale</code>, so it carries between the launcher and the games.',
       storageConsent: 'The analytics choice is stored under <code>khe.analyticsConsent.v1</code>.',
       storageStudy: '<strong>Nupukas (/study/)</strong> stores game state, such as level progress, in the browser. The server never receives it.',
-      storageAdventure: '<strong>AI Adventure (/adventure/)</strong> stores game settings and state in the browser.',
+      storageAdventure: '<strong>AI Adventure (/adventure/)</strong> keeps the code of the game you are in and the key to your place in it, so you find your way back after a reload or after closing the tab. Both go when you leave the game or it ends.',
       storageLocal: 'All of it stays in your browser\'s <code>localStorage</code> until you clear it.',
       storageView: '<code>khe-view:/adventure/</code> notes whether you came to AI Adventure from another khe.ee or games.khe.ee page, so the game keeps the site\'s header for the rest of the visit. The game reads where the visit came from in your browser, and nothing is sent anywhere. It stays in <code>sessionStorage</code> until you close the tab.',
       storageOffline: '<strong>Nupukas</strong> and <strong>AI Adventure</strong> set up a service worker in your browser, which keeps the game\'s own files in the browser\'s cache (Cache Storage), so the game opens without a connection. The cache holds no personal data and nothing in it is sent to the site. To remove it, clear the data of games.khe.ee in your browser\'s settings, which also clears your game progress, and uninstall the app if you installed it.',
       adventureHeading: 'AI Adventure',
-      adventureAge: 'AI Adventure is for adults only (18+).',
-      adventureBody: 'To write the story, AI Adventure sends what the players enter through this site\'s server to an AI provider: the group description with any names in it, the place, the detail, the choices and free text of each turn, and your own premise if you write one, together with the game settings.',
-      providersBody: 'The text goes to one of these providers:',
-      geminiProvider: '<strong>Google</strong> (Gemini API, the default). Because the game is run from the EEA, the <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">Gemini API terms</a> apply their paid-service data terms: Google does not use prompts and responses to improve its products, and logs them for a limited period only to detect abuse. Data may be processed in the United States and other countries; Google\'s <a href="https://business.safety.google/processorterms/" target="_blank" rel="noopener">data processing addendum</a> relies on the EU-U.S. Data Privacy Framework and Standard Contractual Clauses.',
-      anthropicProvider: '<strong>Anthropic</strong> (Claude, used only if chosen in the game settings). Under its <a href="https://www.anthropic.com/legal/commercial-terms" target="_blank" rel="noopener">commercial terms</a>, Anthropic does not train models on API content. Anthropic is based in the United States; its <a href="https://www.anthropic.com/legal/data-processing-addendum" target="_blank" rel="noopener">data processing addendum</a> relies on Standard Contractual Clauses.',
-      proxyBody: 'The server does not log what players enter. Its error logs may contain short fragments of the AI\'s response. To limit usage, it keeps request and token counters per IP address in memory for up to 24 hours.',
-      advice: '<strong>Tip:</strong> entering names or other personal details is not required, and the game works with made-up names too. Enter only what everyone at the table is fine sending to the AI provider.',
+      adventureAge: 'Children may play too, together with an adult.',
+      adventureBody: 'The names and answers that players enter go to this site\'s server, which shows them to the others in the same game. They are not sent to an AI provider: the judge in the game does not use AI at the moment. This page will change before it does.',
+      proxyBody: 'The server keeps a game in memory only and does not log what players enter. A game is gone two hours after it was last played, or sooner when the server is updated. To limit misuse, the server counts per IP address how many games are opened and how many wrong codes are tried, in memory for about an hour.',
+      advice: '<strong>Tip:</strong> first names or made-up names are enough. Do not enter surnames, addresses or anything the others at the table should not see.',
       hostingHeading: 'Hosting, recipients and transfers',
       hostingServer: 'The site runs on a home server in Estonia, which also serves its fonts and scripts. When it does not answer, Cloudflare shows a copy of the static pages.',
       hostingCloudflare: 'Public access goes through Cloudflare, Inc. (DNS, tunnel, TLS endpoint, bot protection, visit counts and, with your consent, analytics). Cloudflare sees request data such as IP address, URL and browser user agent. Cloudflare is based in the United States; the transfer relies on its certification under the EU-U.S. Data Privacy Framework.',
@@ -208,12 +197,12 @@
       basisAnalytics: 'Analytics: your consent (GDPR Art. 6(1)(a)).',
       basisEdgeCounts: 'Visit totals: legitimate interest in knowing which pages are read (GDPR Art. 6(1)(f)).',
       basisHosting: 'Hosting, Cloudflare\'s security features, server logs and usage limits: legitimate interest in running the site securely, keeping it available and preventing abuse (GDPR Art. 6(1)(f)).',
-      basisAdventure: 'AI Adventure: legitimate interest in providing the game that the players start (GDPR Art. 6(1)(f)). Text is sent only when you start or continue a story.',
+      basisAdventure: 'AI Adventure: legitimate interest in providing the game that the players start (GDPR Art. 6(1)(f)).',
       retentionHeading: 'How long data is kept',
       retentionCookie: '<code>__cf_bm</code> cookie: about 30 minutes.',
       retentionLogs: 'Server logs: 30 days.',
-      retentionCounters: 'Usage counters: up to 24 hours, in memory only.',
-      retentionProviders: 'AI providers: under their own terms linked above.',
+      retentionCounters: 'Usage counters: about an hour, in memory only.',
+      retentionAdventure: 'A game of AI Adventure: up to two hours after it was last played, in memory only.',
       retentionStorage: 'Browser storage: until you clear it; the <code>khe-view:</code> keys: until you close the tab.',
       retentionOffline: 'The games\' cache: until a newer version replaces it or you clear the site\'s data.',
       retentionAnalytics: 'Analytics: the site owner sees only aggregate statistics in Cloudflare.',
