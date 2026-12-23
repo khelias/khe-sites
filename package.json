@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "check": "khe-design-lint && node scripts/build.mjs && node scripts/check.mjs"
+    "check": "npm run check:own && npm run check:sources",
+    "check:own": "khe-design-lint && node --test scripts/last-good-sources.test.mjs",
+    "check:sources": "node scripts/build.mjs && node scripts/check.mjs"
   },
   "engines": {
     "node": ">=24"

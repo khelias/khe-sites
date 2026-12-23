@@ -33,6 +33,9 @@ stricter and stays.
 
 - `npm run check` - build, then static validation of the sources, the
   built pages and `DESIGN.md` against the tokens, after `khe-design-lint`
+  and the tests of `scripts/last-good-sources.mjs`; `check:own` is those two
+  and `check:sources` the rest, which CI and deploy retry on the last good
+  sources (ADR-002)
 - `npm run build` - build `dist/landing` and `dist/games`
 
 ## Layout
@@ -56,6 +59,8 @@ film/        the Blender scenes of the landing's opening, the rooms on
 scripts/
   build.mjs                build dist/
   check.mjs                static checks
+  last-good-sources.mjs    the check step of CI and deploy: the newest sources,
+                           else the last good ones (ADR-002)
   architecture-sources.mjs reads khe-architecture and khe-homelab
   house3d-demo.mjs         runs khe-home-assistant's demo build into
                            dist/landing/ha/demo/ and writes /ha/ around it
@@ -206,6 +211,13 @@ reaches khe.ee at the next deploy here.
   there is no committed snapshot. CI and deploy check both out into
   `.sources/` at `main`, so the architecture page shows khe-homelab's main,
   not what runs on docker-vm.
+- When the check fails on the sources' `main`, CI and deploy check the
+  commits of the last deploy that passed with the newest ones
+  ([ADR-002](docs/decisions/002-a-broken-source-does-not-block-khe-ee.md)):
+  CI passes with a warning, the deploy publishes and ends red naming what it
+  held back. So a green CI run can carry that warning; read it on a change
+  that goes with a source change. A source repo that khe.ee newly reads
+  joins `SOURCES` in `scripts/last-good-sources.mjs`.
 - `/ha/` is the Home Assistant 3D view on khe-home-assistant's made-up
   test house, shown in a window under the page's title. The demo itself is
   `/ha/demo/`: the build runs that repo's `python3 -I

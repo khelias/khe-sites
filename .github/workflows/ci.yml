@@ -71,6 +71,14 @@ jobs:
         with:
           fail-on-severity: moderate
 
+      # The sources of the last deploy that passed with the newest ones (docs/decisions/002).
+      - name: Restore the last good sources
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .sources/last-good-sources.json
+          key: last-good-sources-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: last-good-sources-
+
       - name: Setup Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
@@ -80,8 +88,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # `npm run check`, its source part retried on the last good sources when the newest fail it.
       - name: Check
-        run: npm run check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/last-good-sources.mjs
 
       - name: Build
         run: npm run build
