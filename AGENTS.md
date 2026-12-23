@@ -244,10 +244,11 @@ reaches khe.ee at the next deploy here.
   stamper versions the whole module graph and three.js has one URL (check);
   its STL and replay files carry khe-workshop's own `?v=`. The page links
   `site-header.css` and the room's `room.css`, not `site.css`.
-- The built `/assets/site-header.css` is `@khelias/ui`'s header CSS and its
+- The built `/assets/site-header.css` is `@khelias/ui`'s font, header and
   footer CSS from `node_modules`, followed by `src/shared/site-header.css`, which holds only
-  khe-sites' font (Familjen Grotesk), the family tokens and the
-  `--khe-header-*` values it sets on `.site-header`;
+  the family tokens and the room's accent on `.site-header`; the header's
+  other values are the package's defaults, which check compares with
+  `DESIGN.md`'s Colors table;
   no rule here restyles a `.site-header__*` part. Every page links it
   before `site.css`; `/ha/demo/`, with Home Assistant's own styles, links
   only it. The package sets its defaults on `.site-header`, so a value on
@@ -272,9 +273,7 @@ reaches khe.ee at the next deploy here.
   language other than the one it was built in, and calls `setRoomsLocale`
   from `applyLocale`, so a first locale of `et` and every switch after it
   rewrite the names, notes and `?lang` of every room link. The list's
-  `--khe-header-menu-*` values are set in `site-header.css`; its dots are the
-  package's room accents, which check compares with `DESIGN.md`'s Colors
-  table.
+  colours and its dots, the room accents, are the package's.
 - Theme (estate ADR-014 points 6-7): every page but `/ha/` and `/ha/demo/` follows the system setting
   until the visitor presses the header's toggle (`theme` on the marker,
   label `headerTheme`). The choice is stored under `THEME_STORAGE_KEY`
@@ -357,8 +356,8 @@ reaches khe.ee at the next deploy here.
   film and first picture, `wide` and `tall` (check). Their addresses stand
   whole in the markup, for the stamper.
 - All text uses Familjen Grotesk (`DESIGN.md` "Typography"; the variable latin and
-  latin-ext files and their `OFL.txt` in `src/shared/fonts/`), mono labels
-  the system mono stack. Check fails when `site-header.css` or `site.css` loads a font file that is
+  latin-ext files and their `OFL.txt` come from `@khelias/ui`, and the build
+  copies them to `/assets/fonts/`), mono labels the system mono stack. Check fails when `site-header.css` or `site.css` loads a font file that is
   not there.
 - This repo's own decisions are in `docs/decisions/`, in the estate ADRs'
   heading and status pattern.

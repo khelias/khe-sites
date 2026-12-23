@@ -280,26 +280,39 @@ await runReportingSourceErrors(async () => {
     }
   }
   // It floats like the rooms list, so it carries the same shadow.
-  const menuShadow = tokenCss.match(/--khe-header-menu-shadow:\s*([^;]+);/)?.[1];
+  const packageCss = Object.fromEntries(await Promise.all(['font', 'site-header', 'site-footer']
+    .map(async (name) => [name, await readFile(fileURLToPath(import.meta.resolve(`@khelias/ui/${name}.css`)), 'utf8')])));
+  const menuShadow = packageCss['site-header'].match(/--khe-header-menu-shadow:\s*([^;]+);/)?.[1];
   const consentShadow = consentCss.match(/box-shadow:\s*([^;]+);/)?.[1];
   if (!menuShadow || consentShadow !== menuShadow) {
-    throw new Error(`${consentName}: box-shadow ${consentShadow} is not site-header.css's --khe-header-menu-shadow ${menuShadow}`);
+    throw new Error(`${consentName}: box-shadow ${consentShadow} is not @khelias/ui's --khe-header-menu-shadow ${menuShadow}`);
   }
   assertDarkPaired(consentCss, consentName);
-  // The rooms list's dots are @khelias/ui's values (estate ADR-035 point 4); each room's light and dark
-  // value is its accent in DESIGN.md's Colors table.
-  const packageCss = await readFile(fileURLToPath(import.meta.resolve('@khelias/ui/site-header.css')), 'utf8');
-  const packageDots = (selector) => tokenBlock(selector, packageCss, "@khelias/ui's site-header.css");
+  // The header's and the footer's colours, the room dots among them, are @khelias/ui's values
+  // (estate ADR-035 point 4); each is a colour of DESIGN.md's table in its theme.
   const designTable = Object.fromEntries([...design.matchAll(/^\| ([\w-]+) \| (#[0-9a-f]{6}) \| (#[0-9a-f]{6}) \|/gim)]
     .map(([, name, lightValue, darkValue]) => [name, [lightValue.toLowerCase(), darkValue.toLowerCase()]]));
-  const dots = [packageDots(':where(.site-header, .language-switcher:not(.site-header *))'), packageDots(':where(:root[data-theme="dark"] .site-header)')];
-  for (const id of ROOM_IDS) {
-    const expected = designTable[id];
-    if (!expected) throw new Error(`DESIGN.md's Colors table has no row for the room ${id}`);
-    dots.forEach((values, theme) => {
-      const value = values[`khe-header-room-${id}`];
-      if (value !== expected[theme]) {
-        throw new Error(`@khelias/ui's ${theme ? 'dark' : 'light'} dot for ${id} is ${value}, DESIGN.md says ${expected[theme]}`);
+  const packageColours = {
+    'site-header': {
+      bg: 'paper', text: 'ink', 'text-muted': 'muted', suffix: 'home', 'menu-bg': 'surface', 'menu-border': 'rule-strong',
+      'menu-current-bg': 'sunken', 'demo-bg': 'sunken', 'demo-border': 'rule', 'switcher-bg': 'chip', 'button-pressed-text': 'paper',
+      ...Object.fromEntries(ROOM_IDS.map((id) => [`room-${id}`, id])),
+    },
+    'site-footer': { border: 'rule', text: 'muted', 'text-hover': 'ink', focus: 'home' },
+  };
+  const lone = '.language-switcher:not(.site-header *)';
+  const packageThemes = {
+    'site-header': [`:where(.site-header, ${lone})`, `:where(:root[data-theme="dark"] :is(.site-header, ${lone}))`],
+    'site-footer': [':where(.site-footer)', ':where(:root[data-theme="dark"] .site-footer)'],
+  };
+  for (const [file, colours] of Object.entries(packageColours)) {
+    packageThemes[file].forEach((selector, theme) => {
+      const values = tokenBlock(selector, packageCss[file], `@khelias/ui's ${file}.css`);
+      for (const [name, token] of Object.entries(colours)) {
+        const value = values[`khe-${file.slice('site-'.length)}-${name}`];
+        const expected = designTable[token]?.[theme];
+        if (!expected) throw new Error(`DESIGN.md's Colors table has no row for ${token}`);
+        if (value !== expected) throw new Error(`@khelias/ui's ${theme ? 'dark' : 'light'} ${file} ${name} is ${value}, DESIGN.md says ${token}, ${expected}`);
       }
     });
   }
@@ -486,13 +499,16 @@ await runReportingSourceErrors(async () => {
   for (const name of ['site-header.css', 'site.css']) {
     const sheet = await readFile(join(root, 'src/shared', name), 'utf8');
     assertDarkPaired(sheet, name);
-    for (const match of sheet.matchAll(/url\(\s*['"]?\/assets\/fonts\/([^'")\s]+)['"]?\s*\)/g)) {
-      if (!existsSync(join(root, 'src/shared/fonts', match[1]))) throw new Error(`${name} loads /assets/fonts/${match[1]}, which src/shared/fonts lacks`);
-    }
   }
 
   // The rest checks the build output; npm run check builds first.
   const landing = join(root, 'dist/landing');
+  const builtHeaderCss = await readFile(join(landing, 'assets/site-header.css'), 'utf8');
+  const fonts = [...builtHeaderCss.matchAll(/url\('\/assets\/fonts\/([^']+)'\)/g)].map(([, file]) => file);
+  if (fonts.length !== 2) throw new Error(`dist/landing/assets/site-header.css loads ${fonts.length} fonts from /assets/fonts/, not the family's two`);
+  for (const file of fonts) {
+    if (!existsSync(join(landing, 'assets/fonts', file))) throw new Error(`dist/landing/assets/site-header.css loads /assets/fonts/${file}, which was not built`);
+  }
   const builtPages = [
     ...ARCHITECTURE_PAGES.flatMap(({ path }) => [path, `en/${path}`]),
     ...sources.decisions.map((decision) => `architecture/decisions/${decision.id}/index.html`),
