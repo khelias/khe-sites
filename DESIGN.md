@@ -400,9 +400,10 @@ on the ground, with no band and no card around anything.
 
 The stage keeps the film's shape: 1440 by 820 with four boxes in a row, sized
 so that all eight fit the window, and from 720px down 390 by 1040 with two in
-a row, which scrolls. A box is a picture, its name, and where the stage is
-wider than 1100px its kind; a name wraps to two lines at most and underlines in
-the room's accent on hover. The boxes look the same in both themes; only the
+a row, which scrolls. A box is a picture, its room's name as the menu has it
+(check), and a short line on what is inside, each on one line; where the
+browser enlarges text past the room under a box, the name stands alone. The name
+underlines in the room's accent on hover. The boxes look the same in both themes; only the
 ground behind them changes.
 
 A project past the eighth gets its own still in a row under the stage and is
