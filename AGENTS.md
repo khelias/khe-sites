@@ -438,7 +438,7 @@ reaches khe.ee at the next deploy here.
   `data-analytics-privacy-url` attributes, the `khe.analyticsConsent.v1`
   storage key, `window.kheAnalyticsConsent`, `[data-analytics-preferences]`
   or the pill's `.khe-analytics-consent` class, which khe-trips lifts above
-  its phone tab bar, breaks them; a breaking change goes to a new path. Its colours are its own
+  its phone tab bar and khe-study hangs at the top, breaks them; a breaking change goes to a new path. Its colours are its own
   `--khe-consent-*` values in both themes, which check holds equal to
   `site-header.css`, and it reads no page token, since the games define none.
 - Demos ([estate ADR-035](https://github.com/khelias/khe-architecture/blob/main/decisions/035-family-shell-and-design-check-with-its-exceptions.md) point 11):
