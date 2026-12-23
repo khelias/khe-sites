@@ -132,10 +132,10 @@ This file is the one source of the family values. Other repos keep only their
 own room in their design docs and cite this one. The tokens live in
 `src/shared/site-header.css`; `scripts/check.mjs` fails when the frontmatter
 differs from its light `:root` block, or when the system-dark block differs
-from the `:root[data-theme="dark"]` block. The seven room accents are also
-`@khelias/ui`'s own defaults for the rooms list's dots, since every header
-shows all seven; the check fails when the package's light or dark dot differs
-from the Colors table below.
+from the `:root[data-theme="dark"]` block. `@khelias/ui` carries the header's
+and footer's values, the seven room accents and the typeface as its defaults,
+so every app gets them from one package; the check fails when a light or dark
+colour of the package differs from the Colors table below.
 
 ## Rooms
 
@@ -311,9 +311,9 @@ Grotesk from renders of the landing at desktop and phone width.
   on a page's own kicker
 - `fact` mono 500 11px, no capitals or tracking: a date, a number, a code
 
-Each app self-hosts the variable files (weight 400 to 700, latin and
-latin-ext, from the Fontsource build of Google Fonts' release) with their
-OFL text, and none loads the font from a third-party host; khe-sites' pages
+The variable files (weight 400 to 700, latin and latin-ext, from the
+Fontsource build of Google Fonts' release) and their OFL text ship in
+`@khelias/ui` as `font.css`; each app serves them itself, and none loads the font from a third-party host; khe-sites' pages
 preload the latin one. Play areas keep their own type (estate ADR-035
 point 1): the adventure game's stage its serif, the trips atlas its system
 serif. The Stories room sets its own type ([estate ADR-035](https://github.com/khelias/khe-architecture/blob/main/decisions/035-family-shell-and-design-check-with-its-exceptions.md) point 10):
@@ -531,9 +531,10 @@ sizes; the family `context`, `control` and `label` sizes apply to page content.
 
 ## Header values in the apps
 
-The values reach every app as `--khe-header-*` properties set on
-`.site-header` (and a standalone `.language-switcher`), never on `:root`,
-where they would not reach the header:
+The values are the defaults of `@khelias/ui`'s `--khe-header-*` properties, in
+both themes. A room sets `suffix`, its text accent, and what its layout
+needs, such as `max-width`, on `.site-header` (and a standalone
+`.language-switcher`), never on `:root`, where it would not reach the header:
 
 - `bg` paper, `blur` 0px, `border` transparent (no rule under the row), `text`
   ink, `text-muted` muted
@@ -555,8 +556,8 @@ where they would not reach the header:
 
 - Do set a room's accent once, through `data-room`, and let `--room` and
   `--room-text` carry it.
-- Do add a family colour here, in both themes in `site-header.css`, and in
-  every app that sets it.
+- Do add a family colour here, in both themes in `site-header.css`, and, when
+  the header or footer uses it, in `@khelias/ui`.
 - Do measure text against the header's computed background.
 - Don't colour anything in the chrome but the block, the `.ee` and the rooms list's dots.
 - Don't use a state colour as a room accent, or an accent to mean a state.

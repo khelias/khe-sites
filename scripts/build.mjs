@@ -31,9 +31,11 @@ async function copyDirectory(from, to) {
 await runReportingSourceErrors(async () => {
   await rm(dist, { recursive: true, force: true });
 
-  // The package's header and footer, then khe-sites' fonts, tokens and header values.
+  // The package's font, header and footer, then khe-sites' tokens. Its font files are served
+  // at /assets/fonts/, where the pages preload one.
   const packageFile = (entry) => fileURLToPath(import.meta.resolve(`@khelias/ui/${entry}`));
   const siteHeaderCss = [
+    (await readFile(packageFile('font.css'), 'utf8')).replaceAll('./fonts/', '/assets/fonts/'),
     await readFile(packageFile('site-header.css'), 'utf8'),
     await readFile(packageFile('site-footer.css'), 'utf8'),
     await readFile(join(root, 'src', 'shared', 'site-header.css'), 'utf8'),
@@ -50,7 +52,7 @@ await runReportingSourceErrors(async () => {
     await copyFile(join(root, 'src', 'shared', 'analytics-consent.js'), join(outputDir, 'assets', 'analytics-consent.js'));
     await writeFile(join(outputDir, 'assets', 'site-header.css'), siteHeaderCss);
     await copyFile(join(root, 'src', 'shared', 'site.css'), join(outputDir, 'assets', 'site.css'));
-    await copyDirectory(join(root, 'src', 'shared', 'fonts'), join(outputDir, 'assets', 'fonts'));
+    await copyDirectory(join(dirname(packageFile('font.css')), 'fonts'), join(outputDir, 'assets', 'fonts'));
   }
 
   const sources = await loadSources();
