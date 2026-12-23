@@ -5,28 +5,15 @@
   const storageKey = 'khe.analyticsConsent.v1';
   const configured = token && !token.startsWith('__');
 
+  // Every page writes the language it shows on <html>, some only after this script has run.
   function currentLocale() {
-    const fromUrl = new URLSearchParams(window.location.search).get('lang');
-    const fromHtml = document.documentElement.lang;
-    let fromStorage = '';
-    try {
-      fromStorage = window.localStorage.getItem('app_locale') || '';
-    } catch {
-      // Ignore storage errors.
-    }
-
-    const value = (fromUrl || fromStorage || fromHtml || 'en').toLowerCase();
-    return value.startsWith('et') ? 'et' : 'en';
+    return document.documentElement.lang.toLowerCase().startsWith('et') ? 'et' : 'en';
   }
 
   const copy = {
     en: { question: 'Allow statistics?', allow: 'Allow', deny: 'Decline' },
     et: { question: 'Kas lubad statistikat?', allow: 'Luba', deny: 'Keeldu' },
   };
-
-  function currentCopy() {
-    return copy[currentLocale()];
-  }
 
   function localizedPrivacyUrl() {
     const locale = currentLocale();
@@ -171,19 +158,30 @@
     document.querySelector('[data-analytics-consent-panel]')?.remove();
   }
 
+  function localizePanel() {
+    const panel = document.querySelector('[data-analytics-consent-panel]');
+    if (!panel) return;
+
+    const text = copy[currentLocale()];
+    const link = panel.querySelector('a');
+    link.href = localizedPrivacyUrl();
+    link.textContent = text.question;
+    panel.querySelector('[data-consent-choice="granted"]').textContent = text.allow;
+    panel.querySelector('[data-consent-choice="denied"]').textContent = text.deny;
+  }
+
   function showBanner() {
     if (!configured) return;
     injectStyles();
     closeBanner();
 
-    const text = currentCopy();
     const panel = document.createElement('section');
     panel.className = 'khe-analytics-consent';
     panel.setAttribute('data-analytics-consent-panel', '');
     panel.innerHTML = `
-      <a href="${localizedPrivacyUrl()}">${text.question}</a>
-      <button type="button" data-consent-choice="granted">${text.allow}</button>
-      <button type="button" data-consent-choice="denied">${text.deny}</button>
+      <a></a>
+      <button type="button" data-consent-choice="granted"></button>
+      <button type="button" data-consent-choice="denied"></button>
     `;
 
     panel.addEventListener('click', (event) => {
@@ -201,6 +199,7 @@
     });
 
     document.body.appendChild(panel);
+    localizePanel();
   }
 
   function scheduleBanner() {
@@ -240,6 +239,8 @@
       showBanner();
     },
   };
+
+  new MutationObserver(localizePanel).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
   document.addEventListener('click', (event) => {
     if (event.target instanceof Element && event.target.closest('[data-analytics-preferences]')) {

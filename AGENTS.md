@@ -445,6 +445,7 @@ reaches khe.ee at the next deploy here.
   its phone tab bar and khe-study hangs at the top, breaks them; a breaking change goes to a new path. Its colours are its own
   `--khe-consent-*` values in both themes, which check holds equal to
   `site-header.css`, and it reads no page token, since the games define none.
+  Its language is `<html lang>`, followed live, so a page keeps that attribute right.
 - Demos ([estate ADR-035](https://github.com/khelias/khe-architecture/blob/main/decisions/035-family-shell-and-design-check-with-its-exceptions.md) point 11):
   `demo` on the marker adds the package's demo line under the header, with
   `headerDemo` and `headerDemoNote<Room>` from `SITE_HEADER_COPY`; `/ha/`
