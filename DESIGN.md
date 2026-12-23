@@ -252,11 +252,10 @@ ink. The boxes are pictures cut from the landing's opening, so they are made aga
 when the landing's boxes change. The menu, its names, addresses, pictures and logos
 come from `@khelias/ui`, so every page has the same one
 ([estate ADR-035](https://github.com/khelias/khe-architecture/blob/main/decisions/035-family-shell-and-design-check-with-its-exceptions.md)).
-A demo carries a line under the header, part of it: "Demo" in ink and one
-muted sentence on what the demo shows and what stays private, on `sunken`,
-neutral with no room accent
+A demo says what is made up in two or three muted words under its name, and its
+menu ends in the family's link to the real site
 ([estate ADR-035](https://github.com/khelias/khe-architecture/blob/main/decisions/035-family-shell-and-design-check-with-its-exceptions.md) point 11).
-Unejänku has no such line: it says so under its list of stories (point 12).
+Unejänku has neither: its note is under its list of stories (point 12).
 
 ## Application shell and state colour
 
@@ -533,7 +532,7 @@ needs, such as `max-width`, on `.site-header` (and a standalone
 - `switcher-radius` and `button-radius` 999px, `switcher-border`
   transparent, `switcher-bg` chip, the pressed button paper on ink with
   an ink edge; the theme toggle uses the switcher's chip and stays in ink on
-  hover; `demo-border` rule, the divider above a demo's line
+  hover; `menu-divider` rule, the line above a demo's family link in the menu
 - `menu-radius` 16px, `menu-bg` surface, `menu-border` rule-strong,
   `menu-current-bg` sunken, `menu-shadow` a soft `0 12px 32px` black at
   14%: the menu floats over the page, the one shadow in the chrome
