@@ -342,8 +342,8 @@ a shelf by the window's width.
 
 ### The lit world
 
-The rendered pictures of khe.ee, the landing's boxes, the rooms on `/agents/`
-and the home server's page, are one world: a toy theatre, modelled in Blender
+The rendered pictures of khe.ee, the landing's boxes, the rooms on `/agents/`,
+the home server's page and the decisions' stages, are one world: a toy theatre, modelled in Blender
 with the helpers in `film/kit.py`. A new picture starts from the nearest scene
 in `film/`. A room of the family with a look of its own keeps that ([estate
 ADR-035](https://github.com/khelias/khe-architecture/blob/main/decisions/035-family-shell-and-design-check-with-its-exceptions.md)).
@@ -450,22 +450,24 @@ disks. The names show when it is open. A name stands at its thing,
 on a short line where it is lifted clear of a neighbour, and is HTML, as is
 everything else said there. The weak spots follow, in words.
 
-### Decisions page and ADR pages
+### The decisions
 
-The five key decisions are rows of two equal halves: the decision, and its
-`Pluss` and `Miinus`, each cued by colour and a rule above it (solid in the
-room's accent, dashed in a warm tone), so they differ in more
-than hue. The register is one table per topic, under a search and topic
-buttons that the script shows; without it every decision is listed and the
-controls stay hidden. The decisions that left the register fold under one
-line with their count.
+A decision is a question in the muted ink and its answer right under it in the
+ink, at the same size: as a heading, as a row and as an ADR page's title. The
+five largest have two small stages side by side, on a phone too: what was
+chosen on the left, with why and at what price under it, and the other way on
+the right. The two share a hue and tell one story in things ("The lit
+world"); their ground is transparent, so one picture serves both themes. The
+rest are rows by topic, question left and answer right, stacked on a phone, with
+no search. The decisions not in force any more fold under one line with their
+count.
 
-An ADR page has a head across the column (back link, number and topic, title,
-status and date), then the prose beside a 14rem rail: the sections, the
-decisions it supersedes and relates to, and its source, sticky from 960px up
-and above the prose below it. The previous and next decision close the
-column. Numbered points keep their source number in a gutter of their own,
-set with `position: relative` and `padding-left` on the item.
+An ADR page is one column of prose (46rem) under its question, answer and, for
+the five, their stages: the English title, its number, status, date and source
+on one line, the text, then the decisions it supersedes and relates to and the
+previous and next one, each named by its question. Numbered points keep their
+source number in a gutter of their own, set with `position: relative` and
+`padding-left` on the item.
 
 ## Shapes
 

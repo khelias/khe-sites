@@ -28,14 +28,9 @@ SECONDS = {"open": 112 / 30, "app": 4.2, "hang": 4.8, "power": 4.6, "house": 2.6
 if NAME not in SECONDS:
     raise SystemExit(f"Error: nothing named {NAME}; there are {', '.join(SECONDS)}")
 LAST = round(SECONDS[NAME] * FPS)
-LAY = (math.pi / 2, 0, 0)  # turns what is built standing to face the front
 D2 = math.radians
 WARM = "fff0c8"
 each_frame = []  # fn(t), for what cannot be keyed: the points of a cord
-
-
-def lerp(a, b, k):
-    return tuple(x + (y - x) * k for x, y in zip(a, b))
 
 
 def bump(t, a, b, c, d):
@@ -57,17 +52,6 @@ def world(i, par, loc, turn=0):
     worlds.WORLDS[i](empty(e, (0, 0, -0.464)), -4.5)
     TR[moving:] = [(o, p, lambda t, v=fn(0): v, ix) for o, p, fn, ix in TR[moving:]]
     return e, [m for m in bpy.data.materials if m not in known]
-
-
-def level(own, path, k):
-    """multiplies a light, moving or not, by k(t)"""
-    for n, (o, p, fn, ix) in enumerate(TR):
-        if o == own and p == path:
-            TR[n] = (o, p, lambda t, fn=fn: fn(t) * k(t), ix)
-            return
-    v = getattr(own, path)
-    if v:
-        track(own, path, lambda t: v * k(t))
 
 
 def dim(e, materials, k):
@@ -102,42 +86,6 @@ def lit(base, shine, power, k, name="lit"):
     m.node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = lin(shine)
     track(estr(m), "default_value", lambda t: power * k(t))
     return m
-
-
-def surroundings(colour, power, colour2=None, power2=0, k=None):
-    s = bpy.data.worlds.new("w")
-    s.use_nodes = True
-    c, p = s.node_tree.nodes["Background"].inputs[:2]
-    c.default_value = lin(colour)
-    p.default_value = power
-    if colour2:
-        track(c, "default_value", lambda t: lerp(lin(colour), lin(colour2), k(t)))
-        track(p, "default_value", lambda t: power + (power2 - power) * k(t))
-    sc.world = s
-
-
-def clock(par, loc, turn, hand=None):
-    """the wind-up clock that keeps watch; hand(t) is how far its long hand has run"""
-    red, gold = mat("d12839", 0.35, coat=0.45), mat("e3b34a", 0.25, 1)
-    ink = mat("22333b", 0.5)
-    c = empty(par, loc, (0, 0, turn))
-    cyl(red, 0.24, 0.17, (0, 0, 0.33), c, LAY, n=80, bevel=0.02)
-    cyl(mat("fbf6e9", 0.5), 0.20, 0.01, (0, -0.09, 0.33), c, LAY, n=80)
-    for x in (-1, 1):
-        ball(gold, 0.105, (x * 0.145, 0, 0.60), c, (1, 1, 0.75))
-        tube([(x * 0.12, 0, 0.12), (x * 0.19, 0, 0)], 0.02, red, c, smooth=False)
-        cyl(red, 0.012, 0.09, (x * 0.13, 0, 0.53), c, (0, -x * 0.3, 0))
-    for q in range(12):
-        a = q * math.pi / 6
-        at = (0.165 * math.sin(a), -0.097, 0.33 + 0.165 * math.cos(a))
-        box(ink, (0.012, 0.006, 0.04), at, c, (0, a, 0), bevel=0)
-    for a, l, w, runs in ((-0.9, 0.10, 0.022, None), (0.75, 0.15, 0.014, hand)):
-        h = empty(c, (0, -0.104, 0.33), (0, a, 0))
-        box(ink, (w, 0.006, l), (0, 0, l / 2), h, bevel=0.002)
-        if runs:
-            track(h, "rotation_euler", lambda t, a=a, runs=runs: a + runs(t), 1)
-    hammer = box(gold, (0.03, 0.03, 0.11), (0, 0, 0.64), c, bevel=0.01)
-    return c, hammer
 
 
 def cord_moves(curve, a, b, k):
@@ -482,7 +430,9 @@ def room():
             light_runs(path, 0.034, 1.45, 2.55)
         if NAME == "app" and i == 7:
             # on a phone it passes behind the box above, whose back is thin: nearer the wall, or it shows through
-            near, up = (path, None) if wide else ([*path[:3], *((q, w + 0.007, h) for q, w, h in path[3:])], spots[3][1])
+            near, up = (
+                (path, None) if wide else ([*path[:3], *((q, w + 0.007, h) for q, w, h in path[3:])], spots[3][1])
+            )
             light_runs(near, 0.030 if wide else 0.032, 2.55, 3.15, 0.35, None if wide else (up - 0.5, up + 0.5))
             loose = [*path[:-2], (x - 0.35, y - 0.55, low - 0.12), (x - 0.12, y - 0.75, low - 0.28)]
             swing = lambda t: math.exp(-(t - 0.55) * 2.6) * math.cos((t - 0.55) * 9) if t > 0.55 else 0
@@ -534,74 +484,6 @@ def room():
         look_from((0.1, -19, 4.4), (0.22, 1, 3.72), 14.3)
     else:
         look_from((0, -24, 5.6), (0, 1, 4.75), 6.25)
-
-
-def look_from(loc, at, width):
-    """width is what the picture's width shows at the target"""
-    loc, at = Vector(loc), Vector(at)
-    c = bpy.data.cameras.new("c")
-    c.sensor_width = c.sensor_height = 36
-    c.sensor_fit = "HORIZONTAL"
-    c.lens = 36 * (loc - at).length / width
-    c.clip_end = 500
-    sc.camera = link(bpy.data.objects.new("c", c), None, loc, (at - loc).to_track_quat("-Z", "Y").to_euler())
-
-
-def the_server(par, loc, turn, on, turned):
-    """one tower: a teal case, a lit front with two discs, two fans and one button"""
-    w, h, d, t = 1.15, 1.7, 1.0, 0.055
-    e = empty(par, loc, (0, 0, turn))
-    teal, dark, grey = mat("1f8f80", 0.34, coat=0.5), mat("2f3b3f", 0.4, 0.3), mat("d7e2df", 0.4)
-    for x in (-1, 1):
-        box(teal, (t, d, h), (x * (w - t) / 2, 0, h / 2), e, bevel=0.02)
-        for y in (-0.35, 0.35):
-            cyl(mat("2b2e33", 0.6), 0.05, 0.06, (x * 0.4, y, -0.03), e)
-    for z in (t / 2, h - t / 2):
-        box(teal, (w, d, t), (0, 0, z), e, bevel=0.02)
-    box(mat("12201f", 0.5), (w - t, 0.03, h - t), (0, d / 2 - 0.03, h / 2), e, bevel=0)
-    box(mat("1a2b2b", 0.5), (w - 0.12, d - 0.1, 0.03), (0, 0, h * 0.50), e, bevel=0.004)
-    for x in (-1, 1):
-        # a disc with its arm; both are the same
-        c = empty(e, (x * w * 0.225, -0.34, h * 0.265))
-        arm = mat("d12839", 0.35, coat=0.4)
-        box(dark, (w * 0.40, 0.12, h * 0.38), (0, 0.05, 0), c, bevel=0.012)
-        cyl(mat("b9c3c4", 0.28, 1), w * 0.165, 0.02, (0, -0.02, h * 0.035), c, LAY, n=80, bevel=0.004)
-        cyl(mat("2f3b3f", 0.3, 1), w * 0.045, 0.03, (0, -0.03, h * 0.035), c, LAY, bevel=0.004)
-        tube([(w * 0.13, -0.045, -h * 0.13), (w * 0.05, -0.045, -h * 0.03)], 0.011, arm, c, smooth=False)
-        ball(arm, 0.028, (w * 0.13, -0.045, -h * 0.13), c)
-        f, r = empty(e, (x * w * 0.215, -0.36, h * 0.70)), w * 0.175
-        bpy.ops.mesh.primitive_torus_add(major_radius=r, minor_radius=r * 0.09, major_segments=64)
-        ring = bpy.context.object
-        ring.parent, ring.rotation_euler = f, LAY
-        ring.data.materials.append(grey)
-        for p in ring.data.polygons:
-            p.use_smooth = True
-        for i in range(7):
-            a = i * 2 * math.pi / 7
-            box(
-                grey,
-                (r * 0.34, 0.008, r * 0.62),
-                (r * 0.5 * math.sin(a), 0, r * 0.5 * math.cos(a)),
-                f,
-                (0, a + 0.5, 0),
-                bevel=0.003,
-            )
-        cyl(grey, r * 0.24, 0.03, (0, 0, 0), f, LAY, bevel=0.004)
-        track(f, "rotation_euler", turned, 1)
-    strip, button = glow("d8fff2", 7), glow("38f0a8", 9)
-    box(strip, (w * 0.8, 0.02, 0.018), (0, -0.40, h - 0.075), e, bevel=0)
-    cyl(button, 0.03, 0.02, (w * 0.36, -d / 2 - 0.004, 0.0275), e, LAY)
-    lamps = [
-        lamp("AREA", e, (0, -0.46, h * 0.93), 7, (0.72, 1, 0.92), 0.5, at=(0, 0.1, h * 0.4)),
-        lamp("POINT", e, (0, 0.25, h * 0.72), 4, (0.2, 1, 0.8), 0.1),
-    ]
-    for own, path in [
-        (estr(strip), "default_value"),
-        (estr(button), "default_value"),
-        *((l.data, "energy") for l in lamps),
-    ]:
-        level(own, path, on)
-    return e
 
 
 def house():
