@@ -16,11 +16,11 @@ exactly; run `npm ci` before building.
 
 The look is the KHE family layer
 ([estate ADR-035](https://github.com/khelias/khe-architecture/blob/main/decisions/035-family-shell-and-design-check-with-its-exceptions.md)):
-shared chrome and application shell on one ground
-in every room, one accent per room shown in the chrome only in the `.ee`
+the khe.ee pages, the games hub and the workshop on one ground,
+one accent per room shown in the chrome only in the `.ee`
 (the mark's block is Home red in every
 room), light and dark following the system
-setting. khe-sites owns the family [`DESIGN.md`](DESIGN.md), the one source
+setting; an app may draw its own look. khe-sites owns the family [`DESIGN.md`](DESIGN.md), the one source
 of the family values; the apps take the header's, the footer's and the
 typeface from `@khelias/ui`, whose colours check compares with it.
 `npm run check` starts with `khe-design-lint` from `@khelias/ui`, the family's

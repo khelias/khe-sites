@@ -112,20 +112,18 @@ components:
 
 The KHE sites and apps are one family of rooms
 ([estate ADR-035](https://github.com/khelias/khe-architecture/blob/main/decisions/035-family-shell-and-design-check-with-its-exceptions.md)).
-Every room shares one ground, one ink
-and one type in its chrome (the header, the mark, the language switcher, the
-page ground and the type of the page chrome) and in the shell of its
-application (surfaces, controls, dialogs, notifications, menus, lists), and
+They share one ground, one ink
+and one type in the chrome (the header, the mark, the language switcher, the
+page ground and the type of the page chrome) and in the surfaces, controls,
+dialogs, notifications, menus and lists. Each room
 has one accent of its own, which the chrome shows in the `.ee` of the mark;
 the mark's block is Home red in
-every room. The family covers the shared chrome
-and the khe.ee pages themselves: the landing, `/architecture/`, its decisions
+every room. The family covers the workshop and the khe.ee pages: the landing, `/architecture/`, its decisions
 page and the ADR pages, `/agents/`, `/workshop/`, the games hub, the privacy
-and 404 pages and the `/ha/` page around the demo window. The content of the product rooms keeps
-its own look: Unejänku (khe-stories), the Home Assistant dashboard, Nupukas
-(khe-study) and AI Seiklus (khe-ai-adventure)
-([estate ADR-035](https://github.com/khelias/khe-architecture/blob/main/decisions/035-family-shell-and-design-check-with-its-exceptions.md)
-points 1, 10, 13 and 17). The ground, ink and obsidian are the "Nordic contrast"
+and 404 pages and the `/ha/` page around the demo window. An app may draw its own look, its content only or its
+header too, and says so in its own repo; which do is in
+[estate ADR-035](https://github.com/khelias/khe-architecture/blob/main/decisions/035-family-shell-and-design-check-with-its-exceptions.md)
+points 9 to 17. The ground, ink and obsidian are the "Nordic contrast"
 values chosen on 2026-11-23: a pale stone ground with a dark showcase band.
 
 This file is the one source of the family values. Other repos keep only their
@@ -229,8 +227,8 @@ site. Each page carries two `theme-color` metas, `paper` light and dark.
 ## Footer
 
 Every room with a footer uses `@khelias/ui`'s: GitHub and LinkedIn with
-their marks, Privacy as text, then the room's lines, ending with "Ise
-majutatud Eestis" / "Self-hosted in Estonia" in the page's language. Its
+their marks, Privacy as text, then the room's lines, ending with "Töötab
+koduserveris Eestis" / "Runs on a home server in Estonia" in the page's language. Its
 text is `muted`, `ink` on hover, the focus ring the room's text accent;
 each room places it on its own page. Trips has none for now.
 
@@ -243,7 +241,7 @@ the header, the menu's button, the names and the switcher, is ink and muted.
 
 ## The header
 
-The KHE.ee mark leads to the khe.ee front page from every room. After it,
+The KHE.ee mark leads to the khe.ee front page from every page that has it. After it,
 on every page but the khe.ee landing, a chevron opens the menu, and then come
 the page's logo and its name ("⌄ [logo] Töökoda"), the same on every page and at
 every width; a room's inner pages keep the room's name, and their own is their
@@ -262,19 +260,13 @@ Unejänku has no such line: it says so under its list of stories (point 12).
 
 ## Application shell and state colour
 
-The family covers every room's shell, not only the chrome
+On the khe.ee pages, the games hub and in the workshop, everything around a page's
+content uses the values and rules in this file
 ([estate ADR-035](https://github.com/khelias/khe-architecture/blob/main/decisions/035-family-shell-and-design-check-with-its-exceptions.md) point 1): the page
 ground, the type, the surfaces, the controls, dialogs, notifications, menus
-and lists around a room's content use the values and rules in this file.
-Play areas, canvases, maps and the house drawing keep their own look, within
-the design check's baseline, which only shrinks. A room whose shell does not
-meet this yet says so in its `AGENTS.md`. The content of AI Seiklus keeps its own
-look, set in its repo's design docs, with the chrome around it on the family
-([estate ADR-035](https://github.com/khelias/khe-architecture/blob/main/decisions/035-family-shell-and-design-check-with-its-exceptions.md) point 13).
-The Stories room's content keeps
-its own look, system type, a reading serif, large radii and a material behind
-the player, under the family header and footer ([estate ADR-035](https://github.com/khelias/khe-architecture/blob/main/decisions/035-family-shell-and-design-check-with-its-exceptions.md) point 10); that look
-lives in khe-stories ([estate ADR-031](https://github.com/khelias/khe-architecture/blob/main/decisions/031-stories-public-app-private-stories-audio-outside-git.md)), whose design check skips those files. State colour is meaning, not an
+and lists. Canvases, maps and drawings keep their own look. An app that has drawn
+its own look (point 5) follows its own repo's design docs, and this file for what
+it has not claimed. State colour is meaning, not an
 accent: on and off, ok, warning, fault, a map state, right or wrong. A room
 may use several, each naming a state, at 3:1 for marks and 4.5:1 for text in
 both themes. Shared state tokens are a follow-up, once two rooms need the
@@ -311,9 +303,9 @@ Grotesk from renders of the landing at desktop and phone width.
 The variable files (weight 400 to 700, latin and latin-ext, from the
 Fontsource build of Google Fonts' release) and their OFL text ship in
 `@khelias/ui` as `font.css`; each app serves them itself, and none loads the font from a third-party host; khe-sites' pages
-preload the latin one. Play areas keep their own type (estate ADR-035
-point 1): the adventure game's stage its serif, the trips atlas its system
-serif. The Stories room sets its own type ([estate ADR-035](https://github.com/khelias/khe-architecture/blob/main/decisions/035-family-shell-and-design-check-with-its-exceptions.md) point 10):
+preload the latin one. An app with its own look has its own type (estate ADR-035
+point 5): the adventure game's stage its serif, the trips atlas its system
+serif. Unejänku sets its own type ([estate ADR-035](https://github.com/khelias/khe-architecture/blob/main/decisions/035-family-shell-and-design-check-with-its-exceptions.md) point 10):
 the system font, and `ui-serif` (New York on Apple) for the story, with
 its own serif as the fallback.
 
@@ -342,7 +334,7 @@ a shelf by the window's width.
 The rendered pictures of khe.ee, the landing's boxes, the rooms on `/agents/`,
 the home server's page and the decisions' stages, are one world: a toy theatre, modelled in Blender
 with the helpers in `film/kit.py`. A new picture starts from the nearest scene
-in `film/`. A room of the family with a look of its own keeps that ([estate
+in `film/`. An app with a look of its own keeps that ([estate
 ADR-035](https://github.com/khelias/khe-architecture/blob/main/decisions/035-family-shell-and-design-check-with-its-exceptions.md)).
 
 **What stands in it.** A small stage with walls, floor and an open front. On

@@ -60,7 +60,7 @@ export const repoDecisionDirs = [
 // too. Check fails when a decision in force is in no topic or in two, so a new ADR cannot drop off the page.
 export const decisionClusters = [
   { key: 'infra', label: 'clusterInfra', ids: ['008', '010', '016', '022', '055'] },
-  { key: 'apps', label: 'clusterApps', ids: ['001', '004', '038', '003', '014', '041', '053', '031', '047', '054', '043'] },
+  { key: 'apps', label: 'clusterApps', ids: ['001', '004', '038', '003', '014', '041', '053', '031', '054', '043'] },
   { key: 'public', label: 'clusterPublic', ids: ['035', '012', '029', '019'] },
   { key: 'agents', label: 'clusterAgents', ids: ['007', '023', '027', '037', '044'] },
 ];
