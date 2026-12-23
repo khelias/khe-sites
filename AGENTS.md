@@ -347,8 +347,9 @@ reaches khe.ee at the next deploy here.
   (`film/README.md`) and naming it there, whole, for the stamper. `stays` says
   that the film ends in the answer's picture, not back at rest. Check wants
   every answer's picture in both shapes, and no file in
-  `src/landing/architecture/server/` that the page does not name. The names on
-  the house lie at the points in `film/names-*.json`, which its render writes.
+  `src/landing/architecture/server/` that the page does not name. The house has a film and a first picture per theme and shape, laid over its
+  open picture until it has come apart; any trouble shows the open picture. The names on
+  it lie at the points in `film/names-*.json`, which its render writes.
 - A room on `/agents/` is a still, with a film over it that plays once. An
   inline script puts the film's first picture up before first paint, loads
   the film as the room nears and uncovers the still at the end or on any
