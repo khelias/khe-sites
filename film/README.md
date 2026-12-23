@@ -1,10 +1,10 @@
 # The films of khe.ee
 
 The Blender scenes behind khe.ee's first six seconds, the pictures of its
-shared links, the rooms on `/agents/` and the server's room on
-`/architecture/`. Nothing here is deployed; the results are in
-`src/landing/opening/`, `src/landing/share/`, `src/landing/agents/rooms/` and
-`src/landing/architecture/server/`. `kit.py` holds the helpers they share.
+shared links, the rooms on `/agents/`, the server's room on
+`/architecture/` and the stages on `/architecture/decisions/`. Nothing here is deployed; the results are in
+`src/landing/opening/`, `src/landing/share/`, `src/landing/agents/rooms/`,
+`src/landing/architecture/server/` and `src/landing/architecture/decisions/pairs/`. `kit.py` holds the helpers they share.
 
 It runs on a Mac with Blender 5.3 (another place: `BLENDER`) and an Apple font,
 beside checkouts of khe-house3d (the demo house) and khe-workshop (the printed
@@ -92,3 +92,12 @@ by 1980.
 
 The house's render writes `names-wide.json` and `names-tall.json`, where its
 parts' names go on the page.
+
+## The stages on /architecture/decisions/
+
+`pairs.py` models two stages for each of the five largest decisions, `door`, `one`,
+`build`, `repos` and `press`: `-a` is what was chosen, `-b` the other way. About five
+seconds each at this size.
+
+    film/render.sh pair:door-a pair/door-a 1040 758 96
+    python film/enc_pairs.py                                    # every render to its picture

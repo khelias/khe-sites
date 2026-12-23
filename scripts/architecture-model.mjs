@@ -40,14 +40,15 @@ export const resilienceAnswers = {
   'Whole homelab down, static copy at the edge': 'power',
 };
 
-// The five decisions section: each names its ADRs and a copy-key prefix
-// (`<key>Title`, `<key>Buys`, `<key>Costs`).
+// The five largest decisions, first on the page: each one's two stages are
+// decisions/pairs/<pair>-a.webp, what was chosen, and -b.webp, the other way. Its copy has
+// why<id>, price<id> and other<id> beside the question and the answer every decision has.
 export const keyDecisions = [
-  { ids: ['022'], key: 'kd022' },
-  { ids: ['010'], key: 'kd010' },
-  { ids: ['008'], key: 'kd008' },
-  { ids: ['001', '014'], key: 'kd001' },
-  { ids: ['023'], key: 'kd023' },
+  { id: '022', pair: 'door' },
+  { id: '010', pair: 'one' },
+  { id: '008', pair: 'build' },
+  { id: '001', pair: 'repos' },
+  { id: '023', pair: 'press' },
 ];
 
 // The public repos that keep their own decisions; the page links the directories.
@@ -55,11 +56,11 @@ export const repoDecisionDirs = [
   'khe-study', 'khe-ai-adventure', 'khe-stories', 'khe-deals', 'khe-ui', 'khe-sites', 'khe-home-assistant', 'khe-house3d', 'khe-workshop',
 ].map((repo) => ({ repo, url: `https://github.com/khelias/${repo}/tree/main/docs/decisions` }));
 
-// The decisions in force by topic, for the filters on the decisions page. Check fails when a
-// decision in force is in no cluster or in two, so a new ADR cannot drop off the page.
+// The decisions in force by topic, in the order the page asks them; the five largest are listed here
+// too. Check fails when a decision in force is in no topic or in two, so a new ADR cannot drop off the page.
 export const decisionClusters = [
   { key: 'infra', label: 'clusterInfra', ids: ['008', '010', '016', '022', '055'] },
-  { key: 'apps', label: 'clusterApps', ids: ['001', '003', '004', '014', '031', '038', '041', '043', '047', '053', '054'] },
-  { key: 'public', label: 'clusterPublic', ids: ['012', '019', '029', '035'] },
+  { key: 'apps', label: 'clusterApps', ids: ['001', '004', '038', '003', '014', '041', '053', '031', '047', '054', '043'] },
+  { key: 'public', label: 'clusterPublic', ids: ['035', '012', '029', '019'] },
   { key: 'agents', label: 'clusterAgents', ids: ['007', '023', '027', '037', '044'] },
 ];

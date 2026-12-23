@@ -42,14 +42,16 @@ src/
     architecture/  the home server page: copy.js (en/et strings of all
              three architecture pages), architecture.js; server/ has its
              pictures and films
-      decisions/   the five key decisions and the register, rendered at
-             build time; the ADR pages are built beside it
+      decisions/   the decisions as questions and answers, rendered at
+             build time; pairs/ has the five largest ones' stages; the ADR
+             pages are built beside it
     agents/  agentic development (home room): how a change is made, as
              five rooms, where the agents run; rooms/ has the films
   games/     games.khe.ee launcher shell
   shared/    cross-site assets, copied into each site's /assets/ at build
 film/        the Blender scenes of the landing's opening, the rooms on
-             /agents/ and the server's room; never deployed
+             /agents/, the server's room and the decisions' stages; never
+             deployed
 scripts/
   build.mjs                build dist/
   check.mjs                static checks
@@ -91,7 +93,7 @@ scripts/
    model is why this repo exists beside the React app repos.
 5. **The architecture page reads `khe-architecture` at build**
    (`scripts/architecture-sources.mjs`) and keeps no copy of an ADR or of
-   `ESTATE.md`
+   `ESTATE.md`; only a decision's question and answer are written here
    ([estate ADR-012](https://github.com/khelias/khe-architecture/blob/main/decisions/012-estate-architecture-is-public.md)).
 6. **The landing links the khe-trips demo at `/trips/`, built and deployed
    by khe-trips and served by khe-homelab's landing container.** Its trips
@@ -180,7 +182,8 @@ reaches khe.ee at the next deploy here.
   opens the other page when `?lang` or the stored language differs from the
   page's; khe-homelab's landing nginx and the edge fallback answer a
   mismatched `?lang` with a 301 first. The privacy pages, khe.ee's and
-  games.khe.ee's, are `noindex` and out of their sitemaps. The ADR pages stay English only, with no hreflang, and
+  games.khe.ee's, are `noindex` and out of their sitemaps. The ADR pages are one page each, with no
+  hreflang: their text is English, their question, answer and chrome translate in place, and
   `404.html` stays one page, translated in place, English under `/en/`.
 - `createLocaleController` stores the language (`app_locale`) only when the
   visitor presses the switcher; a `?lang` only picks the page's language. On a
@@ -319,17 +322,19 @@ reaches khe.ee at the next deploy here.
   room with its four answers, the house taken apart (`#estate`), the weak spots
   (`#uptime`) and a line to the decisions and agents pages (`#shipping`); the
   ids are older links' addresses.
-  `/architecture/decisions/` (server room): `#key-decisions` (from
-  `keyDecisions` in the model) and `#decisions`, the register, which check
-  requires there and nowhere else: one table of the decisions in force
-  (Proposed, Accepted) per topic in `decisionClusters` in the model, where
-  check fails unless every decision in force is in exactly one, under a
-  search and topic buttons that `architecture.js` shows (without it every
-  decision is listed and the controls stay `hidden`), then every stub
-  (Superseded, Moved, Deprecated) folded in a `<details>`, whose page shows
-  its status and the link onward and no article; an ADR page puts its prose
-  beside a rail of its sections, the decisions it supersedes and relates to
-  and its source, and ends with the previous and next decision in its list; `repoDecisionDirs` in the model lists the public repos that keep
+  `/architecture/decisions/` (server room; `DESIGN.md` "The decisions"): every
+  decision in force (Proposed, Accepted) once, as a question and its answer,
+  `q<id>` and `a<id>` in `copy.js`. The five in `keyDecisions` in the model
+  open the page under `#key-decisions`, each with `why<id>`, `price<id>`,
+  `other<id>` and two stages from `decisions/pairs/`; the rest are rows under
+  `#decisions`, by topic in `decisionClusters`. A new ADR fails the build here
+  until it has a topic and its question and answer in both languages; one whose
+  meaning changes does not, so reread its words then. Every stub
+  (Superseded, Moved, Deprecated) is folded in a `<details>`; its page shows
+  its status and the link onward and no article. An ADR page opens with the
+  question and answer, then the decision's English text, the decisions it
+  supersedes and relates to, and the previous and next one in its list;
+  `repoDecisionDirs` in the model lists the public repos that keep
   their own decisions; the ADR pages' breadcrumb links it, and
   khe-homelab's landing nginx and edge fallback serve the bare directory
   (no redirect). `/agents/` (home room): the house
@@ -384,8 +389,7 @@ reaches khe.ee at the next deploy here.
   block or the two dark blocks differ. The pre-family tokens (`--bg`,
   `--text*`, `--border*`, `--card-bg`, `--accent*`, `--display-font`, `--serif`) are
   gone, and check fails when one comes back in a source file. The
-  architecture pages' `--a-*` names alias the family tokens; only
-  `--a-proposed` and `--a-person` keep values of their own. `--a-accent` is the page's
+  architecture pages' `--a-*` names alias the family tokens. `--a-accent` is the page's
   `--room`, and the accent ink and soft fill are mixed from the room's
   tokens, so `/agents/` (home room) shows no server teal.
 - Every built page's `<html>` carries `data-room` (`home`, `server`,

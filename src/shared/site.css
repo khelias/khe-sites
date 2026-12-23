@@ -58,13 +58,6 @@ a { color: var(--ink-2); }
   a:hover { color: var(--ink); }
 }
 
-/* The family label: small sans in sentence case. */
-.arch-kicker {
-  font-size: 0.8125rem;
-  font-weight: 500;
-  line-height: 1.4;
-}
-
 /* Landing: the KHE cube opens into eight boxes, one per project (DESIGN.md "The opening"). The
    stage keeps the film's own shape, so each box's place is a share of it, from film/spots-*.json.
    A window low enough to shrink the stage below 46rem scrolls instead. */
@@ -480,12 +473,11 @@ a { color: var(--ink-2); }
 
 /* Architecture */
 /* An editorial document. Its --a-* names alias the family tokens, which follow the
-   system setting; a few tokens are the pages' own. The tokens live on the
+   system setting. The tokens live on the
    body so the page keeps its colours where :has() is missing. */
 body.architecture-page {
   --a-bg: var(--paper);
   --a-surface: var(--surface);
-  --a-sunken: var(--sunken);
   --a-text: var(--ink);
   --a-text-2: var(--ink-2);
   --a-muted: var(--muted);
@@ -494,22 +486,7 @@ body.architecture-page {
   --a-accent: var(--room);
   --a-accent-ink: color-mix(in srgb, var(--room-text) 75%, var(--a-text));
   --a-accent-soft: color-mix(in srgb, var(--room) 10%, var(--a-bg));
-  --a-proposed: var(--games);
   --a-code: var(--code-bg);
-  --a-person: #9a4d00;
-}
-
-/* The pages' own tokens; the rest follow the family. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) body.architecture-page {
-    --a-proposed: #f2b84b;
-    --a-person: #fbbf77;
-  }
-}
-
-:root[data-theme="dark"] body.architecture-page {
-  --a-proposed: #f2b84b;
-  --a-person: #fbbf77;
 }
 
 body.architecture-page {
@@ -596,19 +573,6 @@ body.architecture-page {
   line-height: 1.25;
 }
 
-/* The family fact: a decision's ADR ids. */
-.arch-pick__ids,
-.arch-decision__id {
-  font-family: var(--a-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-  line-height: 1.4;
-}
-
-.arch-kicker {
-  color: var(--a-accent-ink);
-}
-
 .arch-prose {
   max-width: 40rem;
   margin-bottom: 1rem;
@@ -620,47 +584,18 @@ body.architecture-page {
   border-top: 1px solid var(--a-rule);
 }
 
-.arch-hero {
-  padding-bottom: 2.5rem;
-  border-bottom: 1px solid var(--a-rule);
-}
-
 .arch-lead {
   max-width: 42rem;
   font-size: clamp(1.125rem, 1.8vw, 1.3rem);
   line-height: 1.5;
 }
 
-/* The in-page links: one quiet row under the hero, no numbers. */
-.arch-nav {
-  border-bottom: 1px solid var(--a-rule);
-}
-
-.arch-nav ol {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.75rem;
-  list-style: none;
-}
-
-.arch .arch-nav a {
-  display: inline-block;
-  padding: 0.7rem 0;
-  color: var(--a-text-2);
-  font-size: 0.9375rem;
-  text-decoration: none;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .arch .arch-nav a:hover {
-    color: var(--a-text);
-    text-decoration: underline;
-    text-decoration-color: var(--a-accent);
-  }
-}
-
 .arch-section {
   margin-top: clamp(4rem, 8vw, 5.5rem);
+}
+
+.arch-section,
+#key-decisions {
   scroll-margin-top: var(--below-header);
 }
 
@@ -683,267 +618,122 @@ html[lang="et"] .arch-period [lang="en"] {
   border: 0;
 }
 
-/* The five decisions: each a row of two equal halves, the decision and its plus and minus. */
-.arch-picks {
-  display: grid;
-  gap: 2rem;
-  margin-top: 2rem;
-}
-
-.arch-pick {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem clamp(1.5rem, 3vw, 2.5rem);
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--a-rule-strong);
-}
-
-.arch-pick__ids {
-  margin-bottom: 0.35rem;
-}
-
-.arch .arch-pick__ids a {
-  color: var(--a-accent-ink);
-  text-decoration: none;
-}
-
-.arch-pick h3 {
-  font-size: clamp(1.3rem, 2.2vw, 1.5rem);
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-}
-
-.arch-pick__pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
-}
-
-/* The cue is colour and a rule above it, so plus and minus differ in more than hue. */
-.arch-pick__pair dt {
-  margin-bottom: 0.4rem;
-  padding-top: 0.5rem;
-  border-top: 2px solid currentColor;
-  font-size: 0.8125rem;
-  font-weight: 600;
-}
-
-.arch-pick__plus dt {
-  color: var(--a-accent-ink);
-}
-
-.arch-pick__minus dt {
-  color: var(--a-person);
-  border-top-style: dashed;
-}
-
-.arch-pick__pair dd {
-  font-size: 0.95rem;
-  line-height: 1.55;
-}
-
-.arch-table-wrap {
-  overflow-x: auto;
-  margin: 2rem 0 1rem;
-}
-
-.arch-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.97rem;
-  line-height: 1.55;
-}
-
-.arch-table th,
-.arch-table td {
-  padding: 1rem 1.5rem 1rem 0;
-  border-bottom: 1px solid var(--a-rule);
-  text-align: left;
-  vertical-align: top;
-}
-
-.arch-table thead th {
-  padding-top: 0;
-  padding-bottom: 0.7rem;
-  border-bottom-color: var(--a-rule-strong);
-  color: var(--a-muted);
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-
-.arch-register td {
-  padding-top: 0.8rem;
-  padding-bottom: 0.8rem;
-}
-
-.arch-register td:first-child,
-.arch-register td:nth-child(3),
-.arch-register td:last-child {
-  white-space: nowrap;
-}
-
-.arch-register td:first-child,
-.arch-register td:last-child {
-  color: var(--a-muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.arch .arch-register td:first-child a {
-  color: var(--a-muted);
-  text-decoration: none;
-}
-
-.arch .arch-register td:nth-child(2) a {
-  text-decoration-color: transparent;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .arch .arch-register td:nth-child(2) a:hover {
-    text-decoration-color: var(--a-accent);
-  }
-}
-
-.arch-register td:last-child,
-.arch-register th:last-child {
-  padding-right: 0;
-  text-align: right;
-}
-
-.arch-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.9rem;
-}
-
-.arch-status::before {
-  content: "";
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: var(--a-accent);
-}
-
-.arch-status--proposed::before {
-  background: var(--a-proposed);
-}
-
-/* The register: a search and topic buttons, shown by architecture.js, over one table per topic. */
-.arch-filter {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem 1.25rem;
-  margin: 1.75rem 0 0.5rem;
-}
-
-.arch-filter[hidden] {
-  display: none;
-}
-
-.arch-filter__topics {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.arch-filter__topic {
-  min-height: 44px;
-  padding: 0 1rem;
-  border: 0;
-  border-radius: 999px;
-  background: var(--a-sunken);
-  color: var(--a-text-2);
-  cursor: pointer;
-  font: 500 0.875rem/1 var(--sans);
-}
-
-.arch-filter__topic[aria-pressed="true"] {
-  background: var(--a-text);
-  color: var(--a-bg);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .arch-filter__topic[aria-pressed="false"]:hover {
-    color: var(--a-text);
-  }
-}
-
-.arch-filter__search {
-  width: min(18rem, 100%);
-  min-height: 44px;
-  padding: 0 1rem;
-  border: 1px solid var(--a-rule-strong);
-  border-radius: 999px;
-  background: var(--a-surface);
-  color: var(--a-text);
-  font: 400 1rem/1 var(--sans);
-}
-
-/* The browser's own clear button is blue; this one is drawn in the page's muted ink. */
-.arch-filter__search::-webkit-search-cancel-button {
-  -webkit-appearance: none;
-  width: 0.875rem;
-  height: 0.875rem;
-  background: var(--a-muted);
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 3l10 10M13 3L3 13' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center / contain no-repeat;
-  cursor: pointer;
-}
-
-.arch-filter__topic:focus-visible,
-.arch-filter__search:focus-visible {
-  outline: 2px solid var(--a-accent);
-  outline-offset: 2px;
-}
-
-.arch-filter__empty {
-  margin-top: 2rem;
+/* A decision is a question and its answer, at every size: the question in the muted ink. */
+.choice__q {
   color: var(--a-muted);
 }
 
-.arch-cluster {
+.choice__q,
+.choice__a {
+  display: block;
+}
+
+.arch-choices .arch-section h2 {
+  margin-bottom: 0;
+}
+
+.choices {
   margin-top: 2.5rem;
+  list-style: none;
 }
 
-.arch .arch-cluster__title {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  font-size: 1.3rem;
-  letter-spacing: -0.015em;
+.choice {
+  padding: 2.25rem 0 2.75rem;
+  border-top: 1px solid var(--a-rule);
 }
 
-.arch-cluster__count {
-  color: var(--a-muted);
-  font-family: var(--a-mono);
-  font-size: 0.8125rem;
-  font-weight: 500;
+.choice h2 {
+  margin: 0;
+  font-size: clamp(1.4375rem, 2.6vw, 1.875rem);
+  line-height: 1.2;
+  text-wrap: balance;
 }
 
-.arch-cluster .arch-table-wrap {
+.arch .choice h2 a,
+.arch .choice-rows a {
+  color: var(--a-text);
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .arch .choice h2 a:hover .choice__a,
+  .arch .choice-rows a:hover .choice__a {
+    text-decoration: underline;
+    text-decoration-color: var(--a-accent);
+    text-decoration-thickness: 1px;
+  }
+}
+
+.arch .choice h2 a:active .choice__a,
+.arch .choice-rows a:active .choice__a {
+  text-decoration: underline;
+  text-decoration-color: var(--a-accent);
+  text-decoration-thickness: 1px;
+}
+
+/* What was chosen and the other way, two small stages with their words under them. */
+.choice__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 3vw, 2.5rem);
+  margin-top: 1.5rem;
+  line-height: 1.5;
+}
+
+.choice__pair img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 1rem;
+}
+
+.choice__pair p + p {
   margin-top: 0.75rem;
 }
 
-/* Fixed columns, so the four topic tables line up under each other. */
-.arch-cluster .arch-register {
-  table-layout: fixed;
+.choice__pair strong {
+  display: block;
 }
 
-.arch-cluster .arch-register th:first-child {
-  width: 6.5rem;
+.arch-choices h3 {
+  margin: 2.5rem 0 0.6rem;
+  color: var(--a-accent-ink);
+  font-size: 1.0625rem;
+  font-weight: 600;
 }
 
-.arch-cluster .arch-register th:nth-child(3) {
-  width: 9.5rem;
+.choice-rows {
+  list-style: none;
 }
 
-.arch-cluster .arch-register th:last-child {
-  width: 7rem;
+.choice-rows a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 0 2.5rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--a-rule);
+  line-height: 1.5;
 }
 
-/* The decisions that left the register, folded under one line. */
+.choice-rows .choice__q {
+  color: var(--a-text-2);
+}
+
+.choice-rows .choice__a {
+  font-weight: 500;
+}
+
+.choice-rows small {
+  grid-column: 2;
+  color: var(--a-muted);
+  font-size: 0.875rem;
+}
+
+.choice-after {
+  margin-top: 2.5rem;
+}
+
+/* The decisions not in force any more, folded under one line. */
 .arch-history {
   margin: 2.5rem 0 1.5rem;
   border-top: 1px solid var(--a-rule);
@@ -988,6 +778,7 @@ html[lang="et"] .arch-period [lang="en"] {
   }
 }
 
+.arch-history__count,
 .arch-history__id {
   color: var(--a-muted);
   font-family: var(--a-mono);
@@ -1007,34 +798,13 @@ html[lang="et"] .arch-period [lang="en"] {
   list-style: none;
 }
 
-html:not([lang="et"]) .arch-lang-note {
-  display: none;
-}
-
-.arch-lang-note {
-  color: var(--a-muted);
-  font-size: 0.9rem;
-}
-
-/* An ADR page: a head across the column, then the prose beside a sticky rail. */
-.arch-decision__head {
-  padding-bottom: 2rem;
-  border-bottom: 1px solid var(--a-rule);
-}
-
-.arch-decision__id {
-  color: var(--a-accent-ink);
-}
-
-.arch-decision__cluster {
-  font-family: var(--sans);
-}
-
+/* An ADR page: the question and its answer, then the decision's own text as one column of prose. */
 .arch-decision h1 {
-  max-width: 30ch;
-  margin-bottom: 1.5rem;
+  max-width: 26ch;
+  margin: 0;
   font-size: clamp(1.9rem, 4.2vw, 3rem);
-  line-height: 1.08;
+  line-height: 1.1;
+  text-wrap: balance;
 }
 
 .arch-breadcrumb {
@@ -1053,80 +823,47 @@ html:not([lang="et"]) .arch-lang-note {
   }
 }
 
-.arch-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 2.5rem;
-  font-size: 0.92rem;
-  line-height: 1.5;
+.arch-decision__text {
+  max-width: 46rem;
+  margin-top: 3rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--a-rule);
 }
 
-.arch-meta dt {
-  margin-bottom: 0.15rem;
+.arch-full,
+.arch-facts {
   color: var(--a-muted);
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-size: 0.9375rem;
 }
 
-.arch-meta dd {
-  color: var(--a-text);
+.arch .arch-decision__title {
+  margin: 0.35rem 0 0.5rem;
+  font-size: clamp(1.375rem, 2.6vw, 1.75rem);
+  letter-spacing: -0.015em;
 }
 
-.arch-decision__body {
-  display: grid;
-  grid-template-columns: 14rem minmax(0, 46rem);
-  gap: 2rem clamp(2rem, 5vw, 4.5rem);
-  align-items: start;
-  margin-top: 2.5rem;
+.arch-facts {
+  margin-bottom: 2.25rem;
 }
 
-.arch-decision__main {
-  grid-column: 2;
-  grid-row: 1;
+.arch .arch-facts a {
+  color: inherit;
 }
 
-.arch-rail {
-  grid-column: 1;
-  grid-row: 1;
-  position: sticky;
-  top: var(--below-header);
-  display: grid;
-  gap: 1.5rem;
-  font-size: 0.875rem;
-  line-height: 1.45;
+.arch-linked {
+  margin-top: 2.75rem;
 }
 
-.arch .arch-rail__label {
-  margin-bottom: 0.45rem;
-  color: var(--a-muted);
-  font-size: 0.8125rem;
-  font-weight: 600;
+.arch .arch-linked h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
   letter-spacing: 0;
 }
 
-.arch-rail ul {
+.arch-linked ul {
   display: grid;
   gap: 0.4rem;
   list-style: none;
-}
-
-.arch .arch-rail a {
-  color: var(--a-text-2);
-  text-decoration-color: transparent;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .arch .arch-rail a:hover {
-    color: var(--a-text);
-    text-decoration-color: var(--a-accent);
-  }
-}
-
-.arch-rail__id {
-  display: block;
-  color: var(--a-muted);
-  font-family: var(--a-mono);
-  font-size: 0.75rem;
 }
 
 .arch-notice {
@@ -1144,8 +881,8 @@ html:not([lang="et"]) .arch-lang-note {
 }
 
 .arch-adr h2 {
-  margin: 2.75rem 0 0.9rem;
-  font-size: 1.5rem;
+  margin: 2.25rem 0 0.75rem;
+  font-size: 1.3rem;
   scroll-margin-top: var(--below-header);
 }
 
@@ -1232,14 +969,9 @@ html:not([lang="et"]) .arch-lang-note {
   text-align: right;
 }
 
-.arch-neighbour__dir,
-.arch-neighbour__id {
+.arch-neighbour__dir {
   color: var(--a-muted);
   font-size: 0.8125rem;
-}
-
-.arch-neighbour__id {
-  font-family: var(--a-mono);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1772,27 +1504,7 @@ html:not([lang="et"]) .arch-lang-note {
   gap: 3rem;
 }
 
-@media (max-width: 960px) {
-  .arch-decision__body {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .arch-decision__main,
-  .arch-rail {
-    grid-column: auto;
-    grid-row: auto;
-  }
-
-  .arch-rail {
-    position: static;
-    grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--a-rule);
-  }
-}
-
 @media (max-width: 760px) {
-  .arch-pick,
   .arch-history__list {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1808,7 +1520,6 @@ html:not([lang="et"]) .arch-lang-note {
     margin-top: 4rem;
   }
 
-  .arch-pick__pair,
   .arch-neighbours {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1818,56 +1529,24 @@ html:not([lang="et"]) .arch-lang-note {
     text-align: left;
   }
 
-  .arch-filter__search {
-    width: 100%;
+  .choice {
+    padding: 1.75rem 0 2rem;
   }
 
-  .arch-register td:nth-child(3) {
-    white-space: normal;
+  .choice__pair p {
+    line-height: 1.45;
   }
 
-  /* On a phone each decision is a block: its number, date and status on one line, the title under it. */
-  .arch-cluster .arch-register,
-  .arch-cluster .arch-register tbody {
-    display: block;
+  .choice__pair img {
+    margin-bottom: 0.6rem;
   }
 
-  .arch-cluster .arch-register thead {
-    display: none;
+  .choice-rows a {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .arch-cluster .arch-register tr {
-    display: grid;
-    grid-template-columns: auto auto minmax(0, 1fr);
-    gap: 0.25rem 1rem;
-    padding: 0.85rem 0;
-    border-bottom: 1px solid var(--a-rule);
-  }
-
-  .arch-cluster .arch-register tr[hidden] {
-    display: none;
-  }
-
-  .arch-cluster .arch-register td {
-    padding: 0;
-    border: 0;
-    text-align: left;
-  }
-
-  .arch-cluster .arch-register td:nth-child(2) {
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
-
-  .arch-cluster .arch-register td:nth-child(3) {
-    grid-column: 3;
-    grid-row: 1;
-    justify-self: end;
-  }
-
-  .arch-cluster .arch-register td:last-child {
-    grid-column: 2;
-    grid-row: 1;
+  .choice-rows small {
+    grid-column: auto;
   }
 }
 /* End architecture */

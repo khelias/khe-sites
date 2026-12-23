@@ -51,6 +51,13 @@ export function modelMismatches(sources) {
     if (count !== 1) problems.push(`ADR-${id} is in force and in ${count} decision clusters in the architecture model, expected 1`);
   }
   for (const id of clustered) if (!inForce.has(id)) problems.push(`The decision clusters name ADR-${id}, which is not a decision in force`);
+  for (const { id } of keyDecisions) if (!inForce.has(id)) problems.push(`The key decisions name ADR-${id}, which is not a decision in force`);
+  for (const id of inForce) {
+    if (!COPY.en[`q${id}`] || !COPY.en[`a${id}`]) problems.push(`ADR-${id} is in force and has no question and answer: add q${id} and a${id} to copy.js, in both languages`);
+  }
+  for (const [, id] of Object.keys(COPY.en).map((key) => key.match(/^q(\d{3})$/)).filter(Boolean)) {
+    if (!inForce.has(id)) problems.push(`copy.js asks q${id}, but ADR-${id} is not a decision in force`);
+  }
   return problems;
 }
 
@@ -61,43 +68,37 @@ const decisionLink = (id) => `href="${decisionUrl(id)}?lang=en" data-link="decis
 // The same for an ADR link the Markdown renderer wrote.
 const seedDecisionLinks = (html) => html && html.replace(/href="\/architecture\/decisions\/(\d{3})\/(#[^"]*)?"/g, (match, id, hash = '') => `${decisionLink(id).replace('" data-link', `${hash}" data-link`)}`);
 
-function renderKeyDecisions(decisions) {
-  const byId = new Map(decisions.map((decision) => [decision.id, decision]));
-  const cards = keyDecisions.map(({ ids, key }) => {
-    for (const id of ids) {
-      const decision = byId.get(id);
-      if (!decision) throw new SourceError(`The key decisions name ADR-${id}, which khe-architecture lacks`);
-      if (!decision.inForce) throw new SourceError(`The key decisions name ADR-${id}, which is ${decision.status}`);
-    }
-    const tag = ids.map((id) => `<a ${decisionLink(id)}>ADR-${id}</a>`).join(' · ');
-    return `<article class="arch-pick"><div class="arch-pick__head"><p class="arch-pick__ids">${tag}</p>${i18n(`${key}Title`, 'h3')}</div><dl class="arch-pick__pair"><div class="arch-pick__plus">${i18n('buysLabel', 'dt')}<dd>${i18n(`${key}Buys`)}</dd></div><div class="arch-pick__minus">${i18n('costsLabel', 'dt')}<dd>${i18n(`${key}Costs`)}</dd></div></dl></article>`;
-  });
-  return `<div class="arch-picks">${cards.join('')}</div>`;
+const englishTitle = (decision) => `<span lang="en">${escapeHtml(decision.title)}</span>`;
+
+// A decision in force is a question and its answer, wherever it is named.
+const choice = (id) => `<span class="choice__q">${i18n(`q${id}`)}</span> <span class="choice__a">${i18n(`a${id}`)}</span>`;
+
+// What was chosen beside the other way, each a small stage with its words under it.
+function renderPair({ id, pair }, lazy = false) {
+  const stage = (side) => `<img src="/architecture/decisions/pairs/${pair}-${side}.webp" width="1040" height="758" alt=""${lazy ? ' loading="lazy"' : ''}>`;
+  const words = (label, key) => `<p>${i18n(label, 'strong')} ${i18n(`${key}${id}`)}</p>`;
+  return `<div class="choice__pair"><div>${stage('a')}${words('whyLabel', 'why')}${words('priceLabel', 'price')}</div><div>${stage('b')}${words('otherLabel', 'other')}</div></div>`;
 }
 
-function registerRow(decision) {
-  return `<tr><td><a ${decisionLink(decision.id)}>ADR-${decision.id}</a></td><td lang="en"><a ${decisionLink(decision.id)}>${escapeHtml(decision.title)}</a></td><td>${i18n(statusKey(decision.status), 'span', ` class="arch-status arch-status--${decision.status.toLowerCase()}"`)}</td><td><time datetime="${decision.date}">${decision.date}</time></td></tr>`;
+function renderKeyDecisions() {
+  const items = keyDecisions.map((key, index) => `<li class="choice"><h2><a ${decisionLink(key.id)}>${choice(key.id)}</a></h2>${renderPair(key, index > 0)}</li>`);
+  return `<ol class="choices">${items.join('')}</ol>`;
 }
 
-// The decisions in force by topic, each topic a table, behind a search and topic filters that
-// architecture.js shows; without JavaScript every decision is listed. Then the decisions that
-// left the register, folded: each keeps its page, which points onward.
+const statusTag = (decision) => (decision.status === 'Accepted' ? '' : ` ${i18n(statusKey(decision.status), 'small')}`);
+
+// The rest of the decisions in force by topic, a question and its answer a row. Then those that are
+// not in force any more, folded: each keeps its page, which points onward.
 function renderRegister(decisions) {
   const byId = new Map(decisions.map((decision) => [decision.id, decision]));
-  const head = `<thead><tr><th scope="col">ADR</th>${i18n('regTitle', 'th', ' scope="col"')}${i18n('regStatus', 'th', ' scope="col"')}${i18n('regDate', 'th', ' scope="col"')}</tr></thead>`;
-  const filters = [
-    `<button type="button" class="arch-filter__topic" data-cluster="all" aria-pressed="true">${i18n('filterAll')}</button>`,
-    ...decisionClusters.map(({ key, label }) => `<button type="button" class="arch-filter__topic" data-cluster="${key}" aria-pressed="false">${i18n(label)}</button>`),
-  ];
-  const filterBar = `<div class="arch-filter" data-register-filter hidden><input type="search" class="arch-filter__search" aria-label="Search decisions" data-i18n-aria="searchLabel" placeholder="" data-i18n-placeholder="searchPlaceholder" autocomplete="off"><div class="arch-filter__topics" role="group" aria-label="Topics" data-i18n-aria="topicsLabel">${filters.join('')}</div></div>`;
-  const groups = decisionClusters.map(({ key, label, ids }) => {
-    const rows = ids.map((id) => byId.get(id)).sort((a, b) => a.id.localeCompare(b.id)).map(registerRow);
-    return `<section class="arch-cluster" data-cluster="${key}" aria-labelledby="cluster-${key}"><h3 id="cluster-${key}" class="arch-cluster__title">${i18n(label)} <span class="arch-cluster__count">${ids.length}</span></h3><div class="arch-table-wrap"><table class="arch-table arch-register">${head}<tbody>${rows.join('')}</tbody></table></div></section>`;
+  const first = new Set(keyDecisions.map(({ id }) => id));
+  const topics = decisionClusters.map(({ key, label, ids }) => {
+    const rows = ids.filter((id) => !first.has(id)).map((id) => `<li><a ${decisionLink(id)}>${choice(id)}${statusTag(byId.get(id))}</a></li>`);
+    return `<section aria-labelledby="topic-${key}">${i18n(label, 'h3', ` id="topic-${key}"`)}<ul class="choice-rows">${rows.join('')}</ul></section>`;
   });
-  const empty = i18n('searchEmpty', 'p', ' class="arch-filter__empty" data-register-empty hidden');
   const stubs = decisions.filter((decision) => !decision.inForce);
-  const history = stubs.length ? `<details class="arch-history"><summary>${i18n('regHistory')} <span class="arch-cluster__count">${stubs.length}</span></summary><ul class="arch-history__list">${stubs.map((decision) => `<li><a ${decisionLink(decision.id)}><span class="arch-history__id">ADR-${decision.id}</span> <span lang="en">${escapeHtml(decision.title)}</span></a> ${i18n(statusKey(decision.status), 'span', ' class="arch-history__status"')}</li>`).join('')}</ul></details>` : '';
-  return `${filterBar}${groups.join('')}${empty}${history}`;
+  const history = stubs.length ? `<details class="arch-history"><summary>${i18n('regHistory')} <span class="arch-history__count">${stubs.length}</span></summary><ul class="arch-history__list">${stubs.map((decision) => `<li><a ${decisionLink(decision.id)}><span class="arch-history__id">ADR-${decision.id}</span> ${englishTitle(decision)}</a> ${i18n(statusKey(decision.status), 'span', ' class="arch-history__status"')}</li>`).join('')}</ul></details>` : '';
+  return `${topics.join('')}${i18n('decisionsAfter', 'p', ' class="arch-prose choice-after"')}${history}`;
 }
 
 function renderProductDecisions() {
@@ -127,12 +128,13 @@ function onward(decision, byId, rewriteLink) {
   return null;
 }
 
-function railLinks(ids, byId) {
-  return `<ul>${ids.map((id) => `<li><a ${decisionLink(id)}><span class="arch-rail__id">ADR-${id}</span> <span lang="en">${escapeHtml(byId.get(id).title)}</span></a></li>`).join('')}</ul>`;
-}
+// A decision's name in a link: its question, or its English title once it is not in force.
+const decisionName = (decision) => (decision.inForce ? i18n(`q${decision.id}`) : englishTitle(decision));
 
-function railSection(key, body) {
-  return `<div class="arch-rail__part">${i18n(key, 'h2', ' class="arch-rail__label"')}${body}</div>`;
+function linkedDecisions(key, ids, byId) {
+  if (!ids.length) return '';
+  const links = ids.map((id) => `<li><a ${decisionLink(id)}>${decisionName(byId.get(id))}</a></li>`);
+  return `<section class="arch-linked">${i18n(key, 'h2')}<ul>${links.join('')}</ul></section>`;
 }
 
 // The previous and next decision in the same list: in force beside in force, a stub beside stubs.
@@ -142,42 +144,26 @@ function neighbours(decision, decisions) {
   return [list[index - 1], list[index + 1]];
 }
 
-function neighbourLink(decision, key, className) {
+function neighbourLink(decision, key, className = '') {
   if (!decision) return '';
-  return `<a class="arch-neighbour ${className}" ${decisionLink(decision.id)}>${i18n(key, 'span', ' class="arch-neighbour__dir"')}<span class="arch-neighbour__id">ADR-${decision.id}</span><span class="arch-neighbour__title" lang="en">${escapeHtml(decision.title)}</span></a>`;
+  return `<a class="arch-neighbour${className}" ${decisionLink(decision.id)}>${i18n(key, 'span', ' class="arch-neighbour__dir"')}<span class="arch-neighbour__title">${decisionName(decision)}</span></a>`;
 }
 
-// The page reads as one column of prose beside a rail: its sections, the decisions it supersedes
-// and relates to, its source and its neighbours. The notice carries the link onward, so the rail
-// does not repeat it. A stub has no body, so its page has no article.
+// The question and its answer in the reader's language, for the five largest with their two stages,
+// then the decision's own text in English and where it leads. A decision not in force has neither
+// question nor body: its page is its English title and the notice onward.
 function renderDecisionPage(template, decision, decisions, byId, rewriteLink) {
   const url = `${SITE}${decisionUrl(decision.id)}`;
-  const cluster = decisionClusters.find(({ ids }) => ids.includes(decision.id));
-  const meta = [
-    `<div>${i18n('metaStatus', 'dt')}<dd>${i18n(statusKey(decision.status))}</dd></div>`,
-    `<div>${i18n('metaDate', 'dt')}<dd><time datetime="${decision.date}">${decision.date}</time></dd></div>`,
-  ];
+  const key = keyDecisions.find(({ id }) => id === decision.id);
+  const title = englishTitle(decision);
+  const facts = `ADR-${decision.id}, ${i18n(statusKey(decision.status))}, <time datetime="${decision.date}">${decision.date}</time>, <a href="${SOURCE_BASE}${decision.file}" data-i18n="sourceOnGithub"></a>`;
   const notice = seedDecisionLinks(onward(decision, byId, rewriteLink));
-  // A rail entry is itself a link, so a link in the heading keeps only its text.
-  const sections = [];
-  const onHeading = ({ level, id, text }) => {
-    if (level === 2) sections.push(`<li><a href="#${id}" lang="en">${renderInlineMarkdown(text, { file: decision.file, rewriteLink: () => null })}</a></li>`);
-  };
-  const body = decision.stub ? '' : seedDecisionLinks(renderMarkdown(decision.body, { file: decision.file, firstLine: decision.bodyStartLine, rewriteLink, onHeading }));
-  const rail = [
-    sections.length ? railSection('railOnPage', `<ul>${sections.join('')}</ul>`) : '',
-    decision.supersedes.length ? railSection('metaSupersedes', railLinks(decision.supersedes, byId)) : '',
-    decision.related.length ? railSection('metaRelated', railLinks(decision.related, byId)) : '',
-    railSection('railSource', `<ul><li><a href="${SOURCE_BASE}${decision.file}" data-i18n="sourceOnGithub"></a></li></ul>`),
-  ].filter(Boolean);
-  const article = decision.stub ? '' : [
-    `    ${i18n('decisionsInEnglish', 'p', ' class="arch-lang-note"')}`,
-    '    <article class="arch-adr" lang="en">',
-    body,
-    '    </article>',
-  ].join('\n');
+  const body = decision.stub ? '' : seedDecisionLinks(renderMarkdown(decision.body, { file: decision.file, firstLine: decision.bodyStartLine, rewriteLink }));
+  const text = decision.inForce ? `${i18n('decisionFull', 'p', ' class="arch-full"')}<h2 class="arch-decision__title">${title}</h2><p class="arch-facts">${facts}</p>` : `<p class="arch-facts">${facts}</p>`;
+  const article = body ? `    <article class="arch-adr" lang="en">\n${body}\n    </article>` : '';
+  const linked = linkedDecisions('metaSupersedes', decision.supersedes, byId) + linkedDecisions('metaRelated', decision.related, byId);
   const [previous, next] = neighbours(decision, decisions);
-  const pager = previous || next ? `    <nav class="arch-neighbours" aria-label="Neighbouring decisions" data-i18n-aria="railNeighbours">${neighbourLink(previous, 'railPrevious', 'arch-neighbour--previous')}${neighbourLink(next, 'railNext', 'arch-neighbour--next')}</nav>` : '';
+  const pager = previous || next ? `    <nav class="arch-neighbours" aria-label="Neighbouring decisions" data-i18n-aria="railNeighbours">${neighbourLink(previous, 'railPrevious')}${neighbourLink(next, 'railNext', ' arch-neighbour--next')}</nav>` : '';
   const jsonLd = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'TechArticle',
@@ -193,13 +179,12 @@ function renderDecisionPage(template, decision, decisions, byId, rewriteLink) {
     description: escapeHtml(decision.title),
     url,
     jsonLd,
-    id: decision.id,
-    cluster: cluster ? ` <span class="arch-decision__cluster">· ${i18n(cluster.label)}</span>` : '',
-    title: escapeHtml(decision.title),
-    meta: meta.map((line) => `    ${line}`).join('\n'),
+    heading: decision.inForce ? choice(decision.id) : title,
+    pair: key ? `    ${renderPair(key)}` : '',
+    text: `    ${text}`,
     notice: notice ? `    <p class="arch-notice">${notice}</p>` : '',
-    rail: rail.map((part) => `    ${part}`).join('\n'),
     article,
+    linked: linked && `    ${linked}`,
     pager,
   }, 'decision.html'), COPY.en, 'copy.js COPY.en');
 }
@@ -298,7 +283,7 @@ export const ARCHITECTURE_PAGES = [
     path: 'architecture/decisions/index.html',
     page: 'decisions',
     markers: (sources) => ({
-      'key-decisions': renderKeyDecisions(sources.decisions),
+      'key-decisions': renderKeyDecisions(),
       register: renderRegister(sources.decisions),
       'product-decisions': renderProductDecisions(),
     }),

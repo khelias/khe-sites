@@ -5,7 +5,7 @@ import { dirname, join, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { AGENT_LOOP_SHAPE, checkDecisions, loadSources, parseAgentLoop, parseDecision, runReportingSourceErrors, SITE, SourceError } from './architecture-sources.mjs';
 import { adrLinkRewriter, MarkdownError, renderInlineMarkdown, renderMarkdown } from './markdown.mjs';
-import { resilienceAnswers } from './architecture-model.mjs';
+import { keyDecisions, resilienceAnswers } from './architecture-model.mjs';
 import { ARCHITECTURE_PAGES, modelMismatches } from './render-architecture.mjs';
 import { WORKSHOP_BASE, workshopRoot } from './workshop-room.mjs';
 import { LANGUAGE_PAGES, pageFile, pageUrl, REDIRECT } from './language-pages.mjs';
@@ -558,14 +558,21 @@ await runReportingSourceErrors(async () => {
     for (const file of await readdir(join(landing, 'architecture', 'server'))) {
       if (!serverFiles.has(file)) throw new Error(`dist/landing/architecture/server/${file} is on no page`);
     }
-    // The register lives on /architecture/decisions/ at id="decisions", where the ADR pages and the
-    // key decisions' last cell link it.
-    if (!/id="decisions"[\s\S]*<table class="arch-table arch-register">/.test(filled.decisions)) {
-      throw new Error(`dist/landing/${prefix}architecture/decisions/index.html has no register under id="decisions"`);
-    }
-    for (const page of ['architecture', 'agents']) {
-      if (filled[page].includes('arch-register')) throw new Error(`the ${page} page carries the register, which belongs on /architecture/decisions/`);
-    }
+    // /architecture/decisions/ asks every decision in force once: the five largest under
+    // id="key-decisions", each with its two stages, the rest under id="decisions".
+    const [, five = '', rest = ''] = filled.decisions.match(/id="key-decisions"([\s\S]*)id="decisions"([\s\S]*)/) ?? [];
+    const asked = (html) => [...html.matchAll(/<a href="\/architecture\/decisions\/(\d{3})\/[^>]*>\s*<span class="choice__q">/g)].map((match) => match[1]);
+    const inForce = sources.decisions.filter((decision) => decision.inForce).map((decision) => decision.id);
+    if (asked(five).join() !== keyDecisions.map(({ id }) => id).join()) throw new Error(`dist/landing/${prefix}architecture/decisions/index.html opens with ${asked(five).join()}, not with the five key decisions`);
+    if ([...asked(five), ...asked(rest)].sort().join() !== inForce.sort().join()) throw new Error(`dist/landing/${prefix}architecture/decisions/index.html does not ask every decision in force once`);
+    const stages = [...five.matchAll(ASSET_REFERENCE)].map(([, file]) => file.slice('/architecture/decisions/pairs/'.length)).sort();
+    const pictures = (await readdir(join(landing, 'architecture', 'decisions', 'pairs'))).sort();
+    const wanted = keyDecisions.flatMap(({ pair }) => [`${pair}-a.webp`, `${pair}-b.webp`]).sort();
+    if (stages.join() !== wanted.join() || pictures.join() !== wanted.join()) throw new Error(`the key decisions want the stages ${wanted.join(', ')}; dist/landing/${prefix}architecture/decisions/index.html names ${stages.join(', ')}, and pairs/ holds ${pictures.join(', ')}`);
+  }
+  for (const { id, inForce } of sources.decisions) {
+    const html = await readFile(join(landing, 'architecture/decisions', id, 'index.html'), 'utf8');
+    if (/<h1><span class="choice__q">/.test(html) !== inForce) throw new Error(`dist/landing/architecture/decisions/${id}/index.html ${inForce ? 'does not open with its question' : 'has a question, but the decision is not in force'}`);
   }
   const sitemap = await readFile(join(landing, 'sitemap.xml'), 'utf8');
   await checkLanguagePages(landing, sitemap, sources);

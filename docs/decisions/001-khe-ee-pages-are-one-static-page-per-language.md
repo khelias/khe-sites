@@ -43,8 +43,9 @@ Indexed addresses are hard to take back.
    translated in place: its demo, which khe-home-assistant builds and runs
    in a window on it, reads its language from `?lang` once at load, so the
    page and the demo reload on a switch and stay out of points 1 to 4.
-6. **The ADR pages stay English only,** one self-canonical page each with
-   no hreflang, since their text exists only in English.
+6. **The ADR pages stay one page each,** self-canonical with no hreflang,
+   since their text exists only in English. The question and answer above it
+   are in both languages and translate in place (amended 2026-12-23).
 7. **Other repos keep their links.** `/?lang=` and `/privacy?lang=` stay
    valid entry points (points 3 and 4 move them), so `khe-ui`, khe-trips
    and khe-stories change nothing.
