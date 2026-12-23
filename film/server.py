@@ -151,8 +151,9 @@ def cord_moves(curve, a, b, k):
     each_frame.append(move)
 
 
-def light_runs(path, r, a, b, tail=None):
-    """light along a cord from a to b seconds, with a lamp on its head; with a tail it passes, without one it stays"""
+def light_runs(path, r, a, b, tail=None, behind=None):
+    """light along a cord from a to b seconds, with a lamp on its head; with a tail it passes, without one it stays;
+    the lamp is out while its head is between the two heights of behind, where a box hides the cord"""
     o = tube(path, r, glow(WARM, 9), None, res=24)
     o.data.bevel_factor_mapping_start = o.data.bevel_factor_mapping_end = "SPLINE"
     track(o.data, "bevel_factor_end", lambda t: ss(t, a, b))
@@ -172,7 +173,10 @@ def light_runs(path, r, a, b, tail=None):
     l = lamp("POINT", None, path[0], 0, (1, 0.85, 0.6), 0.08)
     track(l, "location", lambda t: head(ss(t, a, b)) + Vector((0, -0.35, 0)))
     fade = 1 if tail else 0.6
-    track(l.data, "energy", lambda t: 16 * ss(t, a, a + 0.15) * (1 - fade * ss(t, b, b + 0.5)))
+    seen = lambda t: 1
+    if behind:
+        seen = lambda t, z=behind: 1 - bump(head(ss(t, a, b)).z, z[0] - 0.12, z[0], z[1], z[1] + 0.12)
+    track(l.data, "energy", lambda t: 16 * seen(t) * ss(t, a, a + 0.15) * (1 - fade * ss(t, b, b + 0.5)))
 
 
 def room():
@@ -477,7 +481,9 @@ def room():
             light_runs(line, 0.056, 0.35, 1.25)
             light_runs(path, 0.034, 1.45, 2.55)
         if NAME == "app" and i == 7:
-            light_runs(path, 0.030, 2.55, 3.15, 0.35)
+            # on a phone it passes behind the box above, whose back is thin: nearer the wall, or it shows through
+            near, up = (path, None) if wide else ([*path[:3], *((q, w + 0.007, h) for q, w, h in path[3:])], spots[3][1])
+            light_runs(near, 0.030 if wide else 0.032, 2.55, 3.15, 0.35, None if wide else (up - 0.5, up + 0.5))
             loose = [*path[:-2], (x - 0.35, y - 0.55, low - 0.12), (x - 0.12, y - 0.75, low - 0.28)]
             swing = lambda t: math.exp(-(t - 0.55) * 2.6) * math.cos((t - 0.55) * 9) if t > 0.55 else 0
             hangs = lambda t: ss(t, 0.3, 0.55) * (1 - ss(t, 1.95, 2.5)) * (1 + 0.28 * swing(t))
