@@ -65,6 +65,14 @@ jobs:
           path: .sources/khe-workshop
           persist-credentials: false
 
+      # The sources of the last deploy that passed with the newest ones (docs/decisions/002).
+      - name: Restore the last good sources
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .sources/last-good-sources.json
+          key: last-good-sources-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: last-good-sources-
+
       - name: Setup Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
@@ -76,14 +84,27 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # `npm run check`, its source part retried on the last good sources when the newest fail it.
       - name: Check
-        run: npm run check
+        id: sources
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/last-good-sources.mjs
 
       - name: Build
         run: npm run build
 
       - name: Deploy landing
         run: /home/khe/homelab/scripts/publish-static.sh dist/landing /srv/data/sites/khe
+
+      # Right after the pages they built are live: a later step's failure must not leave the record
+      # older than khe.ee, which a fallback would then roll back.
+      - name: Keep these sources as the last good ones
+        if: steps.sources.outputs.used == 'newest'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .sources/last-good-sources.json
+          key: last-good-sources-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Deploy games launcher
         run: /home/khe/homelab/scripts/publish-static.sh dist/games /srv/data/games/launcher
@@ -94,3 +115,12 @@ jobs:
           docker compose up -d landing
           cd /home/khe/homelab/services/apps/games
           docker compose up -d games
+
+      # Published, but red, so that the held-back source is looked at.
+      - name: Report the held-back sources
+        if: steps.sources.outputs.used == 'last-good'
+        env:
+          HELD: ${{ steps.sources.outputs.held }}
+        run: |
+          echo "::error title=Published with the last good sources::These fail the check and were held back: $HELD"
+          exit 1
