@@ -60,7 +60,11 @@
         },
         app: { picture: { wide: '/architecture/server/app-wide.webp', tall: '/architecture/server/app-tall.webp' } },
         hang: { picture: { wide: '/architecture/server/hang-wide.webp', tall: '/architecture/server/hang-tall.webp' } },
-        power: { picture: { wide: '/architecture/server/power-wide.webp', tall: '/architecture/server/power-tall.webp' } },
+        power: {
+          stays: true,
+          film: { wide: '/architecture/server/power-wide.mp4', tall: '/architecture/server/power-tall.mp4' },
+          picture: { wide: '/architecture/server/power-wide.webp', tall: '/architecture/server/power-tall.webp' },
+        },
       };
       const PATIENCE = 4000; // ms without a moving picture
       const FADE = 300; // ms, .tries__film and .tries__end
