@@ -367,10 +367,6 @@ a { color: var(--ink-2); }
 }
 
 .site-footer {
-  --khe-footer-font: var(--sans);
-  --khe-footer-border: var(--rule);
-  --khe-footer-text: var(--muted);
-  --khe-footer-text-hover: var(--ink);
   --khe-footer-focus: var(--room-text);
 }
 
