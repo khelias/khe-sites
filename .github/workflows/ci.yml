@@ -40,6 +40,7 @@ jobs:
         with:
           repository: khelias/khe-architecture
           path: .sources/khe-architecture
+          ref: b2072fe35c251feeb4c6736125bd8f24677df931
           persist-credentials: false
 
       - name: Checkout khe-homelab
