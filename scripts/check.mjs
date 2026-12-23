@@ -288,15 +288,13 @@ await runReportingSourceErrors(async () => {
     throw new Error(`${consentName}: box-shadow ${consentShadow} is not @khelias/ui's --khe-header-menu-shadow ${menuShadow}`);
   }
   assertDarkPaired(consentCss, consentName);
-  // The header's and the footer's colours, the room dots among them, are @khelias/ui's values
-  // (estate ADR-035 point 4); each is a colour of DESIGN.md's table in its theme.
+  // The header's and the footer's colours are @khelias/ui's values (estate ADR-035 point 4); each is a colour of DESIGN.md's table in its theme.
   const designTable = Object.fromEntries([...design.matchAll(/^\| ([\w-]+) \| (#[0-9a-f]{6}) \| (#[0-9a-f]{6}) \|/gim)]
     .map(([, name, lightValue, darkValue]) => [name, [lightValue.toLowerCase(), darkValue.toLowerCase()]]));
   const packageColours = {
     'site-header': {
       bg: 'paper', text: 'ink', 'text-muted': 'muted', suffix: 'home', 'menu-bg': 'surface', 'menu-border': 'rule-strong',
       'menu-current-bg': 'sunken', 'demo-bg': 'sunken', 'demo-border': 'rule', 'switcher-bg': 'chip', 'button-pressed-text': 'paper',
-      ...Object.fromEntries(ROOM_IDS.map((id) => [`room-${id}`, id])),
     },
     'site-footer': { border: 'rule', text: 'muted', 'text-hover': 'ink', focus: 'home' },
   };
@@ -506,8 +504,9 @@ await runReportingSourceErrors(async () => {
   const builtHeaderCss = await readFile(join(landing, 'assets/site-header.css'), 'utf8');
   const fonts = [...builtHeaderCss.matchAll(/url\('\/assets\/fonts\/([^']+)'\)/g)].map(([, file]) => file);
   if (fonts.length !== 2) throw new Error(`dist/landing/assets/site-header.css loads ${fonts.length} fonts from /assets/fonts/, not the family's two`);
-  for (const file of fonts) {
-    if (!existsSync(join(landing, 'assets/fonts', file))) throw new Error(`dist/landing/assets/site-header.css loads /assets/fonts/${file}, which was not built`);
+  // The menu's pictures too; a relative one would be the package's path, which no site serves.
+  for (const [, url] of builtHeaderCss.matchAll(/url\('([^'?]+)[^']*'\)/g)) {
+    if (!url.startsWith('/') || !existsSync(join(landing, url))) throw new Error(`dist/landing/assets/site-header.css loads ${url}, which was not built`);
   }
   const builtPages = [
     ...ARCHITECTURE_PAGES.flatMap(({ path }) => [path, `en/${path}`]),
@@ -725,9 +724,11 @@ await runReportingSourceErrors(async () => {
       }
       const room = htmlAttribute(html, 'data-room');
       if (!ROOM_IDS.includes(room)) throw new Error(`dist/${site}/${page} has no data-room on <html> from ${ROOM_IDS.join(', ')}`);
-      // The rooms menu (estate ADR-035 point 6): every page but the khe.ee landing, with its own room current.
+      // The rooms menu (estate ADR-035 point 6): every page but the khe.ee landing, with its own room current;
+      // the agents page keeps the home accent (its data-room).
       const roomButtons = [...html.matchAll(/<button class="site-header__rooms"[^>]*\sdata-khe-room="([^"]*)"/g)].map((match) => match[1]);
-      const expectedButtons = site === 'landing' && LOCALES.some((locale) => page === pageFile(LANGUAGE_PAGES[0], locale)) ? [] : [room];
+      const expectedButtons = site === 'landing' && LOCALES.some((locale) => page === pageFile(LANGUAGE_PAGES[0], locale)) ? []
+        : [/^(?:en\/)?agents\/index\.html$/.test(page) ? 'agents' : room];
       if (JSON.stringify(roomButtons) !== JSON.stringify(expectedButtons)) {
         throw new Error(`dist/${site}/${page} has rooms buttons for ${JSON.stringify(roomButtons)}, expected ${JSON.stringify(expectedButtons)}`);
       }

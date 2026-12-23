@@ -116,8 +116,8 @@ Every room shares one ground, one ink
 and one type in its chrome (the header, the mark, the language switcher, the
 page ground and the type of the page chrome) and in the shell of its
 application (surfaces, controls, dialogs, notifications, menus, lists), and
-has one accent of its own, which the chrome shows in the `.ee` of the mark
-and as the room's dot in the rooms list; the mark's block is Home red in
+has one accent of its own, which the chrome shows in the `.ee` of the mark;
+the mark's block is Home red in
 every room. The family covers the shared chrome
 and the khe.ee pages themselves: the landing, `/architecture/`, its decisions
 page and the ADR pages, `/agents/`, `/workshop/`, the games hub, the privacy
@@ -133,7 +133,7 @@ own room in their design docs and cite this one. The tokens live in
 `src/shared/site-header.css`; `scripts/check.mjs` fails when the frontmatter
 differs from its light `:root` block, or when the system-dark block differs
 from the `:root[data-theme="dark"]` block. `@khelias/ui` carries the header's
-and footer's values, the seven room accents and the typeface as its defaults,
+and footer's values and the typeface as its defaults,
 so every app gets them from one package; the check fails when a light or dark
 colour of the package differs from the Colors table below.
 
@@ -153,8 +153,7 @@ AI Seiklus (`adventure`) and Nupukas (`study`) live inside the Games room:
 their colours mark their rows on the hub, and `adventure` the `.ee` of its own
 header. Nupukas has no KHE header (estate ADR-035 point 17).
 
-`data-room` on `<html>` maps the room to two properties: `--room` for fills
-and dots, `--room-text` for text, the `.ee` and the focus ring. Trips is the
+`data-room` on `<html>` maps the room to two properties: `--room` for fills, `--room-text` for text, the `.ee` and the focus ring. Trips is the
 one room whose two differ: `trips` passes AA as text only just (4.6:1 on
 light `paper`), so its text keeps the darker `trips-text`.
 
@@ -170,13 +169,13 @@ the four it uses in both themes, so it renders on the game pages too. The
 | Token | Light | Dark | Use |
 |---|---|---|---|
 | paper | #f6f6f2 | #0c0e0f | page ground, header ground (opaque) |
-| surface | #ffffff | #15181a | inputs, the rooms list, a card's picture well |
+| surface | #ffffff | #15181a | inputs, the rooms menu, a card's picture well |
 | sunken | #eaeae4 | #1d2124 | pressed row, filter buttons |
 | ink | #111315 | #f1f2ee | names, titles, the KHE after the block, the landing's sentence |
 | ink-2 | #3b3f42 | #c5c9c6 | running text |
 | muted | #666b6e | #8b928f | labels, inactive language, on paper and surface |
 | rule | #e2e2db | #252a2d | hairlines |
-| rule-strong | #c6c6bd | #3d4448 | section rules, the rooms list's edge |
+| rule-strong | #c6c6bd | #3d4448 | section rules, the rooms menu's edge |
 | code-bg | #e9e9e1 | #202528 | inline code |
 | chip | #ecece5 | #202528 | the header's filled buttons; `muted` on it is 4.55:1 and 4.87:1 |
 | obsidian | #121416 | #14171a | the showcase band's ground |
@@ -210,8 +209,7 @@ adjusting. Page text never sits on the band: the band sets its own text tokens.
 which moved it to `#e4eaee` and `#070d1d`. `muted` on light `sunken` is 4.47:1, under AA, so
 `sunken` carries controls, not muted text. Every room accent
 passes as text on `paper` and `surface` in both themes (`trips` and
-`adventure` 4.6:1 light at worst); the rooms menu's dots carry the same values
-from `@khelias/ui`.
+`adventure` 4.6:1 light at worst).
 
 ## Themes
 
@@ -239,24 +237,22 @@ each room places it on its own page. Trips has none for now.
 ## The accent rule
 
 The room's accent appears in the shared chrome only in the `.ee` of the mark,
-in `--room-text`, and every room's accent as its dot in the rooms list. The
-block before it is the family's, Home red in every room. Nothing else in the
-header is coloured: the rooms button, the title, the room names and notes and
-the switcher are ink and muted.
+in `--room-text`. The block before it is the family's, Home red in every room.
+The page's logo and the menu's boxes keep their own colours; everything else in
+the header, the menu's button, the names and the switcher, is ink and muted.
 
 ## The header
 
 The KHE.ee mark leads to the khe.ee front page from every room. After it,
-on every page but the khe.ee landing, the current room's name with a chevron
-("Mängud ⌄") opens the rooms list: every room in a fixed order, each with
-its dot, its name and a short note, the current one marked with a check. Inside
-an app the app's name follows after a slash ("Mängud ⌄ / AI Seiklus"). On a
-phone, from 520px down to just above 360px, an app's header shows the room's
-chevron without its name, so the app's name fits; beside an app's own action
-the app's name gives way instead. A
-page's own name lives in its heading, never in the header. The list, its
-names, notes and addresses come from `@khelias/ui`, so every room lists the
-same rooms
+on every page but the khe.ee landing, a chevron opens the menu, and then come
+the page's logo and its name ("⌄ [logo] Töökoda"), the same on every page and at
+every width; a room's inner pages keep the room's name, and their own is their
+heading. The privacy and 404 pages of khe.ee belong to no app and show the chevron
+alone. The menu is the landing's eight boxes, three to a row, each with its app's
+logo in the corner, and the KHE cube to the landing; the current one is outlined in
+ink. The boxes are pictures cut from the landing's opening, so they are made again
+when the landing's boxes change. The menu, its names, addresses, pictures and logos
+come from `@khelias/ui`, so every page has the same one
 ([estate ADR-035](https://github.com/khelias/khe-architecture/blob/main/decisions/035-family-shell-and-design-check-with-its-exceptions.md)).
 A demo carries a line under the header, part of it: "Demo" in ink and one
 muted sentence on what the demo shows and what stays private, on `sunken`,
@@ -484,7 +480,7 @@ rows are separated by space and a `rule` or `rule-strong` hairline; depth
 comes from the rendered light of the landing's boxes, the server's room and
 the rooms on `/agents/`, not from shadow.
 The exceptions float over the page on `surface` with a `rule-strong` edge
-and a soft shadow: the rooms list, and the consent banner, a pill at the
+and a soft shadow: the rooms menu, and the consent banner, a pill at the
 bottom centre with its question and two equal buttons.
 
 ## Motion and touch
@@ -525,7 +521,7 @@ both themes, then `KHE` in Familjen Grotesk 700, ink, with `.ee` on the
 baseline in `--room-text`, aligned flush with the content column. The drawing
 is `@khelias/ui`'s `mark.svg`, which the build copies to `/logo.svg`, the
 favicon. On a phone (520px and below) a room's header shows the block alone.
-In the header the mark (38px, 44px from 1024px), rooms button, title, 44px
+In the header the mark (38px, 44px from 1024px), menu button, logo and title, 44px
 contrast-disc theme toggle and `0.75rem` language buttons keep `@khelias/ui`'s
 sizes; the family `context`, `control` and `label` sizes apply to page content.
 
@@ -544,11 +540,9 @@ needs, such as `max-width`, on `.site-header` (and a standalone
   transparent, `switcher-bg` chip, the pressed button paper on ink with
   an ink edge; the theme toggle uses the switcher's chip and stays in ink on
   hover; `demo-border` rule, the divider above a demo's line
-- `menu-radius` 10px, `menu-bg` surface, `menu-border` rule-strong,
+- `menu-radius` 16px, `menu-bg` surface, `menu-border` rule-strong,
   `menu-current-bg` sunken, `menu-shadow` a soft `0 12px 32px` black at
-  14%: the rooms list floats over the page, the one shadow in the chrome
-- the seven `room-<id>` dots are the package's, the room accents in both
-  themes; an app sets them only to differ, which it should not
+  14%: the menu floats over the page, the one shadow in the chrome
 - footer: `--khe-footer-border` rule over a split row (links start, lines
   end; stacked start on phone)
 
@@ -559,7 +553,7 @@ needs, such as `max-width`, on `.site-header` (and a standalone
 - Do add a family colour here, in both themes in `site-header.css`, and, when
   the header or footer uses it, in `@khelias/ui`.
 - Do measure text against the header's computed background.
-- Don't colour anything in the chrome but the block, the `.ee` and the rooms list's dots.
+- Don't colour anything in the chrome but the block, the `.ee`, the page's logo and the menu's boxes.
 - Don't use a state colour as a room accent, or an accent to mean a state.
 - Don't put a blur, a shadow or a translucent ground on the header bar.
 - Don't restyle the package's `.site-header__*` parts; set its properties.
@@ -572,7 +566,7 @@ only shrinks ([estate ADR-035](https://github.com/khelias/khe-architecture/blob/
 a line may opt out with `design-lint-allow <rule>: <reason>`.
 
 - Gradients, backdrop blur and blur filters.
-- Shadows, other than the one floating layer (the rooms list, a dialog, a
+- Shadows, other than the one floating layer (the rooms menu, a dialog, a
   menu) and a `0 0 0 Npx` ring.
 - Radii above 12px, other than the 999px pill and a circle.
 - Default palette colours (Tailwind's named scales and their hex values)

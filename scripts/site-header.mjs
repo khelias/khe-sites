@@ -22,10 +22,11 @@ const DEMO_LINKS = {
   house: 'https://home.khe.ee/',
 };
 
-// <!-- site-header home=<HOMES key> [rooms] [theme] [fixed] [demo] -->
+// <!-- site-header home=<HOMES key> [rooms[=<room>]] [theme] [fixed] [demo] -->
 // on a line of its own; the header keeps the marker's indent and renders in the page's
-// <html lang>. rooms shows the rooms menu with the page's <html data-room> current (estate
-// ADR-035 point 6); every page but the landing has it. demo adds the demo line.
+// <html lang>. rooms shows the rooms menu, the page's name and its logo (estate ADR-035
+// point 6), from <html data-room> or from its own value on a page whose accent is another
+// room's; every page but the landing has it. demo adds the demo line.
 const MARKER = /^([ \t]*)<!-- site-header ([^>]*?) -->$/gm;
 const OPTIONS = ['home', 'rooms', 'theme', 'fixed', 'demo'];
 // <!-- site-theme --> in <head>, before the first stylesheet: the stored theme before first paint.
@@ -73,7 +74,7 @@ function renderHeader({ home, rooms, theme, fixed, demo }, locale, room, indent,
 
   return renderSiteHeader({
     brand: { href: target.href(locale), label: copyText(target.label) },
-    rooms: rooms ? { current: room, locale } : undefined,
+    rooms: rooms ? { current: rooms === true ? room : rooms, locale } : undefined,
     demo: demo ? { label: copyText('headerDemo'), note: copyText(noteKey), link: { href: demoLink, label: copyText('headerDemoLink') } } : undefined,
     themeToggle: theme ? { label: copyText('headerTheme') } : undefined,
     locales: [{ code: 'et', label: 'ET' }, { code: 'en', label: 'EN' }],
