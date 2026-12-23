@@ -1711,9 +1711,18 @@ body.ha-frame h1 {
   background: var(--paper);
 }
 
+/* The demo's menu lies at the window's bottom, where the consent pill would cover it. */
+body.ha-frame .khe-analytics-consent {
+  bottom: 8.5rem;
+}
+
 @media (max-width: 1100px) {
   body.ha-frame main {
     padding: 24px max(24px, env(safe-area-inset-right)) 24px max(24px, env(safe-area-inset-left));
+  }
+
+  body.ha-frame .khe-analytics-consent {
+    bottom: 7.5rem;
   }
 }
 
@@ -1730,5 +1739,9 @@ body.ha-frame h1 {
     min-height: 0;
     border: 0;
     border-radius: 0;
+  }
+
+  body.ha-frame .khe-analytics-consent {
+    bottom: calc(5.5rem + env(safe-area-inset-bottom));
   }
 }
