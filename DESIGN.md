@@ -445,8 +445,9 @@ corners are 12px from 1500px up, where the page shows beside it. In the tall
 shape, from 720px down, the server stands over the boxes and the buttons are
 two by two.
 
-Under it the house stands taken apart, one floor for each place the server
-depends on: the cloud, the server, the two disks. A name stands at its thing,
+Under it the house comes apart once, when the visitor reaches it, into one
+floor for each place the server depends on: the cloud, the server, the two
+disks. The names show when it is open. A name stands at its thing,
 on a short line where it is lifted clear of a neighbour, and is HTML, as is
 everything else said there. The weak spots follow, in words.
 

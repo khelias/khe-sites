@@ -209,8 +209,95 @@
           <source media="(max-width: 720px)" srcset="/architecture/server/house-tall.webp" width="1170" height="2970">
           <img class="parts__still" src="/architecture/server/house-wide.webp" width="2160" height="1719" alt="" loading="lazy">
         </picture>
+        <video class="parts__film" muted playsinline aria-hidden="true" tabindex="-1" preload="none"></video>
         <!-- parts -->
       </div>
+    <script>
+      // The house stands closed until most of it shows, then comes apart once. The guards are the
+      // rooms' on /agents/: the still, with its names, is the page, and any trouble uncovers it.
+      (() => {
+        const FILMS = {
+          wide: {
+            light: ['/architecture/server/house-wide-light.mp4', '/architecture/server/house-wide-light-start.webp'],
+            dark: ['/architecture/server/house-wide-dark.mp4', '/architecture/server/house-wide-dark-start.webp'],
+          },
+          tall: {
+            light: ['/architecture/server/house-tall-light.mp4', '/architecture/server/house-tall-light-start.webp'],
+            dark: ['/architecture/server/house-tall-dark.mp4', '/architecture/server/house-tall-dark-start.webp'],
+          },
+        };
+        const PATIENCE = 4000; // ms without a moving picture
+        const FADE = 300; // ms, .parts__film
+        const cameBack = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+        if (cameBack || navigator.connection?.saveData || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (!('IntersectionObserver' in window)) return;
+
+        const root = document.documentElement;
+        const stage = document.querySelector('.parts__stage');
+        const film = stage.querySelector('.parts__film');
+        const narrow = matchMedia('(max-width: 720px)');
+        const dark = matchMedia('(prefers-color-scheme: dark)');
+        const themeNow = () => root.dataset.theme || (dark.matches ? 'dark' : 'light');
+        const theme = themeNow();
+        const [movie, start] = FILMS[narrow.matches ? 'tall' : 'wide'][theme];
+        // The toggle's script writes a stored choice again as it loads, which changes nothing.
+        const themeChanged = () => themeNow() !== theme && rest();
+        const themeWatch = new MutationObserver(themeChanged);
+        let playing = false;
+        let stall;
+
+        const whenIn = (rootMargin, then) => new IntersectionObserver((entries) => entries.some((entry) => entry.isIntersecting) && then(), { rootMargin });
+        const approaching = whenIn('150% 0%', () => { film.poster = start; });
+        const near = whenIn('10% 0%', load); // not on opening, where the room's film is loading
+        const reached = new IntersectionObserver((entries) => {
+          const { intersectionRect, boundingClientRect } = entries.at(-1);
+          if (playing || intersectionRect.height < 0.6 * Math.min(boundingClientRect.height, innerHeight)) return;
+          playing = true;
+          reached.disconnect();
+          load();
+          wait();
+          film.play().catch(rest);
+        }, { threshold: Array.from({ length: 21 }, (_, step) => step / 20) });
+
+        function load() {
+          near.disconnect();
+          if (film.src) return;
+          film.preload = 'auto';
+          film.src = movie;
+        }
+        function wait() {
+          clearTimeout(stall);
+          stall = setTimeout(rest, PATIENCE);
+        }
+        async function rest() {
+          if (!stage.classList.contains('is-closed')) return;
+          clearTimeout(stall);
+          themeWatch.disconnect();
+          for (const observer of [approaching, near, reached]) observer.disconnect();
+          const still = stage.querySelector('.parts__still');
+          still.loading = 'eager';
+          // the names are hidden too, so a picture that does not come holds them back a second at most
+          await Promise.race([still.decode().catch(() => {}), new Promise((resolve) => setTimeout(resolve, 1000))]);
+          stage.classList.remove('is-closed');
+          film.pause();
+          // Drops what is still downloading, once the fade is over: without a film its first picture would show.
+          setTimeout(() => {
+            film.removeAttribute('src');
+            film.load();
+          }, FADE);
+        }
+
+        stage.classList.add('is-closed');
+        film.addEventListener('waiting', () => playing && wait());
+        film.addEventListener('playing', () => clearTimeout(stall));
+        film.addEventListener('pause', rest); // its end, or the browser's own when the page is left
+        film.addEventListener('error', rest);
+        narrow.addEventListener('change', rest);
+        dark.addEventListener('change', themeChanged);
+        themeWatch.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+        for (const observer of [approaching, near, reached]) observer.observe(stage);
+      })();
+    </script>
     </section>
     <section class="weak" id="uptime" aria-labelledby="weak-title">
       <h2 id="weak-title" data-i18n="weakTitle"></h2>

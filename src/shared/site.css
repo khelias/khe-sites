@@ -1425,6 +1425,30 @@ html:not([lang="et"]) .arch-lang-note {
   height: auto;
 }
 
+/* The film lies over the still and is seen only while the house is closed or coming apart. */
+.parts__film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms;
+}
+
+.parts__names,
+.floor {
+  transition: opacity 500ms;
+}
+
+.is-closed .parts__film {
+  opacity: 1;
+}
+
+.is-closed :is(.parts__still, .parts__names, .floor) {
+  opacity: 0;
+}
+
 .parts__names {
   margin: 0;
   padding: 0;

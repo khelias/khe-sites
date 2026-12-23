@@ -552,6 +552,8 @@ await runReportingSourceErrors(async () => {
     for (const file of serverFiles) {
       const other = file.replace(/-(wide|tall)/, (match, shape) => `-${shape === 'wide' ? 'tall' : 'wide'}`);
       if (!serverFiles.has(other)) throw new Error(`dist/landing/${prefix}architecture/index.html names ${file} but not ${other}`);
+      const theme = file.replace(/-(light|dark)/, (match, name) => `-${name === 'light' ? 'dark' : 'light'}`);
+      if (!serverFiles.has(theme)) throw new Error(`dist/landing/${prefix}architecture/index.html names ${file} but not ${theme}`);
     }
     for (const file of await readdir(join(landing, 'architecture', 'server'))) {
       if (!serverFiles.has(file)) throw new Error(`dist/landing/architecture/server/${file} is on no page`);
