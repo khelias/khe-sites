@@ -118,7 +118,7 @@
 [data-room="games"] { --room: var(--games); --room-text: var(--games); }
 
 /* The family header's values are the package's (estate ADR-035 point 4), and check.mjs holds
-   them to DESIGN.md; the room shows only in the .ee, focus and the rooms list's dots. */
+   them to DESIGN.md; the room shows only in the .ee and focus. */
 .site-header {
   --khe-header-suffix: var(--room-text);
 }

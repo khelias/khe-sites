@@ -279,7 +279,7 @@ await runReportingSourceErrors(async () => {
       throw new Error(`${consentName}: the ${theme} values ${JSON.stringify(own)} are not site-header.css's ${JSON.stringify(expected)}`);
     }
   }
-  // It floats like the rooms list, so it carries the same shadow.
+  // It floats like the rooms menu, so it carries the same shadow.
   const packageCss = Object.fromEntries(await Promise.all(['font', 'site-header', 'site-footer']
     .map(async (name) => [name, await readFile(fileURLToPath(import.meta.resolve(`@khelias/ui/${name}.css`)), 'utf8')])));
   const menuShadow = packageCss['site-header'].match(/--khe-header-menu-shadow:\s*([^;]+);/)?.[1];
