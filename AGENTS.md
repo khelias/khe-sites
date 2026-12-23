@@ -17,8 +17,8 @@ exactly; run `npm ci` before building.
 The look is the KHE family layer
 ([estate ADR-035](https://github.com/khelias/khe-architecture/blob/main/decisions/035-family-shell-and-design-check-with-its-exceptions.md)):
 shared chrome and application shell on one ground
-in every room, one accent per room shown in the chrome only in the `.ee` and
-as the room's dot in the rooms list (the mark's block is Home red in every
+in every room, one accent per room shown in the chrome only in the `.ee`
+(the mark's block is Home red in every
 room), light and dark following the system
 setting. khe-sites owns the family [`DESIGN.md`](DESIGN.md), the one source
 of the family values; the apps take the header's, the footer's and the
@@ -259,7 +259,7 @@ reaches khe.ee at the next deploy here.
   `:root` never reaches the header.
 - The site header markup comes from `@khelias/ui`'s `renderSiteHeader`, called
   only by `scripts/site-header.mjs`. A page
-  carries `<!-- site-header home=… [rooms] [theme] [fixed] [demo] -->` on a line
+  carries `<!-- site-header home=… [rooms[=<room>]] [theme] [fixed] [demo] -->` on a line
   of its own, and the build replaces it with the header in the page's
   `<html lang>`, at the marker's indent. `home` names where the mark leads,
   always the khe.ee front page (`landing` is `/`, `khe.ee` its full address
@@ -267,17 +267,17 @@ reaches khe.ee at the next deploy here.
   in `src/shared/site-locale.js` (both languages, the `header*` keys), which
   `createLocaleController` merges under every page's copy. Every
   built page must have exactly one header (check).
-- The rooms menu (estate ADR-035): `rooms` on the marker renders the
-  current room's button, from the page's `<html data-room>`, and the list of
-  every room; every page but the khe.ee landing has it, the landing none
-  (check). The header shows no page title: a page's name is its heading. The
-  room names, notes and addresses are the package's (`@khelias/ui/rooms`);
+- The rooms menu (estate ADR-035): `rooms` on the marker renders the menu and,
+  after its button, the page's logo and name, from the page's `<html data-room>`,
+  or from `rooms=agents` on `/agents/`, whose accent stays Home red; every page
+  but the khe.ee landing has it, the landing none (check). The room names and
+  addresses are the package's (`@khelias/ui/rooms`), and so are the logos and the
+  box pictures, which the build copies to `/assets/menu/`;
   the build copies its `dist/rooms.js` to `/assets/rooms.js`, and on a page
   with the button `createLocaleController` imports it once the page shows a
   language other than the one it was built in, and calls `setRoomsLocale`
   from `applyLocale`, so a first locale of `et` and every switch after it
-  rewrite the names, notes and `?lang` of every room link. The list's
-  colours and its dots, the room accents, are the package's.
+  rewrite the names and `?lang` of every room link.
 - Theme (estate ADR-014 points 6-7): every page but `/ha/` and `/ha/demo/` follows the system setting
   until the visitor presses the header's toggle (`theme` on the marker,
   label `headerTheme`). The choice is stored under `THEME_STORAGE_KEY`
