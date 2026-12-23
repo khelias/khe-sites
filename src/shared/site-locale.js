@@ -13,18 +13,14 @@ export const SITE_HEADER_COPY = {
     headerHomeLanding: 'KHE avaleht',
     headerHomeKheEe: 'KHE.ee avaleht',
     headerTheme: 'Tume teema',
-    headerDemo: 'Demo',
-    headerDemoNoteHouse: 'Väljamõeldud maja, seadmed on simuleeritud.',
-    headerDemoLink: 'Pere sisselogimine →',
+    headerDemoNoteHouse: 'Väljamõeldud maja',
   },
   en: {
     headerLanguage: 'Language',
     headerHomeLanding: 'KHE home',
     headerHomeKheEe: 'KHE.ee home',
     headerTheme: 'Dark theme',
-    headerDemo: 'Demo',
-    headerDemoNoteHouse: 'A made-up house with simulated devices.',
-    headerDemoLink: 'Family sign-in →',
+    headerDemoNoteHouse: 'Made-up house',
   },
 };
 

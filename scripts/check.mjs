@@ -294,7 +294,7 @@ await runReportingSourceErrors(async () => {
   const packageColours = {
     'site-header': {
       bg: 'paper', text: 'ink', 'text-muted': 'muted', suffix: 'home', 'menu-bg': 'surface', 'menu-border': 'rule-strong',
-      'menu-current-bg': 'sunken', 'demo-bg': 'sunken', 'demo-border': 'rule', 'switcher-bg': 'chip', 'button-pressed-text': 'paper',
+      'menu-current-bg': 'sunken', 'menu-divider': 'rule', 'switcher-bg': 'chip', 'button-pressed-text': 'paper',
     },
     'site-footer': { border: 'rule', text: 'muted', 'text-hover': 'ink', focus: 'home' },
   };
@@ -747,12 +747,12 @@ await runReportingSourceErrors(async () => {
       if (head.includes('khe-view:') || (html.match(/class="site-footer__home"/g) || []).length) {
         throw new Error(`dist/${site}/${page} has the product view script or the footer KHE.ee link`);
       }
-      const demoLines = (html.match(/<p class="site-header__demo"/g) || []).length;
-      const expectedDemoLines = house ? 1 : 0;
-      if (demoLines !== expectedDemoLines) throw new Error(`dist/${site}/${page} has ${demoLines} demo lines, expected ${expectedDemoLines}`);
+      const demoNotes = (html.match(/<span class="site-header__demo-note"/g) || []).length;
+      const expectedDemoNotes = house ? 1 : 0;
+      if (demoNotes !== expectedDemoNotes) throw new Error(`dist/${site}/${page} has ${demoNotes} demo notes, expected ${expectedDemoNotes}`);
       // The demo's one link to the real site (khe-ui ADR-006).
       const demoLinks = [...html.matchAll(/<a class="site-header__demo-link" href="([^"]*)"/g)].map((match) => match[1]);
-      const expectedDemoLinks = expectedDemoLines ? ['https://home.khe.ee/'] : [];
+      const expectedDemoLinks = expectedDemoNotes ? ['https://home.khe.ee/'] : [];
       if (JSON.stringify(demoLinks) !== JSON.stringify(expectedDemoLinks)) {
         throw new Error(`dist/${site}/${page} has demo links ${JSON.stringify(demoLinks)}, expected ${JSON.stringify(expectedDemoLinks)}`);
       }

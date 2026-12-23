@@ -447,11 +447,11 @@ reaches khe.ee at the next deploy here.
   `site-header.css`, and it reads no page token, since the games define none.
   Its language is `<html lang>`, followed live, so a page keeps that attribute right.
 - Demos ([estate ADR-035](https://github.com/khelias/khe-architecture/blob/main/decisions/035-family-shell-and-design-check-with-its-exceptions.md) point 11):
-  `demo` on the marker adds the package's demo line under the header, with
-  `headerDemo` and `headerDemoNote<Room>` from `SITE_HEADER_COPY`; `/ha/`
-  and `/ha/demo/` have it and no other page (check). The line's link to the real site
+  `demo` on the marker adds the package's note under the page's name,
+  `headerDemoNote<Room>` from `SITE_HEADER_COPY`; `/ha/`
+  and `/ha/demo/` have it and no other page (check). The menu's link to the real site
   ([khe-ui ADR-006](https://github.com/khelias/khe-ui/blob/main/docs/decisions/006-the-demo-line-links-the-real-site.md))
-  is `headerDemoLink` with the room's `DEMO_LINKS` entry in
+  has the package's words and the room's `DEMO_LINKS` address from
   `scripts/site-header.mjs`, which throws on a demo room without one; check
   holds both to its one link. No page here is a product page, so none
   has the view script or the footer's KHE.ee link (check).

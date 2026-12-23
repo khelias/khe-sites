@@ -26,7 +26,7 @@ const DEMO_LINKS = {
 // on a line of its own; the header keeps the marker's indent and renders in the page's
 // <html lang>. rooms shows the rooms menu, the page's name and its logo (estate ADR-035
 // point 6), from <html data-room> or from its own value on a page whose accent is another
-// room's; every page but the landing has it. demo adds the demo line.
+// room's; every page but the landing has it. demo adds the note under the name and the menu's family link.
 const MARKER = /^([ \t]*)<!-- site-header ([^>]*?) -->$/gm;
 const OPTIONS = ['home', 'rooms', 'theme', 'fixed', 'demo'];
 // <!-- site-theme --> in <head>, before the first stylesheet: the stored theme before first paint.
@@ -75,7 +75,7 @@ function renderHeader({ home, rooms, theme, fixed, demo }, locale, room, indent,
   return renderSiteHeader({
     brand: { href: target.href(locale), label: copyText(target.label) },
     rooms: rooms ? { current: rooms === true ? room : rooms, locale } : undefined,
-    demo: demo ? { label: copyText('headerDemo'), note: copyText(noteKey), link: { href: demoLink, label: copyText('headerDemoLink') } } : undefined,
+    demo: demo ? { note: copyText(noteKey), href: demoLink } : undefined,
     themeToggle: theme ? { label: copyText('headerTheme') } : undefined,
     locales: [{ code: 'et', label: 'ET' }, { code: 'en', label: 'EN' }],
     activeLocale: locale,
@@ -85,7 +85,7 @@ function renderHeader({ home, rooms, theme, fixed, demo }, locale, room, indent,
     attrs: {
       brand: { 'data-link': 'home', 'data-i18n-aria': target.label },
       ...(theme && { theme: { 'data-i18n-aria': 'headerTheme' } }),
-      ...(demo && { demoLabel: { 'data-i18n': 'headerDemo' }, demoText: { 'data-i18n': noteKey }, demoLink: { 'data-i18n': 'headerDemoLink' } }),
+      ...(demo && { demoNote: { 'data-i18n': noteKey } }),
       switcher: { 'data-i18n-aria': 'headerLanguage' },
     },
   });
