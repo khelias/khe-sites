@@ -258,6 +258,7 @@ A demo carries a line under the header, part of it: "Demo" in ink and one
 muted sentence on what the demo shows and what stays private, on `sunken`,
 neutral with no room accent
 ([estate ADR-035](https://github.com/khelias/khe-architecture/blob/main/decisions/035-family-shell-and-design-check-with-its-exceptions.md) point 11).
+Unejänku has no such line: it says so under its list of stories (point 12).
 
 ## Application shell and state colour
 
@@ -299,7 +300,7 @@ Grotesk from renders of the landing at desktop and phone width.
 - `title` 500 34px, -0.02em; `heading` 500 22px
 - `context` 500 17px: a page's context name, such as the landing's name
 - `header-title` 500 20px / 1.25, 22px from 1024px and 18px at 520px and
-  below: the header's title and room name (see the mark)
+  below: the page's name in the header (see the mark)
 - `lead` 400 19px, `body` 400 16px / 1.6, `small` 400 14px
 - `control` 600 12px
 - `label` 500 13px / 1.4, sentence case, no tracking and no dot: the

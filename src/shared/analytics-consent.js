@@ -91,7 +91,7 @@
         border: 1px solid var(--khe-consent-rule-strong);
         border-radius: 999px;
         background: var(--khe-consent-surface);
-        box-shadow: 0 12px 32px rgb(0 0 0 / 0.14); /* design-lint-allow shadow: a floating layer, like the rooms list */
+        box-shadow: 0 12px 32px rgb(0 0 0 / 0.14); /* design-lint-allow shadow: a floating layer, like the rooms menu */
         color: var(--khe-consent-ink);
         font: 400 0.875rem/1.4 'Familjen Grotesk', system-ui, sans-serif;
         transform: translateX(-50%);
