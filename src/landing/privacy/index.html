@@ -44,6 +44,7 @@
     <li data-i18n-html="storageKnown"></li>
     <li data-i18n-html="storageSleep"></li>
     <li data-i18n-html="storageTrips"></li>
+    <li data-i18n-html="storageEdge"></li>
     <li data-i18n-html="storageLocal"></li>
     <li data-i18n-html="storageView"></li>
     <li data-i18n-html="storageOffline"></li>
@@ -119,6 +120,7 @@
       storageKnown: '<code>unejanku:v1:known</code> jätab meelde, milliseid jutte oled lehel <code>khe.ee/stories/</code> juba näinud, et leht oskaks uut juttu esile tuua.',
       storageSleep: '<code>unejanku:v1:sleep</code> hoiab seal valitud unetaimerit: mitu juttu järjest mängib ja kas ekraan läheb tumedaks.',
       storageTrips: '<code>khe-trips-locale</code> ja <code>khe-trips-theme</code> hoiavad reisilehtede <code>khe.ee/r/</code> ja <code>khe.ee/trips/</code> keelt ja teemat.',
+      storageEdge: '<code>khe-over-the-edge</code> jätab meelde, millised mängu Üle panga ülesanded oled lehel <code>khe.ee/workshop/over-the-edge/</code> lahendanud ja mis ülesanne jäi pooleli.',
       storageLocal: 'Need väärtused jäävad sinu brauseri kohalikku salvestusruumi (<code>localStorage</code>), kuni sa need kustutad. Saidile neid ei saadeta.',
       storageView: '<code>khe-view:/stories/</code> jätab meelde, kas tulid lehele <code>khe.ee/stories/</code> mõnelt teiselt khe.ee või games.khe.ee lehelt, et leht näitaks ülejäänud külastuse ajal saidi päist. Leht vaatab sinu brauseris, kust külastus algas, ja midagi ei saadeta kuhugi. Väärtus jääb seansi salvestusruumi (<code>sessionStorage</code>), kuni sa vahekaardi sulged.',
       storageOffline: 'Leht <code>khe.ee/stories/</code> seab sinu brauseris sisse taustaskripti (service worker), mis hoiab lehte ja juttude tekste brauseri vahemälus (Cache Storage), et jutud avaneksid ka ilma võrguta. Jutu ettelugemine salvestatakse sinna ainult siis, kui vajutad „Hoia telefonis“, ja sama nupuga saad selle eemaldada. Vahemälust ei saadeta saidile midagi ja saidilt eemaldatud jutt kaob sealt sinu järgmisel võrguga külastusel.',
@@ -140,7 +142,7 @@
       retentionHeading: 'Kui kaua andmeid hoitakse',
       retentionCookie: 'Küpsis <code>__cf_bm</code>: umbes 30 minutit.',
       retentionLogs: 'Serveri logid: 30 päeva.',
-      retentionStorage: 'Brauseri salvestus (<code>app_locale</code>, <code>khe.analyticsConsent.v1</code>, <code>khe-theme</code>, <code>khe-trips-locale</code>, <code>khe-trips-theme</code>, <code>unejanku:v1:known</code>, <code>unejanku:v1:sleep</code>): kuni sa selle kustutad; <code>unejanku:v1:pos:&lt;jutt&gt;</code>: kuni jutt mängib lõpuni või sa selle kustutad; <code>khe-view:/stories/</code>: kuni sa vahekaardi sulged.',
+      retentionStorage: 'Brauseri salvestus (<code>app_locale</code>, <code>khe.analyticsConsent.v1</code>, <code>khe-theme</code>, <code>khe-trips-locale</code>, <code>khe-trips-theme</code>, <code>khe-over-the-edge</code>, <code>unejanku:v1:known</code>, <code>unejanku:v1:sleep</code>): kuni sa selle kustutad; <code>unejanku:v1:pos:&lt;jutt&gt;</code>: kuni jutt mängib lõpuni või sa selle kustutad; <code>khe-view:/stories/</code>: kuni sa vahekaardi sulged.',
       retentionOffline: 'Juttude lehe vahemälu: leht ja tekstid, kuni uuem versioon need asendab; salvestatud ettelugemine, kuni sa selle eemaldad, saidi andmed kustutad või jutt saidilt eemaldatakse.',
       retentionAnalytics: 'Analüütika: saidi omanik näeb Cloudflare\'is ainult koondstatistikat.',
       retentionEdgeCounts: 'Külastuste koondarvud: Cloudflare hoiab neid umbes 31 päeva.',
@@ -172,6 +174,7 @@
       storageKnown: '<code>unejanku:v1:known</code> keeps which stories you have already seen on <code>khe.ee/stories/</code>, so the page can point out a new one.',
       storageSleep: '<code>unejanku:v1:sleep</code> keeps the sleep timer you chose there: how many stories play in a row and whether the screen goes dark.',
       storageTrips: '<code>khe-trips-locale</code> and <code>khe-trips-theme</code> keep the language and theme of the trip pages, <code>khe.ee/r/</code> and <code>khe.ee/trips/</code>.',
+      storageEdge: '<code>khe-over-the-edge</code> keeps which tasks of the game Over the Edge you have solved on <code>khe.ee/workshop/over-the-edge/</code> and which one you were on.',
       storageLocal: 'These stay in your browser\'s <code>localStorage</code> until you clear it. The site does not receive them.',
       storageView: '<code>khe-view:/stories/</code> notes whether you came to <code>khe.ee/stories/</code> from another khe.ee or games.khe.ee page, so the page keeps the site\'s header for the rest of the visit. The page reads where the visit came from in your browser, and nothing is sent anywhere. It stays in <code>sessionStorage</code> until you close the tab.',
       storageOffline: '<code>khe.ee/stories/</code> sets up a service worker in your browser, which keeps the page and the story texts in the browser\'s cache (Cache Storage), so the stories open without a connection. A story\'s reading is kept there only when you press "Keep on this phone", and the same button removes it. Nothing in the cache is sent to the site, and a story taken off the site leaves it at your next visit online.',
@@ -193,7 +196,7 @@
       retentionHeading: 'How long data is kept',
       retentionCookie: '<code>__cf_bm</code> cookie: about 30 minutes.',
       retentionLogs: 'Server logs: 30 days.',
-      retentionStorage: 'Browser storage (<code>app_locale</code>, <code>khe.analyticsConsent.v1</code>, <code>khe-theme</code>, <code>khe-trips-locale</code>, <code>khe-trips-theme</code>, <code>unejanku:v1:known</code>, <code>unejanku:v1:sleep</code>): until you clear it; <code>unejanku:v1:pos:&lt;story&gt;</code>: until the story plays to the end or you clear it; <code>khe-view:/stories/</code>: until you close the tab.',
+      retentionStorage: 'Browser storage (<code>app_locale</code>, <code>khe.analyticsConsent.v1</code>, <code>khe-theme</code>, <code>khe-trips-locale</code>, <code>khe-trips-theme</code>, <code>khe-over-the-edge</code>, <code>unejanku:v1:known</code>, <code>unejanku:v1:sleep</code>): until you clear it; <code>unejanku:v1:pos:&lt;story&gt;</code>: until the story plays to the end or you clear it; <code>khe-view:/stories/</code>: until you close the tab.',
       retentionOffline: 'The stories page\'s cache: the page and texts until a newer version replaces them; a kept reading until you remove it, clear the site\'s data or the story leaves the site.',
       retentionAnalytics: 'Analytics: the site owner sees only aggregate statistics in Cloudflare.',
       retentionEdgeCounts: 'Visit totals: Cloudflare keeps them for about 31 days.',
