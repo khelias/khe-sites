@@ -405,8 +405,10 @@ reaches khe.ee at the next deploy here.
   page at rest; each link's place is a share of the stage, copied from
   `film/spots-*.json` into its `style`, so a render that moves the boxes
   changes both (check). The inline script names every film and poster as a
-  whole string, for the stamper (check). Playing stops for a theme that
-  really changed only: `theme.js` rewrites a stored choice as it loads. A
+  whole string, for the stamper (check). The film is offered once per
+  browser: `khe-opening` in `localStorage` is set as it is put up, so clear
+  it to see the film again. Playing stops for a theme that really changed
+  only: `theme.js` rewrites a stored choice as it loads. A
   server without Range (the edge fallback, Python's `http.server`) may leave
   Safari with the still. The scenes and the render commands are in
   [`film/`](film/README.md), which the build ignores.

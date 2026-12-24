@@ -118,9 +118,11 @@
       };
       const NAMES_AT = 2.45; // seconds: the boxes have landed (T1 in film/film.py)
       const PATIENCE = 4000; // ms without a moving picture
+      const SEEN_KEY = 'khe-opening';
+      // Storage throws where the browser blocks it: the film then plays each time.
+      const storage = (use) => { try { return use(localStorage); } catch { return null; } };
 
-      const cameBack = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
-      if (cameBack || navigator.connection?.saveData || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (storage((s) => s.getItem(SEEN_KEY)) || navigator.connection?.saveData || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
       const root = document.documentElement;
       const stage = document.querySelector('.opening__stage');
@@ -178,6 +180,7 @@
       film.addEventListener('error', rest);
       [film.src, film.poster] = FILMS[shape][theme];
       stage.classList.add('is-playing', 'is-nameless');
+      storage((s) => s.setItem(SEEN_KEY, 'seen'));
       wait();
       film.play().catch(rest);
     })();
