@@ -132,7 +132,7 @@ test('the workflows check out exactly the sources that can be held back', () => 
   // ci.yml's khe-workspace is the personal-data scan's, which builds nothing.
   for (const name of ['ci.yml', 'deploy.yml']) {
     const workflow = readFileSync(new URL(`../.github/workflows/${name}`, import.meta.url), 'utf8');
-    const repos = [...workflow.matchAll(/^\s+path: \.sources\/(khe-[a-z-]+)$/gm)].map((match) => match[1]);
+    const repos = [...new Set([...workflow.matchAll(/^\s+path: \.sources\/(khe-[a-z-]+)$/gm)].map((match) => match[1]))];
     assert.deepEqual(repos.filter((repo) => repo !== 'khe-workspace').sort(), [...SOURCES].sort(), name);
   }
 });

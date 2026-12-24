@@ -61,6 +61,11 @@
       "description": "@khelias/ui is never automerged: each header release is reviewed and merged here, on this site's own schedule (estate ADR-014).",
       "matchPackageNames": ["@khelias/ui"],
       "automerge": false
+    },
+    {
+      "description": "khe-homelab's shared publishing workflow is pinned to a commit and moved by hand: every commit there would raise an update (estate ADR-001).",
+      "matchPackageNames": ["khelias/khe-homelab"],
+      "enabled": false
     }
   ],
   "lockFileMaintenance": {
