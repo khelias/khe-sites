@@ -30,8 +30,8 @@ function parseRecord(text) {
   return record;
 }
 
-// GitHub serves the commits of a repo's forks under its own address, and the deploy runs what it
-// checks out on the homelab. "ahead" or "identical" means main contains the commit.
+// GitHub serves the commits of a repo's forks under its own address, and the deploy publishes what
+// the checked-out build scripts write. "ahead" or "identical" means main contains the commit.
 export async function isOnMain(repo, sha, { token, request = fetch } = {}) {
   const response = await request(`https://api.github.com/repos/khelias/${repo}/compare/${sha}...main?per_page=1`, {
     headers: {

@@ -27,7 +27,7 @@ until it was mended there, a fix to khe.ee's own pages included.
    `main`.** The record names exactly the two repos, each by 40 hex
    digits, and GitHub's compare API must say `main` contains the commit:
    GitHub also serves a fork's commits under the repo's address, and the
-   deploy runs what it checks out on the homelab.
+   deploy publishes what the checked-out build scripts write.
 
 ## Alternatives considered
 

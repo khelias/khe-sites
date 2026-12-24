@@ -116,10 +116,14 @@ scripts/
 
 ## Deployment
 
-`deploy.yml` runs on push to main on the self-hosted homelab runner:
-`dist/landing` goes to `/srv/data/sites/khe`, `dist/games` to
-`/srv/data/games/launcher`, each through khe-homelab's
-`scripts/publish-static.sh` from the runner's checkout. khe-study deploys to `/srv/data/games/study/`,
+`deploy.yml` runs on push to main, on Mondays and by hand, on GitHub-hosted
+runners only. It builds both sites and commits them to the branch `site`, as
+`khe/` and `games/`, through khe-homelab's shared `publish-site.yml`, pinned
+by commit. The homelab looks at that branch every two minutes and serves it
+([estate ADR-001](https://github.com/khelias/khe-architecture/blob/main/decisions/001-repo-per-product.md)),
+so `deploy.yml` does no work on the homelab. Never commit to `site` by hand. On
+another branch a run by hand builds and checks but publishes nothing.
+khe-study deploys to `/srv/data/games/study/`,
 which the homelab nginx stack bind-mounts at `/study/`. khe-ai-adventure is
 not a static deploy: the same nginx proxies `/adventure/` to the
 `adventure-web` and `adventure-proxy` containers, pulled from GHCR
@@ -132,8 +136,8 @@ What this repo publishes on `khe.ee` and `games.khe.ee` is also copied
 hourly to the Cloudflare edge fallback ([estate ADR-016](https://github.com/khelias/khe-architecture/blob/main/decisions/016-static-fallback-at-the-edge.md)), which serves it
 when the homelab is down, so it must be fit for a third-party host.
 
-Because deploy runs on that runner, a fork PR's run is approved as the
-workspace `AGENTS.md` says
+While this repo's former homelab runner is still registered, a fork PR's run
+is approved as the workspace `AGENTS.md` says
 ([estate ADR-023](https://github.com/khelias/khe-architecture/blob/main/decisions/023-agent-pushes-where-its-session-allows.md)
 point 5).
 

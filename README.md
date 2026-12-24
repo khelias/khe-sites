@@ -48,8 +48,8 @@ environment variables. The rules for working on the code are in [AGENTS.md](AGEN
 
 ## Where it runs
 
-Every push to `main` deploys both sites to the homelab, which serves them
-behind Cloudflare; an hourly copy at the Cloudflare edge answers when the
+Every push to `main` builds both sites and commits them to the branch `site`,
+which the homelab fetches every two minutes and serves behind Cloudflare; an hourly copy at the Cloudflare edge answers when the
 homelab does not.
 
 ## More
