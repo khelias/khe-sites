@@ -329,7 +329,8 @@ Grids are equal: two columns, `repeat(2, minmax(0, 1fr))`, one column at
 items. The exceptions are the landing's boxes, the ADR page's rail (below) and
 the workshop's cabinet, the landing's red box with five, three or two parts on
 a shelf by the window's width, and `/agents/inside/`, whose five layers stand
-side by side and whose rows give the words more room than the bars.
+side by side and whose rows give the words more room than the bars, and the
+server page's table of what is public, whose first column is the narrower.
 
 ### The lit world
 
@@ -454,7 +455,10 @@ Under it the house comes apart once, when the visitor reaches it, into one
 floor for each place the server depends on: the cloud, the server, the two
 disks. The names show when it is open. A name stands at its thing,
 on a short line where it is lifted clear of a neighbour, and is HTML, as is
-everything else said there. The weak spots follow, in words.
+everything else said there. Then a table says what is public and what is
+private, a row for each of the landing's boxes with its picture beside its
+name; from 720px down a row's words stack beside the picture. The weak spots
+follow, in words.
 
 ### The decisions
 

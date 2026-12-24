@@ -620,7 +620,7 @@ main :is(section, li, h2, h3, p)[id] {
   scroll-margin-top: var(--below-header);
 }
 
-/* The /agents/ period is written once per language; html[lang] picks one. */
+/* A text written once per language, such as the /agents/ period; html[lang] picks one. */
 html:not([lang="et"]) .arch-period [lang="et"],
 html[lang="et"] .arch-period [lang="en"] {
   display: none;
@@ -1159,6 +1159,7 @@ html[lang="et"] .arch-period [lang="en"] {
 }
 
 .parts,
+.split,
 .weak {
   margin-top: clamp(3rem, 6vw, 4.5rem);
 }
@@ -1264,6 +1265,61 @@ html[lang="et"] .arch-period [lang="en"] {
 .floor--server { top: 68%; left: 77%; }
 .floor--disks { top: 87%; left: 77%; }
 
+/* What is public and what is private: a row a box, its picture beside its name. */
+.split table {
+  width: 100%;
+  margin-top: 1.5rem;
+  border-collapse: collapse;
+  line-height: 1.45;
+}
+
+.split :is(td, th) {
+  padding: 0.8rem 2.5rem 0.8rem 0;
+  border-top: 1px solid var(--a-rule);
+  font-weight: 400;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.split :is(td, th):last-child {
+  padding-right: 0;
+}
+
+/* The head's cells set the columns: first the name, then two equal ones. */
+.split thead td {
+  width: 30%;
+}
+
+.split thead th {
+  width: 35%;
+}
+
+.split thead :is(td, th) {
+  padding-block: 0 0.6rem;
+  border: 0;
+  color: var(--a-muted);
+  font-size: 0.9375rem;
+}
+
+.split__room {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--a-text);
+  font-weight: 500;
+}
+
+.split__room img {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: 8px;
+}
+
+.split__label {
+  display: none;
+}
+
 .weak ul {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1354,6 +1410,58 @@ html[lang="et"] .arch-period [lang="en"] {
   .floor--cloud { top: 1.2%; left: 45%; width: 51%; }
   .floor--server { top: 64.8%; left: 39%; width: 60%; }
   .floor--disks { top: 84%; left: 15%; width: 80%; }
+
+  .split :is(table, tbody) {
+    display: block;
+  }
+
+  .split thead {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
+  .split tr {
+    position: relative;
+    display: block;
+    min-height: 108px;
+    padding: 1rem 0 1rem 92px;
+    border-top: 1px solid var(--a-rule);
+  }
+
+  .split tbody :is(td, th) {
+    border: 0;
+  }
+
+  .split tbody th {
+    display: block;
+    padding: 0 0 0.35rem;
+  }
+
+  .split tbody td {
+    display: grid;
+    grid-template-columns: 5.25rem minmax(0, 1fr);
+    padding: 0.15rem 0;
+  }
+
+  .split__room {
+    font-size: 1.125rem;
+  }
+
+  .split__room img {
+    position: absolute;
+    top: 1rem;
+    left: 0;
+    width: 76px;
+    height: 76px;
+  }
+
+  .split__label {
+    display: block;
+    color: var(--a-muted);
+  }
 
   .weak ul {
     grid-template-columns: minmax(0, 1fr);

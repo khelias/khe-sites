@@ -40,6 +40,12 @@ export const resilienceAnswers = {
   'Whole homelab down, static copy at the edge': 'power',
 };
 
+// The public repos that the table of what is public and what is private on /architecture/ leaves out:
+// the pages themselves, what the rooms share, a fork and an archived bot. It links every other one
+// (`<room>Public` in copy.js). Check fails on a public repo that is in neither, and on one named
+// there that is missing or private, which asks for a look at the row's words, the private side's too.
+export const reposOffPage = ['khe-sites', 'khe-ui', 'khelias', '.github', 'ha-estfeed', 'khe-deals'];
+
 // The five largest decisions, first on the page: each one's two stages are
 // decisions/pairs/<pair>-a.webp, what was chosen, and -b.webp, the other way. Its copy has
 // why<id>, price<id> and other<id> beside the question and the answer every decision has.
