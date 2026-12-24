@@ -65,8 +65,6 @@ scripts/
                            else the last good ones (ADR-002)
   architecture-sources.mjs reads khe-architecture and khe-homelab
   ha-page.mjs              fills the share card of /ha/
-  workshop-room.mjs        runs khe-workshop's room build into
-                           dist/landing/workshop/
   architecture-model.mjs   the house's parts, what of khe-homelab they and
                            the answers stand for, the decisions' topics
   render-architecture.mjs  fills the four architecture pages, renders the ADR
@@ -79,8 +77,6 @@ scripts/
   asset-versions.mjs       stamps ?v=<content hash> on asset links
   markdown.mjs             strict Markdown subset for the ADRs
   templates/decision.html  the ADR page
-  templates/workshop-header.html  the header marker and script the build puts
-                           on /workshop/ pages
 ```
 
 ## Rules
@@ -230,23 +226,12 @@ reaches khe.ee at the next deploy here.
   (khe-home-assistant ADR-003), so `/ha/` translates in place (ADR-001 point
   5). The old `/house3d/` answers 301 to the same path under `/ha/`
   (khe-homelab's landing nginx).
-- `/workshop/` is Töökoda, the household's printed parts ([estate
-  ADR-043](https://github.com/khelias/khe-architecture/blob/main/decisions/043-household-parts-are-public-source-built-into-khe-sites.md)):
-  the build runs khe-workshop's `python3 -I scripts/site_build.py <out> --base
-  /workshop/` from `WORKSHOP_ROOT`, else the sibling checkout, which CI and
-  deploy check out into `.sources/`; a part published there reaches khe.ee at
-  the next deploy here. `scripts/workshop-room.mjs` fills each page's four
-  `khe:` markers with the family head and each page's share card (`pageShareCard`,
-  a part's with its own `card.jpg`, the index's with `share/workshop.jpg`), the header
-  (`scripts/templates/workshop-header.html`), the footer and the consent
-  script, and lists every page at the sitemap's `<!-- workshop -->`. The room
-  has one page per language (`/workshop/...`, `/workshop/en/...`) rather than
-  translating in place, under the room's own `/workshop/en/` rather than
-  `/en/workshop/` (ADR-001 point 5), with the same redirect script
-  from `language-pages.mjs` at the top of `<head>`. Its modules import each other root-relative, so the
-  stamper versions the whole module graph and three.js has one URL (check);
-  its STL and replay files carry khe-workshop's own `?v=`. The page links
-  `site-header.css` and the room's `room.css`, not `site.css`.
+- `/workshop/` is Töökoda, the household's printed parts, which khe-workshop builds and
+  publishes from its own `main` with its own copy of `@khelias/ui` ([estate
+  ADR-056](https://github.com/khelias/khe-architecture/blob/main/decisions/056-the-workshop-publishes-its-own-rooms.md)),
+  so check fails on a built `workshop/`. It links two files from here, `/assets/analytics-consent.js`
+  and `/share/workshop.jpg`, reads the same `app_locale`, and has its own sitemap, which
+  `robots.txt` names. Its language folders are its own, `/workshop/en/` (ADR-001 point 5).
 - The built `/assets/site-header.css` is `@khelias/ui`'s font, header and
   footer CSS from `node_modules`, followed by `src/shared/site-header.css`, which holds only
   the family tokens and the room's accent on `.site-header`; the header's
@@ -430,9 +415,9 @@ reaches khe.ee at the next deploy here.
   inline `COPY` (the header and footer strings come from `site-locale.js`); check fails when a `data-i18n`, `data-i18n-html` or
   `data-i18n-aria` key of the source page is missing from its `et` or `en`.
 - `src/landing/share/` holds the pictures that chats show for a shared link,
-  one per box of the landing (`film/README.md`). `/ha/`, `/workshop/`,
-  `/architecture/` and `/agents/` use theirs here; `stories`, `study`,
-  `adventure` and `trips` are linked by the pages of khe-stories, khe-study,
+  one per box of the landing (`film/README.md`). `/ha/`,
+  `/architecture/` and `/agents/` use theirs here; `workshop`, `stories`, `study`,
+  `adventure` and `trips` are linked by the pages of khe-workshop, khe-stories, khe-study,
   khe-ai-adventure and khe-trips. Chat apps keep a picture by its URL, so a
   changed one gets a new file name, there too; check wants all eight.
 - The favicon is `@khelias/ui`'s `mark.svg`, which the build copies to the
@@ -446,8 +431,8 @@ reaches khe.ee at the next deploy here.
   `/assets/analytics-consent.js`. /study and /adventure load it unstamped
   from the games root and keep no copy
   ([estate ADR-019](https://github.com/khelias/khe-architecture/blob/main/decisions/019-consent-banner-from-the-origin-root.md)),
-  as do khe.ee/stories/ (khe-stories) and khe.ee/trips/ and khe.ee/r/
-  (khe-trips) from the khe.ee root, where a change reaches them within the
+  as do khe.ee/stories/ (khe-stories), khe.ee/workshop/ (khe-workshop) and
+  khe.ee/trips/ and khe.ee/r/ (khe-trips) from the khe.ee root, where a change reaches them within the
   30-day browser cache
   ([estate ADR-019](https://github.com/khelias/khe-architecture/blob/main/decisions/019-consent-banner-from-the-origin-root.md) point 5),
   so renaming or moving it, or changing its `data-analytics-token` and

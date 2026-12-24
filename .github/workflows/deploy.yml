@@ -24,7 +24,6 @@ jobs:
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
       ARCHITECTURE_ROOT: ${{ github.workspace }}/.sources/khe-architecture
-      WORKSHOP_ROOT: ${{ github.workspace }}/.sources/khe-workshop
       # khe-homelab's main, as in CI, not the runner's /home/khe/homelab,
       # which its deploy updates only on a services change.
       HOMELAB_ROOT: ${{ github.workspace }}/.sources/khe-homelab
@@ -46,14 +45,6 @@ jobs:
         with:
           repository: khelias/khe-homelab
           path: .sources/khe-homelab
-          persist-credentials: false
-
-      # Töökoda at /workshop/, built by khe-workshop's own script from its published parts.
-      - name: Checkout khe-workshop
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          repository: khelias/khe-workshop
-          path: .sources/khe-workshop
           persist-credentials: false
 
       # The sources of the last deploy that passed with the newest ones (docs/decisions/002).

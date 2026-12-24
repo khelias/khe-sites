@@ -24,8 +24,8 @@ anyone curious how one family's sites and homelab fit together.
   made-up house, which
   [khe-home-assistant](https://github.com/khelias/khe-home-assistant) publishes
 - [khe.ee/workshop](https://khe.ee/workshop/) - Töökoda, the household's
-  printable parts, built from
-  [khe-workshop](https://github.com/khelias/khe-workshop)
+  printable parts, which
+  [khe-workshop](https://github.com/khelias/khe-workshop) publishes
 - [games.khe.ee](https://games.khe.ee) - the launcher that links into the
   game apps, which deploy from their own repos
 
@@ -43,9 +43,8 @@ npm ci
 npm run check
 ```
 
-The build reads `khe-architecture`, `khe-homelab` and `khe-workshop` checked out next to this repo, or the paths in their
-environment variables, and needs `python3` for the Töökoda
-build. The rules for working on the code are in [AGENTS.md](AGENTS.md).
+The build reads `khe-architecture` and `khe-homelab` checked out next to this repo, or the paths in their
+environment variables. The rules for working on the code are in [AGENTS.md](AGENTS.md).
 
 ## Where it runs
 

@@ -3,3 +3,4 @@ Allow: /
 Disallow: /r/
 
 Sitemap: https://khe.ee/sitemap.xml
+Sitemap: https://khe.ee/workshop/sitemap.xml

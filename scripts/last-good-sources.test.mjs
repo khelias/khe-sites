@@ -56,8 +56,8 @@ test('a malformed record stays red before any checkout', async () => {
     'null',
     { ...GOOD, 'khe-other': 'c'.repeat(40) },
     { 'khe-architecture': GOOD['khe-architecture'] },
-    { ...GOOD, 'khe-workshop': 'main' },
-    { ...GOOD, 'khe-workshop': ['c'.repeat(40)] },
+    { ...GOOD, 'khe-homelab': 'main' },
+    { ...GOOD, 'khe-homelab': ['c'.repeat(40)] },
   ]) {
     const { run, checkedOut } = setup(record, [false]);
     await assert.rejects(run(), /the record/);
@@ -66,9 +66,9 @@ test('a malformed record stays red before any checkout', async () => {
 });
 
 test('a commit that is not on main is never checked out', async () => {
-  const record = { ...GOOD, 'khe-workshop': 'c'.repeat(40) };
+  const record = { ...GOOD, 'khe-homelab': 'c'.repeat(40) };
   const { run, checkedOut } = setup(record, [false]);
-  await assert.rejects(run(async (repo) => repo !== 'khe-workshop'), /khe-workshop c+ is not on main/);
+  await assert.rejects(run(async (repo) => repo !== 'khe-homelab'), /khe-homelab c+ is not on main/);
   assert.deepEqual(checkedOut, []);
 });
 
@@ -91,10 +91,10 @@ test('only "ahead" and "identical" count as on main', async () => {
   const answer = (status, code = 200) => async () => ({ status: code, ok: code === 200, json: async () => ({ status }) });
   const sha = 'd'.repeat(40);
   for (const [status, expected] of [['ahead', true], ['identical', true], ['behind', false], ['diverged', false]]) {
-    assert.equal(await isOnMain('khe-workshop', sha, { request: answer(status) }), expected, status);
+    assert.equal(await isOnMain('khe-homelab', sha, { request: answer(status) }), expected, status);
   }
-  assert.equal(await isOnMain('khe-workshop', sha, { request: answer(undefined, 404) }), false);
-  await assert.rejects(isOnMain('khe-workshop', sha, { request: answer(undefined, 403) }), /answered 403/);
+  assert.equal(await isOnMain('khe-homelab', sha, { request: answer(undefined, 404) }), false);
+  await assert.rejects(isOnMain('khe-homelab', sha, { request: answer(undefined, 403) }), /answered 403/);
 });
 
 test('checkout moves a shallow clone to the older commit and drops what a build left', () => {

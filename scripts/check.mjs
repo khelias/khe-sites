@@ -8,7 +8,6 @@ import { adrLinkRewriter, MarkdownError, renderInlineMarkdown, renderMarkdown } 
 import { keyDecisions, resilienceAnswers } from './architecture-model.mjs';
 import { changeCost, publishedSentence } from './agents-pages.mjs';
 import { ARCHITECTURE_PAGES, BOXES, modelMismatches } from './render-architecture.mjs';
-import { WORKSHOP_BASE, workshopRoot } from './workshop-room.mjs';
 import { LANGUAGE_PAGES, pageFile, pageUrl, REDIRECT } from './language-pages.mjs';
 import { ASSET_REFERENCE, assetVersion, builtPages as listBuiltPages } from './asset-versions.mjs';
 import { ROOM_IDS } from '@khelias/ui/rooms';
@@ -148,14 +147,14 @@ async function checkLanguagePages(landing, sitemap, sources) {
     if (/\shreflang=/.test(html)) throw new Error(`dist/landing/architecture/decisions/${decision.id}/index.html has hreflang; an ADR page is English only`);
   }
 
-  // The sitemap lists exactly the indexed pages: the language pages, the ADR pages, the workshop
-  // pages and /ha/, plus /stories/, which khe-stories serves from its own mount, never from dist.
+  // The sitemap lists exactly the indexed pages: the language pages, the ADR pages
+  // and /ha/, plus /stories/, which khe-stories serves from its own mount, never from dist. The
+  // workshop, another mount, has a sitemap of its own.
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
   if (sitemap.includes('?lang')) throw new Error('sitemap.xml carries a ?lang address');
   const expected = new Set([
     ...LANGUAGE_PAGES.filter((page) => !page.noindex).flatMap((page) => LOCALES.map((locale) => pageUrl(page, locale))),
     ...sources.decisions.map((decision) => `${SITE}/architecture/decisions/${decision.id}/`),
-    ...(await listBuiltPages(join(landing, WORKSHOP_BASE))).map((file) => `${SITE}${file.slice(landing.length).replaceAll(sep, '/').replace(/index\.html$/, '')}`),
     `${SITE}/ha/`,
     `${SITE}/stories/`,
   ]);
@@ -210,8 +209,6 @@ await runReportingSourceErrors(async () => {
     'src/shared/site.css',
     'src/landing/ha/index.html',
     'scripts/ha-page.mjs',
-    'scripts/templates/workshop-header.html',
-    'scripts/workshop-room.mjs',
     'src/landing/architecture/architecture.js',
     'src/landing/architecture/copy.js',
   ];
@@ -640,50 +637,9 @@ await runReportingSourceErrors(async () => {
   if ((framePage.match(/<iframe\b/g) || []).length !== 1 || !framePage.includes('frame.src = `demo/?')) throw new Error('dist/landing/ha/index.html does not have one window on demo/');
   if (framePage.includes('name="robots"')) throw new Error('dist/landing/ha/index.html is noindex; /ha/ is the page the sitemap lists');
 
-  // Töökoda, built from khe-workshop: the index and each published part in both languages,
-  // every page in the sitemap, every data file the pages link, each part shared with its own picture,
-  // three.js under one stamped URL so a 30-day cache never mixes two versions, and room.css's
-  // tokens the family's.
-  const workshop = join(landing, WORKSHOP_BASE);
-  const workshopSource = workshopRoot();
-  const published = [];
-  for (const entry of await readdir(join(workshopSource, 'parts'), { withFileTypes: true })) {
-    const partFile = join(workshopSource, 'parts', entry.name, 'part.json');
-    if (entry.isDirectory() && existsSync(partFile) && JSON.parse(await readFile(partFile, 'utf8')).published) published.push(entry.name);
-  }
-  if (!published.length) throw new Error('khe-workshop has no published part, so /workshop/ would be empty');
-  const three = new Set();
-  for (const lang of ['', 'en/']) {
-    for (const path of ['', ...published.map((id) => `${id}/`)]) {
-      const page = `${WORKSHOP_BASE}${lang}${path}`;
-      const file = join(landing, page, 'index.html');
-      if (!existsSync(file)) throw new Error(`dist/landing${page}index.html was not built`);
-      if (!sitemap.includes(`<loc>https://khe.ee${page}</loc>`)) throw new Error(`sitemap.xml does not list ${page}`);
-      const html = await readFile(file, 'utf8');
-      for (const [, url] of html.matchAll(/"(\/workshop\/data\/[^"?]+)/g)) {
-        if (!existsSync(join(landing, url))) throw new Error(`dist/landing${page}index.html links ${url}, which was not built`);
-      }
-      const card = `${WORKSHOP_BASE}data/${path}card.jpg`;
-      const picture = path ? `${SITE}${card}?v=${assetVersion(await readFile(join(landing, card)))}` : `${SITE}/share/workshop.jpg`;
-      for (const name of ['property="og:image"', 'name="twitter:image"']) {
-        if (!html.includes(`<meta ${name} content="${picture}">`)) throw new Error(`dist/landing${page}index.html does not have ${name} ${picture}`);
-      }
-    }
-  }
-  for (const name of await readdir(workshop, { recursive: true })) {
-    if (!/\.(?:js|html)$/.test(name) || /three\.(?:core|module)\.js$/.test(name)) continue;
-    for (const [url] of (await readFile(join(workshop, name), 'utf8')).matchAll(/[\w./-]*three\.module\.js(?:\?v=\w+)?/g)) three.add(url);
-  }
-  if (three.size !== 1 || ![...three][0].includes('?v=')) {
-    throw new Error(`dist/landing${WORKSHOP_BASE} imports three.module.js as ${[...three].join(', ') || 'nothing'}, not under one stamped URL`);
-  }
-  const roomCss = await readFile(join(workshopSource, 'web', 'src', 'room.css'), 'utf8');
-  for (const [selector, family] of [[':root', light], [':root[data-theme="dark"]', forcedDark]]) {
-    for (const [name, value] of Object.entries(tokenBlock(selector, roomCss, 'room.css'))) {
-      if (family[name] !== value) throw new Error(`khe-workshop room.css sets --${name}: ${value} under ${selector}, DESIGN.md's family value is ${family[name]}`);
-    }
-  }
-  assertDarkPaired(roomCss, 'khe-workshop room.css');
+  // khe-workshop publishes /workshop/ itself (estate ADR-056).
+  if (existsSync(join(landing, 'workshop'))) throw new Error('dist/landing/workshop was built; khe-workshop publishes it');
+  if (!(await readFile(join(landing, 'robots.txt'), 'utf8')).includes(`Sitemap: ${SITE}/workshop/sitemap.xml`)) throw new Error("robots.txt does not name the workshop's sitemap");
 
   // Every built page carries the filled site header, and every asset it links
   // carries the hash of the built file. Every page but /ha/ has the theme toggle, the
