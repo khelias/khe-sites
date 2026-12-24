@@ -14,11 +14,147 @@ permissions:
   contents: read
 
 concurrency:
-  group: deploy-homelab
+  # By ref: only one run waits per group, and a branch's would push main's out.
+  group: deploy-homelab-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
+  build:
+    name: Check and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+      ARCHITECTURE_ROOT: ${{ github.workspace }}/.sources/khe-architecture
+      HOMELAB_ROOT: ${{ github.workspace }}/.sources/khe-homelab
+    outputs:
+      used: ${{ steps.sources.outputs.used }}
+      held: ${{ steps.sources.outputs.held }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      # After the main checkout, whose clean would remove them.
+      - name: Checkout khe-architecture
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: khelias/khe-architecture
+          path: .sources/khe-architecture
+          persist-credentials: false
+
+      - name: Checkout khe-homelab
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: khelias/khe-homelab
+          path: .sources/khe-homelab
+          persist-credentials: false
+
+      # The sources of the last deploy that passed with the newest ones (docs/decisions/002).
+      - name: Restore the last good sources
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .sources/last-good-sources.json
+          key: last-good-sources-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: last-good-sources-
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # `npm run check`, its source part retried on the last good sources when the newest fail it.
+      - name: Check
+        id: sources
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/last-good-sources.mjs
+
+      - name: Build
+        run: npm run build
+
+      # Artifacts leave out hidden folders, so the record is copied out of .sources/.
+      - name: Lay out the two sites
+        run: |
+          mkdir -p "$RUNNER_TEMP/site" "$RUNNER_TEMP/record"
+          mv dist/landing "$RUNNER_TEMP/site/khe"
+          mv dist/games "$RUNNER_TEMP/site/games"
+          cp .sources/last-good-sources.json "$RUNNER_TEMP/record/"
+
+      - name: Upload the sites
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: ${{ runner.temp }}/site/
+          retention-days: 1
+          if-no-files-found: error
+
+      - name: Upload the record of the sources
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: last-good-sources
+          path: ${{ runner.temp }}/record/
+          retention-days: 1
+          if-no-files-found: error
+
+  # The homelab fetches the branch `site` every two minutes (estate ADR-001). On `main` only.
+  publish:
+    name: Publish
+    needs: build
+    permissions:
+      contents: write
+      actions: read
+    uses: khelias/khe-homelab/.github/workflows/publish-site.yml@182f8e4eb64748e9f3e5a6abaeb914595bb26f43 # main
+    with:
+      artifact: site
+      folders: khe games
+
+  # Once the pages they built are published: a failure must not leave the record newer than
+  # khe.ee, nor older, which a fallback would then roll back.
+  record:
+    name: Keep these sources as the last good ones
+    needs: [build, publish]
+    if: needs.build.outputs.used == 'newest' && needs.publish.outputs.published == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Download the record
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: last-good-sources
+          path: .sources
+
+      - name: Save it
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .sources/last-good-sources.json
+          key: last-good-sources-${{ github.run_id }}-${{ github.run_attempt }}
+
+  # Published, but red, so that the held-back source is looked at. A branch, which publishes
+  # nothing, is told too.
+  held-back:
+    name: Report the held-back sources
+    needs: [build, publish]
+    if: ${{ !cancelled() && needs.build.outputs.used == 'last-good' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Report them
+        env:
+          HELD: ${{ needs.build.outputs.held }}
+        run: |
+          echo "::error title=Built with the last good sources::These fail the check and were held back: $HELD"
+          exit 1
+
+  # The old way, beside the new one until khe-homelab serves the branch.
   deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: [self-hosted, linux, homelab]
     timeout-minutes: 10
     env:
