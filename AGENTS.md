@@ -312,11 +312,19 @@ reaches khe.ee at the next deploy here.
   of its `## Resilience` list, by its title, the answer that tells of it or
   `null` (`resilienceAnswers`). A group or a title that changes there fails
   the build here, which asks for a look at the page's words; no text is copied.
+- The table `#public` on `/architecture/` has a row for each of the landing's
+  boxes, whose public words (`<room>Public` in `copy.js`) link its repos;
+  `reposOffPage` in the model lists the public repos it leaves out. A public
+  repo in `ESTATE.md` that is in neither, or one named there that is missing or
+  private, fails the build here. The private side is
+  words by hand (`<room>Private` in `copy.js`), which nothing checks: reread
+  them when a repo joins or changes sides.
 - The four pages share `copy.js`, `architecture.js` and the
   `architecture-page` body class; `body[data-page]` picks each one's title
   and description (`title` for the server page, `<page>PageTitle` for the
   others). `/architecture/` (server room; `DESIGN.md` "The server's room"): the
-  room with its four answers, the house taken apart (`#estate`), the weak spots
+  room with its four answers, the house taken apart (`#estate`), what is public
+  and what is private (`#public`), the weak spots
   (`#uptime`) and a line to the decisions and agents pages (`#shipping`); the
   ids are older links' addresses.
   `/architecture/decisions/` (server room; `DESIGN.md` "The decisions"): every

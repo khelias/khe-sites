@@ -15,7 +15,7 @@ anyone curious how one family's sites and homelab fit together.
 - [khe.ee](https://khe.ee) - the landing page and the pages about how it is
   made: the [home server](https://khe.ee/architecture/) (what happens when a
   page is opened, an app crashes, the server freezes or the power goes out,
-  what it is made of and where it is weak), its [decisions](https://khe.ee/architecture/decisions/) (each a
+  what it is made of, what of it all is public and where it is weak), its [decisions](https://khe.ee/architecture/decisions/) (each a
   question and its answer, with the decision's text on its own page) and
   [agentic development](https://khe.ee/agents/) (how a change is made,
   room by room, and where that is weak), with [a closer look](https://khe.ee/agents/inside/)

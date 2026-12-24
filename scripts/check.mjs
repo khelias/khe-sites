@@ -7,11 +7,11 @@ import { AGENT_LOOP_SHAPE, checkDecisions, COST_PARTS, loadSources, parseAgentCo
 import { adrLinkRewriter, MarkdownError, renderInlineMarkdown, renderMarkdown } from './markdown.mjs';
 import { keyDecisions, resilienceAnswers } from './architecture-model.mjs';
 import { changeCost, publishedSentence } from './agents-pages.mjs';
-import { ARCHITECTURE_PAGES, modelMismatches } from './render-architecture.mjs';
+import { ARCHITECTURE_PAGES, BOXES, modelMismatches } from './render-architecture.mjs';
 import { WORKSHOP_BASE, workshopRoot } from './workshop-room.mjs';
 import { LANGUAGE_PAGES, pageFile, pageUrl, REDIRECT } from './language-pages.mjs';
 import { ASSET_REFERENCE, assetVersion, builtPages as listBuiltPages } from './asset-versions.mjs';
-import { ROOM_IDS, ROOMS } from '@khelias/ui/rooms';
+import { ROOM_IDS } from '@khelias/ui/rooms';
 import { themeInitScript } from '@khelias/ui/theme';
 import { readPageCopy } from './site-header.mjs';
 import { COPY } from '../src/landing/architecture/copy.js';
@@ -358,8 +358,7 @@ await runReportingSourceErrors(async () => {
 
   // A box on the landing has the name its room has in the menu and on its own page.
   const landingCopy = readPageCopy(await readFile(join(root, 'src/landing/index.html'), 'utf8'), 'src/landing/index.html');
-  for (const { id, name } of ROOMS) {
-    if (id === 'home' || id === 'games') continue;
+  for (const { id, name } of BOXES) {
     for (const locale of LOCALES) {
       const box = landingCopy[locale][`${id}Title`];
       if (box !== name[locale]) throw new Error(`src/landing/index.html calls the ${id} box "${box}" in ${locale}, the menu "${name[locale]}"`);

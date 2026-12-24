@@ -1,10 +1,11 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { agentsMarkers, agentsMetrics, insideMarkers } from './agents-pages.mjs';
-import { decisionClusters, houseParts, keyDecisions, repoDecisionDirs, resilienceAnswers, serviceGroupParts } from './architecture-model.mjs';
+import { agentsMarkers, agentsMetrics, both, insideMarkers } from './agents-pages.mjs';
+import { decisionClusters, houseParts, keyDecisions, repoDecisionDirs, reposOffPage, resilienceAnswers, serviceGroupParts } from './architecture-model.mjs';
 import { replaceMarker, SITE, SourceError } from './architecture-sources.mjs';
 import { adrLinkRewriter, escapeHtml, renderInlineMarkdown, renderMarkdown } from './markdown.mjs';
+import { MENU_ROOMS, roomHref } from '@khelias/ui/rooms';
 import { COPY } from '../src/landing/architecture/copy.js';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -34,16 +35,26 @@ export function fillCopy(html, values, where) {
   });
 }
 
+// The landing's boxes: every room but the front page itself and the games hub.
+export const BOXES = MENU_ROOMS.filter(({ id }) => id !== 'home');
+
+// The repos the table of what is public links in one language.
+const linkedRepos = (copy) => BOXES.flatMap(({ id }) => [...(copy[`${id}Public`] ?? '').matchAll(/href="https:\/\/github\.com\/khelias\/([^"/]+)"/g)].map((match) => match[1]));
+
 export function modelMismatches(sources) {
   const problems = [];
-  const compare = (known, source, thing) => {
-    for (const name of source) if (!known.includes(name)) problems.push(`khe-homelab has the ${thing} "${name}", which the architecture model lacks`);
-    for (const name of known) if (!source.includes(name)) problems.push(`The architecture model names the ${thing} "${name}", which khe-homelab lacks`);
+  const compare = (known, source, thing, owner = 'khe-homelab', knower = 'The architecture model') => {
+    for (const name of source) if (!known.includes(name)) problems.push(`${knower} lacks the ${thing} "${name}", which ${owner} has`);
+    for (const name of known) if (!source.includes(name)) problems.push(`${knower} names the ${thing} "${name}", which ${owner} lacks`);
   };
   compare(Object.keys(serviceGroupParts), sources.homelab.groups, 'service group');
   compare(Object.keys(resilienceAnswers), sources.homelab.resilienceLayers, 'resilience layer');
   for (const [group, parts] of Object.entries(serviceGroupParts)) {
     if (!parts.length || parts.some((part) => !houseParts[part])) problems.push(`The service group ${group} has no part in the house on /architecture/`);
+  }
+  const publicRepos = sources.repos.filter((repo) => repo.visibility === 'public').map((repo) => repo.name);
+  for (const [locale, copy] of Object.entries(COPY)) {
+    compare([...linkedRepos(copy), ...reposOffPage], publicRepos, 'public repo', 'ESTATE.md', `The table on /architecture/ (copy.js COPY.${locale}) with reposOffPage`);
   }
   const clustered = decisionClusters.flatMap((cluster) => cluster.ids);
   const inForce = new Set(sources.decisions.filter((decision) => decision.inForce).map((decision) => decision.id));
@@ -213,6 +224,18 @@ async function renderParts() {
   return `<ul class="parts__names">${items.join('')}</ul>${floors.join('')}`;
 }
 
+// What of each box is public and what is private. A name leads to its room, but for this page's own.
+// ?lang=et is a seed, like decisionLink's.
+function renderSplit() {
+  const cell = (label, words) => `<td>${i18n(label, 'span', ' class="split__label"')}${words}</td>`;
+  const rows = BOXES.map(({ id, name }) => {
+    const room = `<img src="/assets/menu/${id}.webp" width="264" height="264" alt="" loading="lazy">${both(name.et, name.en)}`;
+    const heading = id === 'server' ? `<span class="split__room">${room}</span>` : `<a class="split__room" href="${roomHref(id, 'et').replace(SITE, '')}" data-link="${id}">${room}</a>`;
+    return `<tr><th scope="row">${heading}</th>${cell('splitPublic', `<span data-i18n-html="${id}Public"></span>`)}${cell('splitPrivate', i18n(`${id}Private`))}</tr>`;
+  });
+  return `<table><thead><tr><td></td>${i18n('splitPublic', 'th', ' scope="col"')}${i18n('splitPrivate', 'th', ' scope="col"')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
+}
+
 // Fills every empty data-metric element; a name the values lack fails the build.
 function fillMetrics(html, values, file) {
   return fillEmpty(html, 'data-metric', (attribute, name) => {
@@ -223,7 +246,7 @@ function fillMetrics(html, values, file) {
 
 // The pages the build fills, each with its own markers.
 export const ARCHITECTURE_PAGES = [
-  { path: 'architecture/index.html', page: 'architecture', markers: async () => ({ parts: await renderParts() }) },
+  { path: 'architecture/index.html', page: 'architecture', markers: async () => ({ parts: await renderParts(), split: renderSplit() }) },
   {
     path: 'architecture/decisions/index.html',
     page: 'decisions',

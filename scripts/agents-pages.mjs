@@ -167,7 +167,8 @@ function renderWay(loop) {
 
 const sum = (counts) => Object.values(counts).reduce((total, count) => total + count, 0);
 const grouped = (count, by) => String(count).replace(/\B(?=(\d{3})+$)/g, by);
-const both = (et, en) => `<span class="arch-period"><span lang="et">${et}</span><span lang="en">${en}</span></span>`;
+// A text in both languages, for what copy.js does not hold; html[lang] picks one (site.css).
+export const both = (et, en) => `<span class="arch-period"><span lang="et">${et}</span><span lang="en">${en}</span></span>`;
 const dollars = (count) => both(`${grouped(count, '&nbsp;')}&nbsp;$`, `$${grouped(count, ',')}`);
 
 // What one change cost across full months (leaving out the unfinished month of until when full ones exist).
