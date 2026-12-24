@@ -52,7 +52,7 @@
       "automerge": true
     },
     {
-      "description": "Actions releases wait three days, as npm does through security:minimumReleaseAgeNpm, because the deploy runs on the homelab runner. Pins have no release date and are left out.",
+      "description": "Actions releases wait three days, as npm does through security:minimumReleaseAgeNpm, because an Action runs in the job that builds what khe.ee serves. Pins have no release date and are left out.",
       "matchManagers": ["github-actions"],
       "matchUpdateTypes": ["major", "minor", "patch", "digest"],
       "minimumReleaseAge": "3 days"
