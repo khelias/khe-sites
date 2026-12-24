@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { agentsMarkers, agentsMetrics, insideMarkers } from './agents-pages.mjs';
 import { decisionClusters, houseParts, keyDecisions, repoDecisionDirs, resilienceAnswers, serviceGroupParts } from './architecture-model.mjs';
 import { replaceMarker, SITE, SourceError } from './architecture-sources.mjs';
 import { adrLinkRewriter, escapeHtml, renderInlineMarkdown, renderMarkdown } from './markdown.mjs';
@@ -189,49 +190,6 @@ function renderDecisionPage(template, decision, decisions, byId, rewriteLink) {
   }, 'decision.html'), COPY.en, 'copy.js COPY.en');
 }
 
-const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
-// The snapshot's period in each language, shown by html[lang]:
-// 22.10.–19.11.2026 and 22 Oct – 19 Nov 2026.
-function period(since, until) {
-  const [sy, sm, sd] = since.split('-');
-  const [uy, um, ud] = until.split('-');
-  const sameYear = sy === uy;
-  const et = `${sd}.${sm}.${sameYear ? '' : sy}–${ud}.${um}.${uy}`;
-  const en = `${Number(sd)} ${MONTHS_EN[sm - 1]}${sameYear ? '' : ` ${sy}`} – ${Number(ud)} ${MONTHS_EN[um - 1]} ${uy}`;
-  return `<span lang="et">${et}</span><span lang="en">${en}</span>`;
-}
-
-// The rooms of the house on /agents/, in the order of a change: each one's name in
-// src/landing/agents/rooms/ and its sentence, with the snapshot's numbers inside it.
-const text = (key) => `<span data-i18n="${key}"></span>`;
-const metric = (name) => `<span data-metric="${name}"></span>`;
-const rooms = [
-  { name: 'direction', title: 'roomDirectionTitle', body: text('roomDirectionBody') },
-  { name: 'plan', title: 'roomPlanTitle', body: `${text('roomPlanBody')} ${metric('planFixes')} ${text('roomPlanAfter')}` },
-  { name: 'build', title: 'roomBuildTitle', body: text('roomBuildBody') },
-  { name: 'check', title: 'roomCheckTitle', body: `${text('roomCheckBody')} ${metric('workFixes')} ${text('roomCheckAfter')}` },
-  { name: 'live', title: 'roomLiveTitle', body: `${metric('pushed')} ${text('roomLiveBody')} ${metric('reverted')}${text('roomLiveAfter')}` },
-];
-
-function renderRooms() {
-  const items = rooms.map(({ name, title, body }, index) => {
-    const file = (rest) => `/agents/rooms/${name}-${rest}`;
-    return `<li class="room room--${name}">
-      <picture>
-        <source media="(max-width: 720px)" srcset="${file('tall.webp')}" width="1170" height="1440">
-        <img class="room__still" src="${file('wide.webp')}" width="2160" height="924" alt=""${index ? ' loading="lazy"' : ''}>
-      </picture>
-      <video class="room__film" muted playsinline aria-hidden="true" tabindex="-1" preload="none" data-wide="${file('wide.mp4')}" data-wide-start="${file('wide-start.webp')}" data-tall="${file('tall.mp4')}" data-tall-start="${file('tall-start.webp')}"></video>
-      <div class="room__text">
-        <h2 data-i18n="${title}"></h2>
-        <p>${body}</p>
-      </div>
-    </li>`;
-  });
-  return `<ol class="house">${items.join('')}</ol>`;
-}
-
 // The names on the house on /architecture/, one list for both shapes: each at the point its render
 // wrote, in hundredths of the picture.
 async function renderParts() {
@@ -253,19 +211,6 @@ async function renderParts() {
   });
   const floors = ['Cloud', 'Server', 'Disks'].map((floor) => `<p class="floor floor--${floor.toLowerCase()}"><strong data-i18n="floor${floor}"></strong> ${i18n(`floor${floor}Body`)}</p>`);
   return `<ul class="parts__names">${items.join('')}</ul>${floors.join('')}`;
-}
-
-// Every value a data-metric element on /agents/ can name, as HTML.
-function agentLoopMetrics(loop) {
-  return {
-    period: period(loop.since, loop.until),
-    plans: String(loop.plans),
-    looked: String(loop.plans - loop.operator.notRun - loop.operator.pending),
-    planFixes: String(loop.planReview.acted),
-    workFixes: String(loop.planCheck.acted + loop.codeReview.acted + loop.securityReview.acted),
-    pushed: String(loop.pushedPlans),
-    reverted: String(loop.revertedPlans),
-  };
 }
 
 // Fills every empty data-metric element; a name the values lack fails the build.
@@ -291,8 +236,14 @@ export const ARCHITECTURE_PAGES = [
   {
     path: 'agents/index.html',
     page: 'agents',
-    markers: () => ({ rooms: renderRooms() }),
-    metrics: (sources) => agentLoopMetrics(sources.agentLoop),
+    markers: agentsMarkers,
+    metrics: agentsMetrics,
+  },
+  {
+    path: 'agents/inside/index.html',
+    page: 'inside',
+    markers: insideMarkers,
+    metrics: agentsMetrics,
   },
 ];
 

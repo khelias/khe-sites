@@ -5,7 +5,7 @@ Workspace-wide rules (push, review, docs, estate ADRs) are in [khe-workspace
 
 Static source for two independently deployed sites: `khe.ee` from
 `src/landing/` (with the estate architecture pages at `/architecture/`,
-`/architecture/decisions/` and `/agents/`) and `games.khe.ee` from `src/games/`, the launcher shell. The
+`/architecture/decisions/`, `/agents/` and `/agents/inside/`) and `games.khe.ee` from `src/games/`, the launcher shell. The
 game apps (`khe-study`, `khe-ai-adventure`) live and deploy in their own
 repos.
 
@@ -44,13 +44,14 @@ stricter and stays.
 src/
   landing/   khe.ee
     architecture/  the home server page: copy.js (en/et strings of all
-             three architecture pages), architecture.js; server/ has its
+             four architecture pages), architecture.js; server/ has its
              pictures and films
       decisions/   the decisions as questions and answers, rendered at
              build time; pairs/ has the five largest ones' stages; the ADR
              pages are built beside it
     agents/  agentic development (home room): how a change is made, as
              five rooms, where the agents run; rooms/ has the films
+      inside/      the closer look: layers, skills, gate, with real files
   games/     games.khe.ee launcher shell
   shared/    cross-site assets, copied into each site's /assets/ at build
 film/        the Blender scenes of the landing's opening, the rooms on
@@ -68,8 +69,9 @@ scripts/
                            dist/landing/workshop/
   architecture-model.mjs   the house's parts, what of khe-homelab they and
                            the answers stand for, the decisions' topics
-  render-architecture.mjs  renders the three pages in both languages, the ADR
+  render-architecture.mjs  fills the four architecture pages, renders the ADR
                            pages and their sitemap entries
+  agents-pages.mjs         what the two agents pages are filled with
   language-pages.mjs       the khe.ee pages built once per language: head,
                            redirect, links, sitemap entries
   site-header.mjs          fills each page's site-header, site-theme and
@@ -327,7 +329,7 @@ reaches khe.ee at the next deploy here.
   of its `## Resilience` list, by its title, the answer that tells of it or
   `null` (`resilienceAnswers`). A group or a title that changes there fails
   the build here, which asks for a look at the page's words; no text is copied.
-- The three pages share `copy.js`, `architecture.js` and the
+- The four pages share `copy.js`, `architecture.js` and the
   `architecture-page` body class; `body[data-page]` picks each one's title
   and description (`title` for the server page, `<page>PageTitle` for the
   others). `/architecture/` (server room; `DESIGN.md` "The server's room"): the
@@ -358,6 +360,13 @@ reaches khe.ee at the next deploy here.
   that is not whole (`parseAgentLoop`) and fills each `data-metric` element;
   check fails on an empty one. A sentence with a number is split around it in
   `copy.js`, since the page's script writes its strings again.
+- `scripts/agents-pages.mjs` renders `/agents/` and, behind its strip,
+  `/agents/inside/` (home room; `DESIGN.md` "The layers"). The checks' counts
+  are the snapshot's; the skills' sessions and the "before" counts are counted
+  by hand and stand there beside their dates, which change with them (estate
+  ADR-044 point 6). The file excerpts
+  in its `index.html` are shortened copies of khe-workspace's files: when one
+  of those changes, compare them.
 - The server's room: an inline script turns the four headings into buttons and
   lays a film or a picture over the resting picture. An answer without a `film`
   in its `TRIES` shows its picture alone, so a film is added by rendering it

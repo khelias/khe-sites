@@ -103,6 +103,13 @@ export const LANGUAGE_PAGES = [
     copy: architectureCopy('agents'),
     jsonLd: webPage(['Agentic software development', 'AI coding agents', 'Code review']),
   },
+  {
+    id: 'inside',
+    path: PAGE_LINKS.inside,
+    picture: 'agents',
+    copy: architectureCopy('inside'),
+    jsonLd: webPage(['Agentic software development', 'AI coding agents', 'Agent skills', 'Code review']),
+  },
 ];
 
 export const pageUrl = (page, locale) => `${SITE}${localePath(page.path, locale)}`;

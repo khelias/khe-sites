@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="et" data-room="home">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <!-- page-meta -->
+  <link rel="icon" href="/logo.svg" type="image/svg+xml" sizes="any">
+  <meta name="theme-color" content="#f6f6f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c0e0f" media="(prefers-color-scheme: dark)">
+  <!-- site-theme -->
+  <link rel="preload" href="/assets/fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="/assets/site-locale.js">
+  <link rel="modulepreload" href="/assets/theme.js">
+  <link rel="stylesheet" href="/assets/site-header.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/analytics-consent.js" data-analytics-token="58734ed4ae1e4b4e8a8f8f7d50ff74f2" data-analytics-privacy-url="/privacy/"></script>
+</head>
+<body class="architecture-page" data-page="inside">
+
+<!-- site-header home=landing rooms=agents theme -->
+
+<main class="inside">
+  <div class="arch">
+    <section>
+      <p class="arch-breadcrumb"><a href="/agents/?lang=et" data-link="agents" data-i18n="insideBack"></a></p>
+      <h1 data-i18n="insideTitle"></h1>
+      <p class="arch-lead" data-i18n="insideLead"></p>
+      <!-- layers -->
+      <p class="note" data-i18n="insideLayersNote"></p>
+    </section>
+
+    <section>
+      <h2 data-i18n="insideShiftsTitle"></h2>
+      <p class="arch-prose" data-i18n="insideShiftsBody"></p>
+      <!-- shifts -->
+      <p class="note"><span data-i18n="insideShiftsNote"></span> <span class="arch-period" data-metric="beforePeriod"></span><span data-i18n="insideShiftsNoteThen"></span> <span data-metric="plans"></span> <span data-i18n="agentsPlans"></span> <span class="arch-period" data-metric="period"></span>. <span data-i18n="insideShiftsNoteAfter"></span></p>
+    </section>
+
+    <section>
+      <h2 data-i18n="insideWayTitle"></h2>
+      <p class="arch-prose" data-i18n="insideWayBody"></p>
+      <!-- way -->
+      <p class="note"><span data-metric="plans"></span> <span data-i18n="agentsPlans"></span> <span class="arch-period" data-metric="period"></span>. <span data-i18n="insideWayNote"></span> <span data-metric="minutes"></span> <span data-i18n="insideMinutes"></span> <!-- published --></p>
+    </section>
+
+    <section>
+      <h2 data-i18n="insideSkillsTitle"></h2>
+      <p class="arch-prose" data-i18n="insideSkillsBody"></p>
+      <div class="load" aria-hidden="true"><i></i><svg class="hatch" focusable="false"><rect width="100%" height="100%" fill="url(#hatch-3)"/></svg></div>
+      <div class="load__names">
+        <p><strong data-i18n="insideSkillsAlways"></strong><span data-i18n="insideSkillsAlwaysWhat"></span></p>
+        <p><strong data-i18n="insideSkillsOnDemand"></strong><span data-i18n="insideSkillsOnDemandWhat"></span></p>
+      </div>
+      <div class="excerpt">
+        <pre lang="en" tabindex="0">---
+name: agent-metrics
+description: <mark>Refresh the agent-loop
+numbers on khe.ee/agents, once a week</mark>
+[...] <mark>Use when</mark> the operator asks to
+refresh the agent-loop numbers, or when
+next reports they are more than a week
+old.
+---
+
+# Agent-loop numbers
+
+[...]
+1. In `repos/khe-architecture` on a clean
+   `main`, `git pull --ff-only`. [...]
+2. From the root, run
+   <mark>`bash scripts/agent-metrics.sh</mark> [...]
+3. Compare it with the committed file [...]</pre>
+        <ul class="excerpt__notes">
+          <li><strong data-i18n="noteDescriptionTitle"></strong><span data-i18n="noteDescriptionBody"></span></li>
+          <li><strong data-i18n="noteScriptTitle"></strong><span data-i18n="noteScriptBody"></span></li>
+          <li><strong data-i18n="noteGitTitle"></strong><span data-i18n="noteGitBody"></span></li>
+        </ul>
+      </div>
+      <!-- skills -->
+      <p class="note"><span data-i18n="insideSkillsNote"></span> <span class="arch-period" data-metric="skillsPeriod"></span><span data-i18n="insideSkillsNoteOwn"></span></p>
+    </section>
+
+    <section>
+      <h2 data-i18n="insideReviewersTitle"></h2>
+      <p class="arch-prose" data-i18n="insideReviewersBody"></p>
+      <div class="excerpt">
+        <pre lang="en" tabindex="0">---
+name: plan-reviewer
+[...]
+<mark>model: opus</mark>
+<mark>disallowedTools: Edit, Write, NotebookEdit</mark>
+skills:
+  - plan-file
+---
+
+You review a plan file for the KHE
+workspace; <mark>you have not seen the
+conversation that wrote it.</mark> Read the
+plan, then the files, ADRs and docs it
+names, and check its claims against
+them. [...]
+
+<mark>Report findings only</mark>, each with the file
+and line it rests on and what should
+change, most severe first. If there are
+none, reply "no gaps".</pre>
+        <ul class="excerpt__notes">
+          <li><strong data-i18n="noteModelTitle"></strong><span data-i18n="noteModelBody"></span></li>
+          <li><strong data-i18n="noteFindsTitle"></strong><span data-i18n="noteFindsBody"></span></li>
+          <li><strong data-i18n="noteFreshTitle"></strong><span data-i18n="noteFreshBody"></span></li>
+          <li><strong data-i18n="noteOnlyTitle"></strong><span data-i18n="noteOnlyBody"></span></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <section class="gate">
+    <div class="arch">
+      <h2 data-i18n="insideGateTitle"></h2>
+      <p class="arch-prose" data-i18n="insideGateBody"></p>
+      <div class="excerpt">
+        <!-- gate -->
+        <div>
+          <pre lang="en" tabindex="0">"PreToolUse": [{
+  "matcher": "Bash",
+  "hooks": [{
+    "type": "command",
+    "command": "[...]/commit-gate.sh",
+    "timeout": 600,
+    <mark>"onFailure": "block"</mark>
+  }]
+}]</pre>
+          <p class="note" data-i18n="insideGateFails"></p>
+          <p class="note"><span data-i18n="insideGateRules"></span> <a class="file" href="https://github.com/khelias/khe-workspace/blob/main/docs/commit-gate.md">commit-gate.md</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="arch">
+    <section>
+      <h2 data-i18n="insideKnowTitle"></h2>
+      <p class="arch-prose" data-i18n="insideKnowBody"></p>
+      <!-- knowledge -->
+    </section>
+
+    <section>
+      <h2 data-i18n="insidePlacesTitle"></h2>
+      <p class="arch-prose" data-i18n="insidePlacesBody"></p>
+      <!-- places -->
+      <p class="note" data-i18n="insidePlacesNote"></p>
+    </section>
+
+    <section class="inside__onward">
+      <p data-i18n-html="insidePublic"></p>
+      <p data-i18n-html="insideDecisions"></p>
+    </section>
+  </div>
+</main>
+
+<!-- site-footer -->
+
+<script type="module" src="/architecture/architecture.js"></script>
+</body>
+</html>

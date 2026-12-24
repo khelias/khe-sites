@@ -18,7 +18,8 @@ anyone curious how one family's sites and homelab fit together.
   what it is made of and where it is weak), its [decisions](https://khe.ee/architecture/decisions/) (each a
   question and its answer, with the decision's text on its own page) and
   [agentic development](https://khe.ee/agents/) (how a change is made,
-  room by room, and where that is weak)
+  room by room, and where that is weak), with [a closer look](https://khe.ee/agents/inside/)
+  at how it is set up
 - [khe.ee/ha](https://khe.ee/ha/) - the Home Assistant 3D house view on a
   made-up house, built from
   [khe-home-assistant](https://github.com/khelias/khe-home-assistant)
