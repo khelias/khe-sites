@@ -65,18 +65,6 @@ export function resolveSourceRoot(envName, siblingName) {
   return sibling;
 }
 
-// Runs a source repo's own Python build, which writes what khe-sites then wraps in the family
-// shell; returns the repo's root.
-export function runSourceBuild(envName, siblingName, script, args, label) {
-  const root = resolveSourceRoot(envName, siblingName);
-  try {
-    execFileSync('python3', ['-I', join(root, script), ...args], { stdio: ['ignore', 'ignore', 'inherit'] });
-  } catch (error) {
-    throw new SourceError(`${label} in ${root} failed (${error.message.split('\n')[0]}). Check ${envName}.`);
-  }
-  return root;
-}
-
 async function readSource(path, envName) {
   try {
     return await readFile(path, 'utf8');

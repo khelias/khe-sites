@@ -122,7 +122,7 @@ const jsonScript = (value) => `<script type="application/ld+json">${JSON.stringi
 export const sharePicture = (name) => ({ url: `${SITE}/share/${name}.jpg`, width: 1200, height: 630 });
 
 // The share card of a page, with title and description already escaped; the outside rooms
-// (/ha/, /workshop/) get theirs from it too. Its picture is the language's KHE card unless the
+// (/ha/) get theirs from it too. Its picture is the language's KHE card unless the
 // page has its own.
 export function shareTags({ url, locale, title, description, type, image = { url: OG_IMAGES[locale], width: 1200, height: 630 } }) {
   const other = LOCALES.find((value) => value !== locale);

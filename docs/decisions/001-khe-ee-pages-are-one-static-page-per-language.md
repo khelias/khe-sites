@@ -1,7 +1,7 @@
 # ADR-001: khe.ee pages are one static page per language, Estonian at the root
 
 - **Status:** Accepted (2026-11-27)
-- **Related:** [estate ADR-043](https://github.com/khelias/khe-architecture/blob/main/decisions/043-household-parts-are-public-source-built-into-khe-sites.md) (the workshop room's own language folders), [estate ADR-019](https://github.com/khelias/khe-architecture/blob/main/decisions/019-consent-banner-from-the-origin-root.md) (the `/privacy` link other repos keep), [estate ADR-016](https://github.com/khelias/khe-architecture/blob/main/decisions/016-static-fallback-at-the-edge.md) (the edge fallback that mirrors the redirect)
+- **Related:** [estate ADR-056](https://github.com/khelias/khe-architecture/blob/main/decisions/056-the-workshop-publishes-its-own-rooms.md) (the workshop room's own language folders), [estate ADR-019](https://github.com/khelias/khe-architecture/blob/main/decisions/019-consent-banner-from-the-origin-root.md) (the `/privacy` link other repos keep), [estate ADR-016](https://github.com/khelias/khe-architecture/blob/main/decisions/016-static-fallback-at-the-edge.md) (the edge fallback that mirrors the redirect)
 
 ## Context
 
@@ -38,7 +38,7 @@ Indexed addresses are hard to take back.
    language with a 301 to the other page, query kept, so a crawler that
    runs no script lands on the right page and nothing loops.
 5. **A room may keep its own language folders.** The workshop room (estate
-   ADR-043) has `/workshop/` and `/workshop/en/`, built by its own repo: the
+   ADR-056) has `/workshop/` and `/workshop/en/`, built by its own repo: the
    same scheme inside the room, not `/en/workshop/`. `/ha/` is one page
    translated in place: its demo, which khe-home-assistant publishes and
    the page shows in a window, reads its language from `?lang` once at load, so the

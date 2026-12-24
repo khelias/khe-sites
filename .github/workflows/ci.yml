@@ -26,7 +26,6 @@ jobs:
       # khe-architecture and the service groups from khe-homelab.
       ARCHITECTURE_ROOT: ${{ github.workspace }}/.sources/khe-architecture
       HOMELAB_ROOT: ${{ github.workspace }}/.sources/khe-homelab
-      WORKSHOP_ROOT: ${{ github.workspace }}/.sources/khe-workshop
 
     steps:
       - name: Checkout
@@ -45,14 +44,6 @@ jobs:
         with:
           repository: khelias/khe-homelab
           path: .sources/khe-homelab
-          persist-credentials: false
-
-      # Töökoda at /workshop/, built by khe-workshop's own script from its published parts.
-      - name: Checkout khe-workshop
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          repository: khelias/khe-workshop
-          path: .sources/khe-workshop
           persist-credentials: false
 
       - name: Dependency review

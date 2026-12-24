@@ -7,7 +7,7 @@ import { appendFileSync, existsSync, readFileSync, realpathSync, writeFileSync }
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const SOURCES = ['khe-architecture', 'khe-homelab', 'khe-workshop'];
+export const SOURCES = ['khe-architecture', 'khe-homelab'];
 export const RECORD = 'last-good-sources.json';
 
 class FallbackError extends Error {}

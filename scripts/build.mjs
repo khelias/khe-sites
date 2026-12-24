@@ -4,7 +4,6 @@ import { fileURLToPath } from 'node:url';
 import { loadSources, runReportingSourceErrors } from './architecture-sources.mjs';
 import { renderArchitecture } from './render-architecture.mjs';
 import { fillHaPage } from './ha-page.mjs';
-import { buildWorkshopRoom } from './workshop-room.mjs';
 import { renderLanguagePages } from './language-pages.mjs';
 import { fillSiteChrome } from './site-header.mjs';
 import { builtPages, createAssetStamper } from './asset-versions.mjs';
@@ -59,7 +58,6 @@ await runReportingSourceErrors(async () => {
   await renderArchitecture(join(dist, 'landing'), sources);
   await renderLanguagePages(join(dist, 'landing'));
   await fillHaPage(join(dist, 'landing'));
-  await buildWorkshopRoom(join(dist, 'landing'));
 
   for (const app of apps) {
     const outputDir = join(dist, app);
