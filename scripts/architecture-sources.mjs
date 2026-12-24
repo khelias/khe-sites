@@ -265,20 +265,40 @@ function assertCount(value, where) {
   if (!Number.isInteger(value) || value < 0) throw new SourceError(`${where} is not a whole count: ${JSON.stringify(value)}`);
 }
 
-export function parseAgentLoop(text, file = 'metrics/agent-loop.json') {
-  let data;
+function parseJson(text, file) {
   try {
-    data = JSON.parse(text);
+    return JSON.parse(text);
   } catch (error) {
     throw new SourceError(`${file}: ${error.message}`);
   }
-  sameKeys(data, Object.keys(AGENT_LOOP_SHAPE), file);
-  for (const [key, shape] of Object.entries(AGENT_LOOP_SHAPE)) {
+}
+
+function assertDate(value, where) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) throw new SourceError(`${where} is not a YYYY-MM-DD date`);
+}
+
+// What the agents' work would cost at API prices, in whole dollars by month, with the month's changes, and by part (estate ADR-044
+// point 7), written by khe-workspace scripts/agent-cost.py.
+export const COST_PARTS = ['plan', 'work', 'reviews', 'simplify', 'other'];
+const AGENT_COST_SHAPE = { since: 'date', until: 'date', months: 'months', plans: 'count', medianPlan: 'count', parts: COST_PARTS };
+
+function checkShape(data, shapeMap, file) {
+  sameKeys(data, Object.keys(shapeMap), file);
+  for (const [key, shape] of Object.entries(shapeMap)) {
     const where = `${file}: ${key}`;
     if (shape === 'date') {
-      if (typeof data[key] !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(data[key])) throw new SourceError(`${where} is not a YYYY-MM-DD date`);
+      assertDate(data[key], where);
     } else if (shape === 'count') {
       assertCount(data[key], where);
+    } else if (shape === 'months') {
+      if (!data[key] || typeof data[key] !== 'object' || Array.isArray(data[key]) || !Object.keys(data[key]).length) {
+        throw new SourceError(`${where} has no month`);
+      }
+      for (const [month, value] of Object.entries(data[key])) {
+        assertDate(`${month}-01`, `${where}: ${month}`);
+        sameKeys(value, ['dollars', 'changes'], `${where}.${month}`);
+        for (const inner of ['dollars', 'changes']) assertCount(value[inner], `${where}.${month}.${inner}`);
+      }
     } else {
       sameKeys(data[key], shape, where);
       for (const inner of shape) assertCount(data[key][inner], `${where}.${inner}`);
@@ -286,6 +306,9 @@ export function parseAgentLoop(text, file = 'metrics/agent-loop.json') {
   }
   return data;
 }
+
+export const parseAgentCost = (text, file = 'metrics/agent-cost.json') => checkShape(parseJson(text, file), AGENT_COST_SHAPE, file);
+export const parseAgentLoop = (text, file = 'metrics/agent-loop.json') => checkShape(parseJson(text, file), AGENT_LOOP_SHAPE, file);
 
 async function findComposeFiles(directory) {
   const found = [];
@@ -346,6 +369,7 @@ export async function loadSources() {
     repos: parseEstate(estate),
     decisions: await loadDecisions(architectureRoot),
     agentLoop: parseAgentLoop(await readSource(join(architectureRoot, 'metrics', 'agent-loop.json'), 'ARCHITECTURE_ROOT')),
+    agentCost: parseAgentCost(await readSource(join(architectureRoot, 'metrics', 'agent-cost.json'), 'ARCHITECTURE_ROOT')),
     homelab: await loadHomelab(homelabRoot),
   };
 }

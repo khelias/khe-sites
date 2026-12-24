@@ -340,7 +340,7 @@ reaches khe.ee at the next deploy here.
   `metrics/agent-loop.json`, which the workspace agent refreshes weekly
   ([estate ADR-044](https://github.com/khelias/khe-architecture/blob/main/decisions/044-agent-loop-numbers-are-a-counts-only-snapshot-here.md)).
   The build throws on a snapshot with a missing or unknown key or a count
-  that is not whole (`parseAgentLoop`) and fills each `data-metric` element;
+  that is not whole (`parseAgentLoop`; `parseAgentCost` for `metrics/agent-cost.json`, whose months and shares `/agents/inside/` shows) and fills each `data-metric` element;
   check fails on an empty one. A sentence with a number is split around it in
   `copy.js`, since the page's script writes its strings again.
 - `scripts/agents-pages.mjs` renders `/agents/` and, behind its strip,

@@ -3,6 +3,8 @@
 // tables). The words are in copy.js; names of files and skills are the same in both languages and
 // stand here.
 
+import { COST_PARTS } from './architecture-sources.mjs';
+
 const WORKSPACE = 'https://github.com/khelias/khe-workspace';
 
 const text = (key) => `<span data-i18n="${key}"></span>`;
@@ -12,6 +14,7 @@ const skill = (name) => file(`.claude/skills/${name}/SKILL.md`, name);
 const agent = (name) => file(`.claude/agents/${name}.md`, name);
 const rulesFiles = `${file('AGENTS.md')} ${text('insideAnd')} ${file('CLAUDE.md')}`;
 
+const MONTHS_ET = ['Jaanuar', 'Veebruar', 'Märts', 'Aprill', 'Mai', 'Juuni', 'Juuli', 'August', 'September', 'Oktoober', 'November', 'Detsember'];
 const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 // The snapshot's period in each language, shown by html[lang]:
@@ -162,6 +165,39 @@ function renderWay(loop) {
     <ol class="way">${items.join('')}</ol>`;
 }
 
+const sum = (counts) => Object.values(counts).reduce((total, count) => total + count, 0);
+const grouped = (count, by) => String(count).replace(/\B(?=(\d{3})+$)/g, by);
+const both = (et, en) => `<span class="arch-period"><span lang="et">${et}</span><span lang="en">${en}</span></span>`;
+const dollars = (count) => both(`${grouped(count, '&nbsp;')}&nbsp;$`, `$${grouped(count, ',')}`);
+
+// What one change cost across full months (leaving out the unfinished month of until when full ones exist).
+export function changeCost(cost) {
+  const entries = Object.entries(cost.months);
+  const full = entries.filter(([month]) => month < cost.until.slice(0, 7));
+  const each = (full.length ? full : entries).filter(([, { changes }]) => changes).map(([, { dollars: spent, changes }]) => spent / changes);
+  if (!each.length) return both('0,00&nbsp;$', '$0.00');
+  const [low, high] = [Math.min(...each), Math.max(...each)].map((spent) => spent.toFixed(2));
+  if (low === high) return both(`${low.replace('.', ',')}&nbsp;$`, `$${low}`);
+  return both(`${low.replace('.', ',')}–${high.replace('.', ',')}&nbsp;$`, `$${low}–${high}`);
+}
+
+// The last months, and what a plan's cost went to, in the order of the work.
+const MONTHS_SHOWN = 6;
+function renderCosts(cost) {
+  const months = Object.entries(cost.months).sort().slice(-MONTHS_SHOWN);
+  const most = Math.max(1, ...months.map(([, { dollars: spent }]) => spent));
+  const all = Math.max(1, sum(cost.parts));
+  const largest = Math.max(1, ...Object.values(cost.parts));
+  const line = (name, share, count, under = '') => `<li><span>${name}</span>${bar(share)}<p class="count"><b>${count}</b>${under}</p></li>`;
+  const named = (month) => both(MONTHS_ET[month.slice(5) - 1], MONTHS_EN[month.slice(5) - 1]);
+  const byMonth = months.map(([month, { dollars: spent, changes }]) => line(named(month), spent / most, dollars(spent), `<span>${both(grouped(changes, '&nbsp;'), grouped(changes, ','))} ${text('costChanges')}</span>`));
+  const byPart = COST_PARTS.map((part) => line(text(`cost${camel(part)}`), cost.parts[part] / largest, `${Math.round((100 * cost.parts[part]) / all)}%`));
+  return `<div class="costs">
+      <div><h3 data-i18n="costMonthsTitle"></h3><ol>${byMonth.join('')}</ol></div>
+      <div><h3 data-i18n="costPartsTitle"></h3><ul>${byPart.join('')}</ul></div>
+    </div>`;
+}
+
 // Sessions each skill was used in, counted by hand over these dates.
 const SKILLS_COUNTED = ['2026-10-22', '2026-12-24'];
 const skills = [
@@ -217,8 +253,13 @@ function renderPlaces() {
 }
 
 // Every value a data-metric element on /agents/ and /agents/inside/ can name, as HTML.
-export function agentsMetrics({ agentLoop: loop, decisions }) {
+export function agentsMetrics({ agentLoop: loop, agentCost: cost, decisions }) {
   return {
+    cost: dollars(sum(Object.values(cost.months).map((month) => month.dollars))),
+    costChange: changeCost(cost),
+    costPeriod: period(cost.since, cost.until),
+    costPlans: String(cost.plans),
+    costMedian: dollars(cost.medianPlan),
     period: period(loop.since, loop.until),
     beforePeriod: period(...BEFORE),
     skillsPeriod: period(...SKILLS_COUNTED),
@@ -239,10 +280,11 @@ export function agentsMetrics({ agentLoop: loop, decisions }) {
 
 export const agentsMarkers = ({ agentLoop }) => ({ rooms: renderRooms(agentLoop), strip: renderStrip() });
 
-export const insideMarkers = ({ agentLoop }) => ({
+export const insideMarkers = ({ agentLoop, agentCost }) => ({
   layers: renderLayers(),
   shifts: renderShifts(agentLoop),
   way: renderWay(agentLoop),
+  costs: renderCosts(agentCost),
   published: publishedSentence(agentLoop),
   skills: renderSkills(),
   gate: renderGate(),

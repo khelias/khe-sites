@@ -3,10 +3,10 @@ import { existsSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
 import { dirname, join, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { AGENT_LOOP_SHAPE, checkDecisions, loadSources, parseAgentLoop, parseDecision, runReportingSourceErrors, SITE, SourceError } from './architecture-sources.mjs';
+import { AGENT_LOOP_SHAPE, checkDecisions, COST_PARTS, loadSources, parseAgentCost, parseAgentLoop, parseDecision, runReportingSourceErrors, SITE, SourceError } from './architecture-sources.mjs';
 import { adrLinkRewriter, MarkdownError, renderInlineMarkdown, renderMarkdown } from './markdown.mjs';
 import { keyDecisions, resilienceAnswers } from './architecture-model.mjs';
-import { publishedSentence } from './agents-pages.mjs';
+import { changeCost, publishedSentence } from './agents-pages.mjs';
 import { ARCHITECTURE_PAGES, modelMismatches } from './render-architecture.mjs';
 import { WORKSHOP_BASE, workshopRoot } from './workshop-room.mjs';
 import { LANGUAGE_PAGES, pageFile, pageUrl, REDIRECT } from './language-pages.mjs';
@@ -410,6 +410,19 @@ await runReportingSourceErrors(async () => {
     return [key, Object.fromEntries(shape.map((inner) => [inner, 1]))];
   }));
   parseAgentLoop(JSON.stringify(loopFixture));
+  // So does the cost snapshot's.
+  const costFixture = { since: '2026-11-12', until: '2026-12-24', months: { '2026-11': { dollars: 1, changes: 1 } }, plans: 1, medianPlan: 1, parts: Object.fromEntries(COST_PARTS.map((part) => [part, 1])) };
+  parseAgentCost(JSON.stringify(costFixture));
+  for (const [change, fragment] of [[{ extra: 1 }, 'unknown extra'], [{ months: {} }, 'no month'], [{ months: [] }, 'no month'], [{ months: { '2026-11': { dollars: 1.5, changes: 1 } } }, 'not a whole count'], [{ months: { '2026-11': { dollars: 1 } } }, 'lacks changes'], [{ parts: {} }, 'lacks plan'], [{ until: 'today' }, 'not a YYYY-MM-DD date']]) {
+    let refused = '';
+    try { parseAgentCost(JSON.stringify({ ...costFixture, ...change })); } catch (error) { refused = error.message; }
+    if (!refused.includes(fragment)) throw new Error(`parseAgentCost took ${JSON.stringify(change)}`);
+  }
+  // changeCost leaves out the unfinished month of until when full months exist, and never prints Infinity.
+  const partialRange = changeCost({ until: '2027-01-02', months: { '2026-11': { dollars: 300, changes: 100 }, '2026-12': { dollars: 500, changes: 100 }, '2027-01': { dollars: 150, changes: 5 } } });
+  if (!partialRange.includes('$3.00–5.00') || partialRange.includes('30.00')) throw new Error(`changeCost included partial month: ${partialRange}`);
+  const zeroChanges = changeCost({ until: '2026-12-24', months: { '2026-11': { dollars: 100, changes: 0 } } });
+  if (zeroChanges.includes('Infinity') || zeroChanges.includes('NaN')) throw new Error(`changeCost broke on zero changes: ${zeroChanges}`);
   // The sentence on published changes says a number of reverted ones, or in words that there are none.
   if (!publishedSentence(loopFixture).includes('data-metric="reverted"') || publishedSentence({ ...loopFixture, revertedPlans: 0 }).includes('data-metric="reverted"')) {
     throw new Error('publishedSentence() does not follow the count of reverted plans');
@@ -561,7 +574,7 @@ await runReportingSourceErrors(async () => {
     const reverted = sources.agentLoop.revertedPlans === 0 ? [] : ['reverted'];
     const shown = {
       agents: ['planFixes', 'workFixes', 'pushed', ...reverted, 'looked', 'plans', 'period'],
-      inside: ['planReview', 'planCheck', 'codeReview', 'securityReview', 'pushed', ...reverted, 'plans', 'period', 'minutes', 'decisions', 'beforePeriod', 'skillsPeriod'],
+      inside: ['planReview', 'planCheck', 'codeReview', 'securityReview', 'pushed', ...reverted, 'plans', 'period', 'minutes', 'decisions', 'beforePeriod', 'skillsPeriod', 'cost', 'costChange', 'costPeriod', 'costPlans', 'costMedian'],
     };
     for (const [page, names] of Object.entries(shown)) {
       for (const name of names) if (!filled[page].includes(` data-metric="${name}"`)) throw new Error(`dist/landing/${prefix}'s ${page} page does not show ${name}`);
