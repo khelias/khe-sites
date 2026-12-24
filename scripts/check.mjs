@@ -6,6 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { AGENT_LOOP_SHAPE, checkDecisions, loadSources, parseAgentLoop, parseDecision, runReportingSourceErrors, SITE, SourceError } from './architecture-sources.mjs';
 import { adrLinkRewriter, MarkdownError, renderInlineMarkdown, renderMarkdown } from './markdown.mjs';
 import { keyDecisions, resilienceAnswers } from './architecture-model.mjs';
+import { publishedSentence } from './agents-pages.mjs';
 import { ARCHITECTURE_PAGES, modelMismatches } from './render-architecture.mjs';
 import { WORKSHOP_BASE, workshopRoot } from './workshop-room.mjs';
 import { LANGUAGE_PAGES, pageFile, pageUrl, REDIRECT } from './language-pages.mjs';
@@ -410,6 +411,10 @@ await runReportingSourceErrors(async () => {
     return [key, Object.fromEntries(shape.map((inner) => [inner, 1]))];
   }));
   parseAgentLoop(JSON.stringify(loopFixture));
+  // The sentence on published changes says a number of reverted ones, or in words that there are none.
+  if (!publishedSentence(loopFixture).includes('data-metric="reverted"') || publishedSentence({ ...loopFixture, revertedPlans: 0 }).includes('data-metric="reverted"')) {
+    throw new Error('publishedSentence() does not follow the count of reverted plans');
+  }
   const expectLoopThrow = (name, mutate, fragment) => {
     const data = structuredClone(loopFixture);
     mutate(data);
@@ -551,10 +556,17 @@ await runReportingSourceErrors(async () => {
       filled[page] = html;
       if (html.includes('<!--')) throw new Error(`dist/landing/${path} still has an unfilled placeholder`);
     }
-    // /agents/ shows the snapshot's numbers (every page's empty-element check above covers
-    // data-metric) and the house's five rooms, each a still with a film and its first picture in both shapes.
-    for (const name of ['planFixes', 'workFixes', 'pushed', 'reverted', 'looked', 'plans', 'period']) {
-      if (!filled.agents.includes(` data-metric="${name}"`)) throw new Error(`dist/landing/${prefix}agents/index.html does not show the snapshot's ${name}`);
+    // /agents/ and /agents/inside/ show the snapshot's numbers (every page's empty-element check above
+    // covers data-metric), the reverted plans as words when there are none. /agents/ has the house's
+    // five rooms, each a still with a film and its first picture in both shapes.
+    const reverted = sources.agentLoop.revertedPlans === 0 ? [] : ['reverted'];
+    const shown = {
+      agents: ['planFixes', 'workFixes', 'pushed', ...reverted, 'looked', 'plans', 'period'],
+      inside: ['planReview', 'planCheck', 'codeReview', 'securityReview', 'pushed', ...reverted, 'plans', 'period', 'minutes', 'decisions', 'beforePeriod', 'skillsPeriod'],
+    };
+    for (const [page, names] of Object.entries(shown)) {
+      for (const name of names) if (!filled[page].includes(` data-metric="${name}"`)) throw new Error(`dist/landing/${prefix}'s ${page} page does not show ${name}`);
+      if (!reverted.length && !filled[page].includes('data-i18n="roomLiveNoneAfter"')) throw new Error(`dist/landing/${prefix}'s ${page} page does not say that no change was reverted`);
     }
     const rooms = filled.agents.match(/<li class="room [\s\S]*?<\/li>/g) || [];
     if (rooms.length !== 5) throw new Error(`dist/landing/${prefix}agents/index.html has ${rooms.length} rooms, expected 5`);
@@ -735,10 +747,10 @@ await runReportingSourceErrors(async () => {
       const room = htmlAttribute(html, 'data-room');
       if (!ROOM_IDS.includes(room)) throw new Error(`dist/${site}/${page} has no data-room on <html> from ${ROOM_IDS.join(', ')}`);
       // The rooms menu (estate ADR-035 point 6): every page but the khe.ee landing, with its own room current;
-      // the agents page keeps the home accent (its data-room).
+      // the pages under /agents/ keep the home accent (its data-room).
       const roomButtons = [...html.matchAll(/<button class="site-header__rooms"[^>]*\sdata-khe-room="([^"]*)"/g)].map((match) => match[1]);
       const expectedButtons = site === 'landing' && LOCALES.some((locale) => page === pageFile(LANGUAGE_PAGES[0], locale)) ? []
-        : [/^(?:en\/)?agents\/index\.html$/.test(page) ? 'agents' : room];
+        : [/^(?:en\/)?agents\//.test(page) ? 'agents' : room];
       if (JSON.stringify(roomButtons) !== JSON.stringify(expectedButtons)) {
         throw new Error(`dist/${site}/${page} has rooms buttons for ${JSON.stringify(roomButtons)}, expected ${JSON.stringify(expectedButtons)}`);
       }

@@ -119,7 +119,7 @@ dialogs, notifications, menus and lists. Each room
 has one accent of its own, which the chrome shows in the `.ee` of the mark;
 the mark's block is Home red in
 every room. The family covers the workshop and the khe.ee pages: the landing, `/architecture/`, its decisions
-page and the ADR pages, `/agents/`, `/workshop/`, the games hub, the privacy
+page and the ADR pages, `/agents/` and `/agents/inside/`, `/workshop/`, the games hub, the privacy
 and 404 pages and the `/ha/` page around the demo window. An app may draw its own look, its content only or its
 header too, and says so in its own repo; which do is in
 [estate ADR-035](https://github.com/khelias/khe-architecture/blob/main/decisions/035-family-shell-and-design-check-with-its-exceptions.md)
@@ -139,7 +139,7 @@ colour of the package differs from the Colors table below.
 
 | Room | Where | Accent | Text accent |
 |---|---|---|---|
-| Home | khe.ee landing, its privacy page, khe.ee/agents | `home` | `home` |
+| Home | khe.ee landing, its privacy page, khe.ee/agents and the page behind it | `home` | `home` |
 | Server | khe.ee/architecture, its decisions page and the ADR pages | `server` | `server` |
 | Trips | khe.ee/trips, khe.ee/r/..., trips.khe.ee | `trips` | `trips-text` |
 | Stories | khe.ee/stories, stories.khe.ee (khe-stories) | `stories` | `stories` |
@@ -161,7 +161,8 @@ The frontmatter holds the light theme. Dark values live only in the CSS, and
 the consent banner (`src/shared/analytics-consent.js`) carries its own copy of
 the four it uses in both themes, so it renders on the game pages too. The
 `obsidian` tokens are the showcase band's, used by the workshop's room
-(khe-workshop) and no page here: dark in both themes, so
+(khe-workshop) and, here, the gate's band and the file excerpts on
+`/agents/inside/` ("The layers"): dark in both themes, so
 `obsidian-ink` and `obsidian-muted` keep one value.
 
 | Token | Light | Dark | Use |
@@ -318,7 +319,8 @@ opening"), and `/ha/`, whose demo window is the screen less 40px a
 side (24px below 1100px) and fills the height under its title, so the
 dashboard keeps its widest layout; below 736px the title is hidden and the
 window runs edge to edge under the header; the house on `/agents/` stands
-10px outside the column a side ("The house"). The header height is
+10px outside the column a side ("The house"), and the gate's band on
+`/agents/inside/` fills the window's width with its text in the column. The header height is
 `@khelias/ui`'s own (4.25rem + 1px, 5rem + 1px from 1024px, plus the top
 safe-area inset). No page scrolls sideways at 320px.
 
@@ -326,7 +328,8 @@ Grids are equal: two columns, `repeat(2, minmax(0, 1fr))`, one column at
 760px and below. No asymmetric splits and no rows that mix two and three
 items. The exceptions are the landing's boxes, the ADR page's rail (below) and
 the workshop's cabinet, the landing's red box with five, three or two parts on
-a shelf by the window's width.
+a shelf by the window's width, and `/agents/inside/`, whose five layers stand
+side by side and whose rows give the words more room than the bars.
 
 ### The lit world
 
@@ -420,6 +423,20 @@ A room has a title and one short paragraph, no step number, icon or legend.
 The numbers stand inside the sentences, from the agent loop's snapshot, and
 each sentence stays true at any count. The process is shown in general, never
 as one task's story.
+
+### The layers
+
+`/agents/inside/` is the closer look behind the house, flat and drawn in code.
+Its one motif is five layers a change passes, from what guides the agent to
+what checks it: five hatches in the ink, from sparse dots to solid, with the
+change as a line in the room's accent through them. The strip under the house on
+`/agents/` is the same drawing and the link here.
+
+The accent is data on this page: a change's line and the length of a bar, each
+bar with its count under it. Real files stand as excerpts on obsidian, cut with
+`[...]`, the lines the notes speak of underlined. The gate is the page's one
+dark band. The page says how the work is set up; the weak spots stay on
+`/agents/`.
 
 ### The server's room
 
