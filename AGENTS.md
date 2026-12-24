@@ -110,7 +110,7 @@ scripts/
    `@khelias/ui/theme`, the CSS from the package, and a fix to any of them
    is made in khe-ui
    ([estate ADR-014](https://github.com/khelias/khe-architecture/blob/main/decisions/014-shared-ui-packages.md) points 6-8). A shared package holds presentation
-   only, is pinned, and is merged here by hand: the last rule in
+   only, is pinned, and is merged here by hand: a rule in
    `renovate.json` turns automerge off for it
    ([estate ADR-014](https://github.com/khelias/khe-architecture/blob/main/decisions/014-shared-ui-packages.md)).
 
@@ -123,8 +123,8 @@ by commit. The homelab looks at that branch every two minutes and serves it
 ([estate ADR-001](https://github.com/khelias/khe-architecture/blob/main/decisions/001-repo-per-product.md)),
 so `deploy.yml` does no work on the homelab. Never commit to `site` by hand. On
 another branch a run by hand builds and checks but publishes nothing.
-khe-study deploys to `/srv/data/games/study/`,
-which the homelab nginx stack bind-mounts at `/study/`. khe-ai-adventure is
+khe-study's pages reach `/study/` the same way, from its own branch `site`.
+khe-ai-adventure is
 not a static deploy: the same nginx proxies `/adventure/` to the
 `adventure-web` and `adventure-proxy` containers, pulled from GHCR
 (khe-homelab `services/apps/games/`).
