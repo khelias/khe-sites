@@ -1,0 +1,2522 @@
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* The row of @khelias/ui's header, and where a sticky rail or a linked heading comes to
+   rest below it. */
+:root {
+  --header-row: 4.25rem;
+  --below-header: calc(var(--header-row) + env(safe-area-inset-top) + 1.85rem);
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-row: 5rem;
+  }
+}
+
+html {
+  background: var(--paper);
+  -webkit-tap-highlight-color: transparent;
+}
+
+a,
+button,
+summary {
+  touch-action: manipulation;
+}
+
+/* With the tap highlight gone, a pressed link or summary dims the way iOS
+   text buttons do; controls with their own press state opt out. */
+:where(a, summary):active {
+  opacity: var(--press-opacity, 0.6);
+}
+
+.site-header,
+.project-row {
+  --press-opacity: 1;
+}
+
+/* One focus ring outside the architecture pages, in the room's text accent. */
+:where(a, button, summary):focus-visible {
+  outline: 2px solid var(--room-text);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+body {
+  font-family: var(--sans);
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  min-height: 100svh;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+  overflow-x: hidden;
+}
+
+a { color: var(--ink-2); }
+@media (hover: hover) and (pointer: fine) {
+  a:hover { color: var(--ink); }
+}
+
+/* Landing: the KHE cube opens into eight boxes, one per project (DESIGN.md "The opening"). The
+   stage keeps the film's own shape, so each box's place is a share of it, from film/spots-*.json.
+   A window low enough to shrink the stage below 46rem scrolls instead. */
+.landing {
+  padding-bottom: clamp(1.5rem, 4vw, 3rem);
+}
+
+.opening {
+  container-type: inline-size;
+  width: min(100%, max(46rem, calc((100vh - var(--header-row) - 1px - env(safe-area-inset-top)) * 1440 / 820)));
+  width: min(100%, max(46rem, calc((100svh - var(--header-row) - 1px - env(safe-area-inset-top)) * 1440 / 820)));
+  margin-inline: auto;
+}
+
+.opening__stage {
+  position: relative;
+  aspect-ratio: 1440 / 820;
+}
+
+.opening__still,
+.opening__film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.opening__film,
+.is-playing .opening__still {
+  visibility: hidden;
+}
+
+.is-playing .opening__film {
+  visibility: visible;
+}
+
+.opening__text {
+  position: absolute;
+  inset: 0.5% 9.5% auto;
+  height: 14.5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.opening__text .hero-who {
+  order: 1;
+}
+
+.opening__text .hero-statement {
+  font-size: clamp(1.375rem, 3.1cqw, 2.875rem);
+}
+
+.opening__boxes {
+  list-style: none;
+}
+
+.opening__stage .box {
+  position: absolute;
+  top: calc(var(--wide-top) * 1%);
+  left: calc(var(--wide-left) * 1%);
+  width: calc(var(--wide-width) * 1%);
+}
+
+.opening__stage .box__picture {
+  height: 16.55cqw;
+}
+
+.box a {
+  display: block;
+  border-radius: 4px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.box__picture {
+  display: block;
+}
+
+.box__picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.box__name {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: clamp(0.9375rem, 1.45cqw, 1.3125rem);
+  font-weight: 500;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.box__kind {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .box a:hover .box__name {
+    text-decoration: underline;
+    text-decoration-color: var(--room);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.16em;
+  }
+}
+
+.opening__text,
+.box__name,
+.box__kind {
+  transition: opacity 0.6s ease;
+}
+
+.is-nameless :is(.opening__text, .box__name, .box__kind) {
+  opacity: 0;
+  transition: none;
+}
+
+/* Projects past the eighth (AGENTS.md): the same boxes, each with its own still, in rows under the stage. */
+.opening__more {
+  display: grid;
+  grid-template-columns: repeat(4, 16.7cqw);
+  justify-content: space-between;
+  row-gap: 2.5rem;
+  padding: 0 9.5%;
+  list-style: none;
+}
+
+/* The room under a smaller box holds two close lines: a name and its kind, which may use the gap beside it. */
+@container (max-width: 1100px) {
+  .box__name {
+    margin-right: -1.25rem;
+    line-height: 1.15;
+  }
+  .box__kind {
+    margin: 0 -1.25rem 0 0;
+    font-size: 0.8125rem;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 720px) {
+  .opening__stage {
+    aspect-ratio: 390 / 1040;
+  }
+
+  .opening__text {
+    inset: 1.5% 4.1% auto;
+    height: auto;
+    display: grid;
+    justify-content: start;
+    gap: 0.45rem;
+  }
+
+  .opening__text .hero-who {
+    order: 0;
+  }
+
+  .opening__text .hero-portrait img {
+    width: 3rem;
+  }
+
+  .opening__text .hero-statement {
+    font-size: clamp(1.375rem, 6.7cqw, 1.625rem);
+  }
+
+  .opening__stage .box {
+    top: calc(var(--tall-top) * 1%);
+    left: calc(var(--tall-left) * 1%);
+    width: calc(var(--tall-width) * 1%);
+  }
+
+  .opening__stage .box__picture {
+    height: 38.5cqw;
+  }
+
+  /* Seen from above, the lower boxes end higher and show their tops, which the kind would run into. */
+  .opening__stage .box:nth-child(n + 3) .box__name {
+    margin-top: 0;
+  }
+
+  .opening__more {
+    grid-template-columns: repeat(2, 38.1cqw);
+    padding: 0 8.5%;
+  }
+
+}
+
+@media (max-width: 350px) {
+  .box__kind {
+    font-size: 0.75rem;
+    line-height: 1.15;
+  }
+}
+
+/* In rem, so only where the visitor's browser enlarges text: the name alone fits there. */
+@media (max-width: 19.5rem), (min-width: 721px) and (max-width: 44rem) {
+  .box__kind { display: none; }
+}
+
+.hero-who {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.hero-portrait {
+  flex: none;
+}
+
+.hero-portrait img {
+  display: block;
+  width: 3.5rem;
+  height: auto;
+  border-radius: 50%;
+  background: var(--rule);
+}
+
+.hero-who__name {
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.hero-who__role {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.hero-statement,
+.hero-title {
+  color: var(--ink);
+  font-size: clamp(2rem, 4.6vw, 3.375rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.hero-lead {
+  max-width: 34rem;
+  color: var(--ink-2);
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.landing-contact {
+  color: var(--ink-2);
+  font-size: clamp(1rem, 1.2cqw, 1.0625rem);
+  line-height: 1.6;
+}
+
+/* The block padding lifts the inline link's hit area to 44px without moving the line. */
+.landing-contact a {
+  padding-block: 0.8125rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .landing-contact a:hover { text-decoration-color: var(--room); }
+}
+
+:root {
+  --row-gap: clamp(1rem, 3vw, 2rem);
+  --row-arrow: 2rem;
+}
+
+.project-row {
+  display: grid;
+  grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr);
+  gap: 0.35rem var(--row-gap);
+  align-items: baseline;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.1s ease-out;
+}
+
+.project-copy {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.project-title {
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.project-desc {
+  max-width: 36rem;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.row-arrow {
+  justify-self: end;
+  color: var(--room-text);
+  font-size: 1.25rem;
+  line-height: 1;
+  transition: transform 0.18s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-row:hover .row-arrow { transform: translateX(2px); }
+  .project-row:hover .project-title { text-decoration: underline; text-decoration-color: var(--room); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+}
+
+/* Touch has no hover: the press shows the row at once. */
+.project-row:active {
+  transform: scale(0.99);
+}
+
+.site-footer {
+  --khe-footer-focus: var(--room-text);
+}
+
+.landing-home .site-footer {
+  width: min(calc(1080px - 2rem), 100% - 2 * max(16px, env(safe-area-inset-left)));
+  margin-inline: auto;
+  padding: 1.25rem 0 2.5rem;
+}
+
+/* Games launcher */
+.games-home .container {
+  max-width: 1080px;
+  min-height: calc(100vh - var(--header-row) - 1px - env(safe-area-inset-top));
+  min-height: calc(100svh - var(--header-row) - 1px - env(safe-area-inset-top));
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  padding: clamp(2.4rem, 7vw, 4.6rem) max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+}
+
+/* A site's home like the landing, its title one step below the landing's sentence. */
+.games-hero {
+  margin-bottom: clamp(2rem, 5vw, 3rem);
+}
+
+.games-hero .hero-title {
+  margin-bottom: 1rem;
+  font-size: clamp(2.25rem, 5vw, 3rem);
+}
+
+.games-hero .hero-lead + .hero-lead {
+  margin-top: 0.75rem;
+}
+
+.games-home main {
+  display: grid;
+  border-top: 1px solid var(--rule-strong);
+}
+
+/* A game row with its source link below it: the item carries the rule. */
+.game-item {
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.game-item .project-row {
+  grid-template-columns: minmax(0, 1fr) var(--row-arrow);
+  align-items: center;
+  border-bottom: 0;
+  padding-bottom: 0.6rem;
+}
+
+.card-adventure { --room: var(--adventure); --room-text: var(--adventure); }
+.card-study { --room: var(--study); --room-text: var(--study); }
+
+.game-source-link {
+  width: max-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  position: relative;
+  transition: color 0.16s;
+}
+
+/* The label is 14px tall; the hit area reaches 44px without moving the row,
+   growing mostly downward to stay clear of the card link above. */
+.game-source-link::after {
+  content: '';
+  position: absolute;
+  inset: -0.65rem -0.5rem -1.2rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .game-source-link:hover { color: var(--ink); }
+}
+
+.game-source-link svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  fill: currentColor;
+}
+
+.games-home main {
+  margin-bottom: clamp(2rem, 5vh, 3rem);
+}
+
+.games-home .site-footer {
+  margin-top: auto;
+  padding-top: 1.25rem;
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row-arrow {
+    transition: none;
+  }
+
+  .project-row:hover .row-arrow {
+    transform: none;
+  }
+}
+
+/* Architecture */
+/* An editorial document. Its --a-* names alias the family tokens, which follow the
+   system setting. The tokens live on the
+   body so the page keeps its colours where :has() is missing. */
+body.architecture-page {
+  --a-bg: var(--paper);
+  --a-surface: var(--surface);
+  --a-text: var(--ink);
+  --a-text-2: var(--ink-2);
+  --a-muted: var(--muted);
+  --a-rule: var(--rule);
+  --a-rule-strong: var(--rule-strong);
+  --a-accent: var(--room);
+  --a-accent-ink: color-mix(in srgb, var(--room-text) 75%, var(--a-text));
+  --a-accent-soft: color-mix(in srgb, var(--room) 10%, var(--a-bg));
+  --a-code: var(--code-bg);
+}
+
+body.architecture-page {
+  background: var(--a-bg);
+  color: var(--a-text);
+}
+
+.architecture-page .site-footer {
+  width: min(calc(1080px - 2rem), 100% - 2 * max(1rem, env(safe-area-inset-left)));
+  margin-inline: auto;
+  padding: 1.25rem 0 3rem;
+}
+
+.arch {
+  --a-mono: var(--mono);
+  width: min(1080px, 100%);
+  margin: 0 auto;
+  padding: 4.5rem max(1rem, env(safe-area-inset-right)) 7rem max(1rem, env(safe-area-inset-left));
+  color: var(--a-text-2);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+.arch a {
+  color: var(--a-text);
+  text-decoration-line: underline;
+  text-decoration-color: var(--a-rule-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .arch a:hover {
+    text-decoration-color: var(--a-accent);
+  }
+}
+
+.arch a:focus-visible,
+.arch summary:focus-visible {
+  outline: 2px solid var(--a-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.arch strong {
+  color: var(--a-text);
+  font-weight: 600;
+}
+
+.arch code {
+  padding: 0.08em 0.35em;
+  border-radius: 4px;
+  background: var(--a-code);
+  color: var(--a-text);
+  font-size: 0.86em;
+  overflow-wrap: anywhere;
+}
+
+.arch h1,
+.arch h2,
+.arch h3 {
+  color: var(--a-text);
+  font-weight: 500;
+}
+
+.arch h1 {
+  max-width: 18ch;
+  overflow-wrap: break-word;
+  margin: 0.75rem 0 1.25rem;
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.arch h2 {
+  margin-bottom: 0.75rem;
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.arch h3 {
+  font-size: 1.4rem;
+  line-height: 1.25;
+}
+
+.arch-prose {
+  max-width: 40rem;
+  margin-bottom: 1rem;
+}
+
+.arch-onward {
+  margin-top: 6rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--a-rule);
+}
+
+.arch-lead {
+  max-width: 42rem;
+  font-size: clamp(1.125rem, 1.8vw, 1.3rem);
+  line-height: 1.5;
+}
+
+.arch-section {
+  margin-top: clamp(4rem, 8vw, 5.5rem);
+}
+
+.arch-section,
+#key-decisions,
+main :is(section, li, h2, h3, p)[id] {
+  scroll-margin-top: var(--below-header);
+}
+
+/* A text written once per language, such as the /agents/ period; html[lang] picks one. */
+html:not([lang="et"]) .arch-period [lang="et"],
+html[lang="et"] .arch-period [lang="en"] {
+  display: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* A decision is a question and its answer, at every size: the question in the muted ink. */
+.choice__q {
+  color: var(--a-muted);
+}
+
+.choice__q,
+.choice__a {
+  display: block;
+}
+
+.arch-choices .arch-section h2 {
+  margin-bottom: 0;
+}
+
+.choices {
+  margin-top: 2.5rem;
+  list-style: none;
+}
+
+.choice {
+  padding: 2.25rem 0 2.75rem;
+  border-top: 1px solid var(--a-rule);
+}
+
+.choice h2 {
+  margin: 0;
+  font-size: clamp(1.4375rem, 2.6vw, 1.875rem);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.arch .choice h2 a,
+.arch .choice-rows a {
+  color: var(--a-text);
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .arch .choice h2 a:hover .choice__a,
+  .arch .choice-rows a:hover .choice__a {
+    text-decoration: underline;
+    text-decoration-color: var(--a-accent);
+    text-decoration-thickness: 1px;
+  }
+}
+
+.arch .choice h2 a:active .choice__a,
+.arch .choice-rows a:active .choice__a {
+  text-decoration: underline;
+  text-decoration-color: var(--a-accent);
+  text-decoration-thickness: 1px;
+}
+
+/* What was chosen and the other way, two small stages with their words under them. */
+.choice__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 3vw, 2.5rem);
+  margin-top: 1.5rem;
+  line-height: 1.5;
+}
+
+.choice__pair img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 1rem;
+}
+
+.choice__pair p + p {
+  margin-top: 0.75rem;
+}
+
+.choice__pair strong {
+  display: block;
+}
+
+.arch-choices h3 {
+  margin: 2.5rem 0 0.6rem;
+  color: var(--a-accent-ink);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.choice-rows {
+  list-style: none;
+}
+
+.choice-rows a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 0 2.5rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--a-rule);
+  line-height: 1.5;
+}
+
+.choice-rows .choice__q {
+  color: var(--a-text-2);
+}
+
+.choice-rows .choice__a {
+  font-weight: 500;
+}
+
+.choice-rows small {
+  grid-column: 2;
+  color: var(--a-muted);
+  font-size: 0.875rem;
+}
+
+.choice-after {
+  margin-top: 2.5rem;
+}
+
+/* The decisions not in force any more, folded under one line. */
+.arch-history {
+  margin: 2.5rem 0 1.5rem;
+  border-top: 1px solid var(--a-rule);
+  border-bottom: 1px solid var(--a-rule);
+}
+
+.arch-history summary {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 1rem 0;
+  color: var(--a-text);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.arch-history__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem clamp(1.5rem, 3vw, 2.5rem);
+  padding-bottom: 1.25rem;
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.arch-history__list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.35rem 0;
+}
+
+.arch .arch-history__list a {
+  color: var(--a-text-2);
+  text-decoration-color: transparent;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .arch .arch-history__list a:hover {
+    text-decoration-color: var(--a-accent);
+  }
+}
+
+.arch-history__count,
+.arch-history__id {
+  color: var(--a-muted);
+  font-family: var(--a-mono);
+  font-size: 0.8rem;
+}
+
+.arch-history__status {
+  flex: none;
+  color: var(--a-muted);
+  font-size: 0.8125rem;
+}
+
+.arch-inline-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  list-style: none;
+}
+
+/* An ADR page: the question and its answer, then the decision's own text as one column of prose. */
+.arch-decision h1 {
+  max-width: 26ch;
+  margin: 0;
+  font-size: clamp(1.9rem, 4.2vw, 3rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.arch-breadcrumb {
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+}
+
+.arch .arch-breadcrumb a {
+  color: var(--a-muted);
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .arch .arch-breadcrumb a:hover {
+    color: var(--a-text);
+  }
+}
+
+.arch-decision__text {
+  max-width: 46rem;
+  margin-top: 3rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--a-rule);
+}
+
+.arch-full,
+.arch-facts {
+  color: var(--a-muted);
+  font-size: 0.9375rem;
+}
+
+.arch .arch-decision__title {
+  margin: 0.35rem 0 0.5rem;
+  font-size: clamp(1.375rem, 2.6vw, 1.75rem);
+  letter-spacing: -0.015em;
+}
+
+.arch-facts {
+  margin-bottom: 2.25rem;
+}
+
+.arch .arch-facts a {
+  color: inherit;
+}
+
+.arch-linked {
+  margin-top: 2.75rem;
+}
+
+.arch .arch-linked h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+  letter-spacing: 0;
+}
+
+.arch-linked ul {
+  display: grid;
+  gap: 0.4rem;
+  list-style: none;
+}
+
+.arch-notice {
+  margin-bottom: 1.75rem;
+  padding: 0.9rem 1.1rem;
+  border-left: 2px solid var(--a-accent);
+  border-radius: 0 6px 6px 0;
+  background: var(--a-accent-soft);
+  color: var(--a-text);
+  font-size: 0.98rem;
+}
+
+.arch-adr {
+  margin-top: 0.75rem;
+}
+
+.arch-adr h2 {
+  margin: 2.25rem 0 0.75rem;
+  font-size: 1.3rem;
+  scroll-margin-top: var(--below-header);
+}
+
+.arch-adr h2:first-child {
+  margin-top: 0;
+}
+
+.arch-adr h3 {
+  margin: 2rem 0 0.6rem;
+  font-size: 1.1rem;
+}
+
+.arch-adr p {
+  margin-bottom: 1.1rem;
+}
+
+.arch-adr ul {
+  margin: 0 0 1.1rem 1.35rem;
+}
+
+.arch-adr ul li {
+  margin-bottom: 0.5rem;
+  padding-left: 0.2rem;
+}
+
+.arch-adr ul li::marker {
+  color: var(--a-muted);
+}
+
+/* Numbered points keep the number the source gives (start=) through the list-item counter, set
+   in a gutter of their own so two-digit numbers line up with one-digit ones. */
+.arch-adr ol {
+  margin: 0 0 1.1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.arch-adr ol > li {
+  position: relative;
+  margin-bottom: 0.75rem;
+  padding-left: 2.25rem;
+}
+
+.arch-adr ol > li::before {
+  content: counter(list-item) ".";
+  position: absolute;
+  top: 0.2em;
+  left: 0;
+  color: var(--a-accent-ink);
+  font-family: var(--a-mono);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.arch-adr li > ul,
+.arch-adr li > ol {
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+}
+
+.arch-neighbours {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--a-rule);
+}
+
+.arch .arch-neighbour {
+  display: grid;
+  gap: 0.2rem;
+  padding: 1rem 1.15rem;
+  border-radius: 12px;
+  background: var(--a-surface);
+  color: var(--a-text);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.arch-neighbour--next {
+  grid-column: 2;
+  text-align: right;
+}
+
+.arch-neighbour__dir {
+  color: var(--a-muted);
+  font-size: 0.8125rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .arch .arch-neighbour:hover .arch-neighbour__title {
+    text-decoration: underline;
+    text-decoration-color: var(--a-accent);
+  }
+}
+
+/* /architecture/: the room that can be broken, then the house taken apart (DESIGN.md "The server's
+   room"). The room runs edge to edge up to its own width; everything else keeps the column. */
+.server-top.arch {
+  padding-top: clamp(1.75rem, 4vw, 3.25rem);
+  padding-bottom: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.server-top.arch h1 {
+  text-wrap: balance;
+  max-width: none;
+  margin: 0 0 0.75rem;
+  font-size: clamp(2.125rem, 5.4vw, 4.125rem);
+  line-height: 1.04;
+}
+
+.server-rest.arch {
+  padding-top: 0;
+}
+
+.tries__stage {
+  position: relative;
+  display: grid;
+  max-width: 1500px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #0d3b35;
+}
+
+.tries__stage picture {
+  display: contents;
+}
+
+.tries__still,
+.tries__film {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2160 / 1161;
+  margin: 0;
+}
+
+.tries__end,
+.tries__film {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.tries__end[hidden] {
+  display: none;
+}
+
+:is(.tries__end, .tries__film).is-on {
+  opacity: 1;
+}
+
+.tries__spot {
+  position: absolute;
+  cursor: pointer;
+}
+
+.tries__spot--app {
+  inset: 43% 1.5% 41% 88%;
+}
+
+.tries__spot--power {
+  inset: 80% 71% 8% 25%;
+}
+
+.tries__below.arch {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.tries__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 1.25rem 0 0;
+  list-style: none;
+}
+
+.tries__list strong {
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.is-live .tries__list {
+  grid-template-columns: repeat(4, minmax(0, auto));
+  gap: 0 1.5rem;
+}
+
+.is-live .tries__list p,
+.tries:not(.is-live) :is(.tries__film, .tries__answer) {
+  display: none;
+}
+
+.tries__list button {
+  width: 100%;
+  height: 100%;
+  min-height: 3.25rem;
+  padding: 0.8rem 0;
+  border: 0;
+  border-top: 2px solid var(--a-rule-strong);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.tries__list button[aria-pressed="true"] {
+  border-color: var(--a-accent);
+}
+
+.tries__list button[aria-pressed="true"] strong,
+.tries__list button:active strong {
+  color: var(--room-text);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tries__list button:hover {
+    border-color: var(--a-accent);
+  }
+}
+
+.tries__list button:focus-visible {
+  outline: 2px solid var(--room-text);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Room for the longest answer, once there is one or it is about to come, so that what follows stays where it is. */
+.tries__answer {
+  max-width: 46rem;
+  min-height: 5.75rem;
+  margin: 0.6rem 0 0;
+  color: var(--a-text);
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.tries__answer:empty:not(.is-coming) {
+  min-height: 0;
+}
+
+@media (min-width: 1500px) {
+  .tries__stage {
+    border-radius: 12px;
+  }
+}
+
+.parts,
+.split,
+.weak {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+.server-rest > * {
+  scroll-margin-top: var(--below-header);
+}
+
+.parts__stage {
+  position: relative;
+  margin-top: 1.5rem;
+}
+
+.parts__still {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The film lies over the still and is seen only while the house is closed or coming apart. */
+.parts__film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms;
+}
+
+.parts__names,
+.floor {
+  transition: opacity 500ms;
+}
+
+.is-closed .parts__film {
+  opacity: 1;
+}
+
+.is-closed :is(.parts__still, .parts__names, .floor) {
+  opacity: 0;
+}
+
+.parts__names {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A name stands over its point, or under it, on a line when it is lifted clear of a neighbour. */
+.part {
+  --left: var(--wide-left);
+  --top: var(--wide-top);
+  --lift: var(--wide-lift);
+  --shift: 50%; /* how far along the name its point is */
+  --drop: calc(-100% - 5px - var(--lift));
+  position: absolute;
+  left: var(--left);
+  top: var(--top);
+  transform: translate(calc(-1 * var(--shift)), var(--drop));
+  color: var(--a-text);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.part--under {
+  --drop: calc(6px + var(--lift));
+}
+
+.part::after {
+  content: '';
+  position: absolute;
+  top: calc(100% + 2px);
+  left: var(--shift);
+  height: var(--lift);
+  border-left: 1px solid var(--a-muted);
+}
+
+.part--under::after {
+  top: auto;
+  bottom: calc(100% + 2px);
+}
+
+.floor {
+  position: absolute;
+  width: 23%;
+  margin: 0;
+  color: var(--a-text-2);
+  line-height: 1.45;
+}
+
+.floor strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.floor--cloud { top: 3.5%; left: 77%; }
+.floor--server { top: 68%; left: 77%; }
+.floor--disks { top: 87%; left: 77%; }
+
+/* What is public and what is private: a row a box, its picture beside its name. */
+.split table {
+  width: 100%;
+  margin-top: 1.5rem;
+  border-collapse: collapse;
+  line-height: 1.45;
+}
+
+.split :is(td, th) {
+  padding: 0.8rem 2.5rem 0.8rem 0;
+  border-top: 1px solid var(--a-rule);
+  font-weight: 400;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.split :is(td, th):last-child {
+  padding-right: 0;
+}
+
+/* The head's cells set the columns: first the name, then two equal ones. */
+.split thead td {
+  width: 30%;
+}
+
+.split thead th {
+  width: 35%;
+}
+
+.split thead :is(td, th) {
+  padding-block: 0 0.6rem;
+  border: 0;
+  color: var(--a-muted);
+  font-size: 0.9375rem;
+}
+
+.split__room {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--a-text);
+  font-weight: 500;
+}
+
+.split__room img {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: 8px;
+}
+
+.split__label {
+  display: none;
+}
+
+.weak ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem 2.5rem;
+  margin: 1.5rem 0 0;
+  list-style: none;
+}
+
+.weak strong {
+  display: block;
+}
+
+.server-rest > .arch-prose {
+  margin-top: 3rem;
+}
+
+@media (max-width: 960px) {
+  .part {
+    font-size: 0.875rem;
+  }
+
+  .floor {
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+
+  .floor strong {
+    margin-bottom: 0.15rem;
+    font-size: 1.1875rem;
+  }
+
+  .floor--server { top: 66%; }
+
+  .part--watch {
+    --lift: 20px;
+  }
+}
+
+@media (max-width: 720px) {
+  .tries__still,
+  .tries__film {
+    aspect-ratio: 1170 / 1752;
+  }
+
+  .tries__spot--app {
+    inset: 79% 5% 6.5% 76%;
+  }
+
+  .tries__spot--power {
+    inset: 37% 45% 56% 48%;
+  }
+
+  .tries__list {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 0.75rem;
+  }
+
+  .is-live .tries__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1rem;
+  }
+
+  .tries__list strong {
+    font-size: 1.125rem;
+  }
+
+  .tries__answer {
+    min-height: 9.25rem;
+    font-size: 1.0625rem;
+  }
+
+  .parts__stage {
+    margin-inline: -16px;
+  }
+
+  .part {
+    --left: var(--tall-left);
+    --top: var(--tall-top);
+    --lift: var(--tall-lift);
+  }
+
+  /* At the picture's right edge, so the name hangs under the belt and ends near its point. */
+  .part--code {
+    --shift: 82%;
+    --drop: 8px;
+  }
+
+  .floor--cloud { top: 1.2%; left: 45%; width: 51%; }
+  .floor--server { top: 64.8%; left: 39%; width: 60%; }
+  .floor--disks { top: 84%; left: 15%; width: 80%; }
+
+  .split :is(table, tbody) {
+    display: block;
+  }
+
+  .split thead {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
+  .split tr {
+    position: relative;
+    display: block;
+    min-height: 108px;
+    padding: 1rem 0 1rem 92px;
+    border-top: 1px solid var(--a-rule);
+  }
+
+  .split tbody :is(td, th) {
+    border: 0;
+  }
+
+  .split tbody th {
+    display: block;
+    padding: 0 0 0.35rem;
+  }
+
+  .split tbody td {
+    display: grid;
+    grid-template-columns: 5.25rem minmax(0, 1fr);
+    padding: 0.15rem 0;
+  }
+
+  .split__room {
+    font-size: 1.125rem;
+  }
+
+  .split__room img {
+    position: absolute;
+    top: 1rem;
+    left: 0;
+    width: 76px;
+    height: 76px;
+  }
+
+  .split__label {
+    display: block;
+    color: var(--a-muted);
+  }
+
+  .weak ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 360px) {
+  .part {
+    font-size: 0.8125rem;
+  }
+
+  .part--watch {
+    --shift: 78%;
+  }
+
+  .floor {
+    font-size: 0.875rem;
+  }
+}
+
+/* /agents/: a red house of five rooms (DESIGN.md "The house"). A room keeps its picture's shape and
+   grows when its text needs more, which stays in the empty part of the wall: the left of a wide
+   room, the upper half of a tall one. */
+.arch > .house-title {
+  max-width: none;
+  margin-bottom: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.house {
+  --house: #c8202f;
+  display: grid;
+  gap: 10px;
+  margin: 0 -10px;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--house);
+  list-style: none;
+}
+
+.room {
+  position: relative;
+  display: grid;
+  grid-template: 1fr auto / minmax(0, 1fr);
+  background: var(--wall);
+  color: var(--on-wall);
+}
+
+.room--direction { --wall: #7a2c05; --on-wall: #fbeee2; }
+.room--plan { --wall: #0a4591; --on-wall: #eef4ff; }
+.room--build { --wall: #cfc8bc; --on-wall: #1a1a1a; }
+.room--check { --wall: #083a33; --on-wall: #e8fbf3; }
+.room--live { --wall: #d8a48e; --on-wall: #231713; }
+
+.room picture {
+  display: contents;
+}
+
+.room__still,
+.room__film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right bottom;
+}
+
+.room__film,
+.is-moving .room__still {
+  visibility: hidden;
+}
+
+:is(.is-moving, .is-still) .room__film {
+  visibility: visible;
+}
+
+.is-still .room__film.is-over {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s ease, visibility 0s 0.3s;
+}
+
+/* The picture's shape as the least height: aspect-ratio would widen a room whose text makes it taller. */
+.room::before {
+  content: '';
+  grid-area: 1 / 1 / 3 / 2;
+  padding-top: calc(100% * 924 / 2160);
+}
+
+.room__text {
+  position: relative;
+  grid-area: 1 / 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+  width: 49%;
+  padding: 7.3% 0 0 14.5%;
+}
+
+.room::after {
+  content: '';
+  grid-area: 2 / 1;
+  padding-top: 11%;
+}
+
+.arch .room__text :is(h2, p) {
+  margin: 0;
+  color: inherit;
+}
+
+.arch .room__text h2 {
+  margin-bottom: 0.6rem;
+  font-size: clamp(1.375rem, 2.9vw, 2.25rem);
+}
+
+.room__text p {
+  font-size: clamp(0.9375rem, 1.45vw, 1.125rem);
+  line-height: 1.5;
+}
+
+.house-source {
+  margin: 1.25rem 0 0;
+  color: var(--a-muted);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 720px) {
+  .house {
+    gap: 7px;
+    margin: 0 -8px;
+    padding: 7px;
+  }
+
+  .room {
+    grid-template-rows: 1fr 1fr;
+  }
+
+  .room::before {
+    padding-top: calc(100% * 1440 / 1170);
+  }
+
+  .room::after {
+    padding: 0;
+  }
+
+  .room__still,
+  .room__film {
+    object-position: center bottom;
+  }
+
+  .room__text {
+    width: auto;
+    padding: 12% 12.5% 9% 13.5%;
+  }
+
+  .arch .room__text h2 {
+    margin-bottom: 0.4rem;
+    font-size: clamp(1.5rem, 4.4vw, 2rem);
+  }
+
+  .room__text p {
+    font-size: clamp(1rem, 2.7vw, 1.2rem);
+    line-height: 1.42;
+  }
+}
+
+/* The strip under the house on /agents/, and /agents/inside/ behind it (DESIGN.md "The layers"):
+   five hatches from light to solid, and a change as a red line through them. */
+.hatches {
+  position: absolute;
+  fill: var(--ink);
+}
+
+.hatches path {
+  stroke: var(--ink);
+}
+
+.hatch {
+  display: block;
+  color: var(--ink);
+  width: 100%;
+  height: 100%;
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.lines path,
+.way__lanes path {
+  fill: none;
+  stroke: var(--room);
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.lines .lines__edge {
+  stroke: var(--paper);
+  stroke-width: 11;
+}
+
+.arch .strip {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: clamp(2rem, 4vw, 2.75rem);
+  color: var(--a-text-2);
+  text-decoration: none;
+}
+
+.strip__layers {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  height: clamp(96px, 12vw, 140px);
+  margin-bottom: 0.6rem;
+  border: 1.5px solid var(--ink);
+}
+
+.strip .hatch + .hatch {
+  border-left: 1.5px solid var(--ink);
+}
+
+.strip strong {
+  justify-self: start;
+  font-size: clamp(1.5rem, 3vw, 2.125rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-decoration: underline;
+  text-decoration-color: var(--a-rule-strong);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .strip:hover strong {
+    text-decoration-color: var(--a-accent);
+  }
+}
+
+/* The column is in three parts, so the gate's band between them can fill the window. */
+.inside .arch {
+  padding-block: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.inside {
+  --lane: 80px;
+  --found: 250px;
+}
+
+.inside section {
+  padding-block: clamp(2.75rem, 6vw, 4.75rem);
+}
+
+.inside section[id] {
+  scroll-margin-top: calc(var(--header-row) + env(safe-area-inset-top));
+}
+
+.inside > .arch:first-child > section:first-child {
+  padding-top: clamp(1.75rem, 4vw, 3.25rem);
+}
+
+.inside :is(ul, ol) {
+  list-style: none;
+}
+
+.inside h1 {
+  max-width: 15em;
+  margin: 0;
+  font-size: clamp(2.1rem, 5vw, 3.375rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+
+.inside h2 {
+  margin: 0;
+}
+
+.inside h3 {
+  font-size: 1.1875rem;
+  line-height: 1.3;
+}
+
+.inside .arch-lead {
+  margin-top: 1.25rem;
+}
+
+.inside .arch-prose {
+  margin: 0.85rem 0 0;
+}
+
+.inside strong,
+.inside b {
+  color: var(--a-text);
+  font-weight: 500;
+}
+
+.inside .note {
+  max-width: 46rem;
+  margin-top: 1.4rem;
+  color: var(--a-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.inside .file,
+.inside pre {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+}
+
+.inside .arch-breadcrumb a {
+  display: inline-block;
+  padding-block: 0.4rem;
+}
+
+.inside .arch-breadcrumb {
+  margin-bottom: 1.4rem;
+}
+
+.source,
+.count {
+  color: var(--a-muted);
+  font-size: 0.875rem;
+}
+
+.count {
+  font-variant-numeric: tabular-nums;
+}
+
+.count b {
+  font-size: 1.0625rem;
+}
+
+.bar {
+  display: block;
+  height: 10px;
+  background: var(--a-rule);
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  background: var(--room);
+}
+
+.layers {
+  --height: clamp(200px, 24vw, 280px);
+  position: relative;
+  margin-top: clamp(2.25rem, 5vw, 3.75rem);
+}
+
+.layers__ends {
+  display: flex;
+  justify-content: space-between;
+  height: 2rem;
+  color: var(--a-muted);
+  font-size: 0.875rem;
+}
+
+.layers ol {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.layers .hatch {
+  height: var(--height);
+  border: 1.5px solid var(--ink);
+  border-right: 0;
+}
+
+.layers li:last-child .hatch {
+  border-right: 1.5px solid var(--ink);
+}
+
+.layers li > div {
+  padding: 1rem 1.1rem 0 0;
+}
+
+.layers li p:last-child {
+  margin-top: 0.4rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.layers .lines {
+  inset: 2rem 0 auto;
+  height: var(--height);
+}
+
+.layers .lines--tall {
+  display: none;
+}
+
+.shifts {
+  border-bottom: 1px solid var(--a-rule-strong);
+}
+
+.shifts,
+.costs,
+.way__head,
+.load,
+.excerpt,
+.inside table {
+  margin-top: 2.1rem;
+}
+
+.shifts li {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) repeat(2, minmax(0, 4fr));
+  gap: 0.75rem 2.5rem;
+  padding-block: 1.6rem;
+  border-top: 1px solid var(--a-rule-strong);
+}
+
+.shifts li > div {
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  gap: 0.6rem;
+}
+
+.costs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.25rem 4rem;
+}
+
+.costs li {
+  display: grid;
+  grid-template-columns: 11em minmax(0, 1fr) 4.5em;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 0.6rem;
+  border-top: 1px solid var(--a-rule);
+}
+
+.costs ol li {
+  grid-template-columns: 6em minmax(0, 1fr) 7.5em;
+}
+
+.costs h3 {
+  margin-bottom: 0.8rem;
+}
+
+.costs .count {
+  text-align: end;
+}
+
+.costs .count > span {
+  display: block;
+}
+
+.way li {
+  display: grid;
+  grid-template-columns: calc(4 * var(--lane)) minmax(0, 1fr) var(--found);
+  column-gap: 2.25rem;
+}
+
+.way__head {
+  display: grid;
+  grid-template-columns: repeat(4, var(--lane));
+  color: var(--a-muted);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+.way {
+  margin-top: 0.6rem;
+  border-bottom: 1px solid var(--a-rule-strong);
+}
+
+.way li {
+  border-top: 1px solid var(--a-rule);
+}
+
+.way__lanes {
+  position: relative;
+}
+
+.way__lanes svg {
+  position: absolute;
+  inset: -1px 0 0;
+  width: 100%;
+  height: calc(100% + 1px);
+  overflow: visible;
+}
+
+.way__lanes path {
+  stroke-width: 2.5;
+}
+
+.way__stop {
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  margin: -9px;
+  border: 3px solid var(--room);
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.way__stop--me {
+  background: var(--room);
+}
+
+.way__stop--script {
+  border-color: var(--ink);
+  border-radius: 0;
+  background: var(--ink);
+}
+
+.way__step {
+  padding-block: 1rem;
+  line-height: 1.5;
+}
+
+.way__found {
+  align-self: center;
+}
+
+.way__found .bar {
+  background: none;
+}
+
+.load {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 16fr);
+  height: 56px;
+}
+
+.load i {
+  background: var(--room);
+}
+
+.load__names {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+}
+
+.load__names p + p {
+  text-align: right;
+}
+
+.load__names strong,
+.excerpt strong {
+  display: block;
+}
+
+.excerpt {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.25rem 3.5rem;
+  align-items: start;
+}
+
+.inside pre {
+  padding: 1.4rem 1.5rem;
+  overflow-x: auto;
+  background: var(--obsidian);
+  color: var(--obsidian-muted);
+  line-height: 1.65;
+}
+
+.inside pre:focus-visible {
+  outline: 2px solid var(--room-text);
+  outline-offset: 2px;
+}
+
+.inside mark {
+  border-bottom: 2px solid #f65d65;
+  background: none;
+  color: var(--obsidian-ink);
+}
+
+.excerpt__notes li {
+  padding-block: 0.85rem;
+  border-top: 1px solid var(--a-rule);
+}
+
+.inside table {
+  width: 100%;
+  border-collapse: collapse;
+  line-height: 1.45;
+}
+
+.inside :is(td, th) {
+  padding: 0.7rem 1.5rem 0.7rem 0;
+  border-top: 1px solid var(--a-rule);
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+}
+
+.inside tbody th {
+  color: var(--a-text);
+  font-weight: 500;
+}
+
+.inside thead :is(td, th) {
+  padding-block: 0.25rem;
+  border: 0;
+  color: var(--a-muted);
+  font-size: 0.8125rem;
+}
+
+.skills [scope="rowgroup"] {
+  padding-top: 1.75rem;
+  border: 0;
+  font-size: 1.1875rem;
+}
+
+.inside .skills :is(td, th):nth-child(3) {
+  padding-right: 0;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.places tbody th {
+  white-space: nowrap;
+}
+
+.places__name {
+  display: none;
+}
+
+.gate {
+  --a-text: var(--obsidian-ink);
+  --a-text-2: var(--obsidian-muted);
+  --a-muted: var(--obsidian-muted);
+  --a-rule: var(--obsidian-rule);
+  --a-rule-strong: var(--obsidian-muted);
+  background: var(--obsidian);
+  color: var(--a-text-2);
+}
+
+.gate pre {
+  background: var(--obsidian-2);
+}
+
+.gate__asks li {
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--a-rule);
+}
+
+.gate__asks span {
+  font-size: 0.875rem;
+}
+
+.inside .inside__onward {
+  padding-block: 1.6rem 3.5rem;
+  border-top: 1px solid var(--a-rule-strong);
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 1023px) {
+  .inside {
+    --lane: 56px;
+    --found: 140px;
+  }
+
+  .inside pre {
+    padding: 1.1rem 1rem;
+    font-size: 0.71875rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .layers__ends {
+    display: none;
+  }
+
+  .layers ol {
+    display: block;
+  }
+
+  .layers li {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 1.1rem;
+  }
+
+  .layers .hatch {
+    height: 100%;
+    min-height: 150px;
+    border-right: 1.5px solid var(--ink);
+    border-bottom: 0;
+  }
+
+  .layers li:last-child .hatch {
+    border-bottom: 1.5px solid var(--ink);
+  }
+
+  .layers li > div {
+    padding: 0.85rem 0 1.25rem;
+  }
+
+  .layers .lines--wide {
+    display: none;
+  }
+
+  .layers .lines--tall {
+    display: block;
+    inset: 0 auto auto 0;
+    width: 96px;
+    height: 100%;
+  }
+
+  .shifts li {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem 1.4rem;
+  }
+
+  .shifts h3 {
+    grid-column: 1 / -1;
+  }
+
+  .shifts li > div > p:first-child {
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .way__head {
+    display: none;
+  }
+
+  .way {
+    margin-top: 2.1rem;
+  }
+
+  .way li {
+    grid-template-columns: 88px minmax(0, 1fr);
+    column-gap: 1.1rem;
+  }
+
+  .way__lanes {
+    grid-row: 1 / 3;
+  }
+
+  .way__stop {
+    width: 16px;
+    height: 16px;
+    margin: -8px;
+  }
+
+  .way__found {
+    grid-column: 2;
+    padding-bottom: 1.1rem;
+  }
+
+  .costs,
+  .excerpt {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .inside thead {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
+  .inside tr {
+    display: block;
+    padding-block: 0.7rem;
+    border-top: 1px solid var(--a-rule);
+  }
+
+  .inside tbody :is(td, th) {
+    display: block;
+    padding: 0.1rem 0;
+    border: 0;
+  }
+
+  .places__name {
+    display: block;
+    margin-top: 0.4rem;
+    color: var(--a-muted);
+    font-size: 0.8125rem;
+  }
+
+  .skills tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .skills tr:has([scope="rowgroup"]) {
+    padding: 1.25rem 0 0.4rem;
+    border: 0;
+  }
+
+  .skills td:nth-child(2) {
+    grid-area: 2 / 1 / 3 / -1;
+    font-size: 0.9375rem;
+  }
+}
+
+.arch-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(25rem, 100%), 1fr));
+  gap: 3rem;
+}
+
+@media (max-width: 760px) {
+  .arch-history__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .arch {
+    padding-top: 2.5rem;
+    font-size: 1rem;
+  }
+
+  .arch-section {
+    margin-top: 4rem;
+  }
+
+  .arch-neighbours {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .arch-neighbour--next {
+    grid-column: auto;
+    text-align: left;
+  }
+
+  .choice {
+    padding: 1.75rem 0 2rem;
+  }
+
+  .choice__pair p {
+    line-height: 1.45;
+  }
+
+  .choice__pair img {
+    margin-bottom: 0.6rem;
+  }
+
+  .choice-rows a {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .choice-rows small {
+    grid-column: auto;
+  }
+}
+/* End architecture */
+
+/* Privacy pages */
+body.privacy-page {
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+
+.privacy-page main,
+.privacy-page .site-footer {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 3rem max(16px, env(safe-area-inset-right)) 3rem max(16px, env(safe-area-inset-left));
+}
+
+.privacy-page .site-footer {
+  width: min(calc(44rem - 2rem), 100% - 2 * max(16px, env(safe-area-inset-left)));
+  padding: 1.25rem 0 3rem;
+}
+
+.privacy-page h1 {
+  margin-bottom: 0.5rem;
+  color: var(--ink);
+  font-size: 2.125rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.updated {
+  margin-bottom: 2.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.privacy-page h2 {
+  margin: 2rem 0 0.75rem;
+  color: var(--ink);
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.privacy-page p,
+.privacy-page main li {
+  font-size: 1rem;
+}
+
+.privacy-page p {
+  margin-bottom: 0.75rem;
+}
+
+.privacy-page main a,
+.landing-contact a {
+  color: var(--ink);
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 0.2em;
+}
+
+.privacy-action {
+  min-height: 2.75rem;
+  margin: 0.15rem 0 0.4rem;
+  padding: 0 1rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  font: 600 0.875rem/1 var(--sans);
+  user-select: none;
+  -webkit-user-select: none;
+  transition: border-color 0.15s, transform 0.1s ease-out;
+}
+
+.privacy-action:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .privacy-action:hover {
+    border-color: var(--muted);
+  }
+}
+
+.privacy-page main ul {
+  list-style: none;
+}
+
+.privacy-page main li {
+  position: relative;
+  margin-bottom: 0.5rem;
+  padding-left: 1rem;
+}
+
+.privacy-page main li::before {
+  content: "-";
+  position: absolute;
+  left: 0;
+  color: var(--muted);
+}
+
+.privacy-page code {
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  background: var(--sunken);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.85em;
+}
+
+.privacy-page strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --row-gap: 1rem;
+    --row-arrow: 1.5rem;
+  }
+
+  .project-title {
+    font-size: 1.1875rem;
+  }
+
+  .project-desc {
+    font-size: 0.875rem;
+  }
+
+}
+
+@media (max-width: 520px) {
+  .privacy-page main {
+    padding-top: 2.5rem;
+  }
+}
+
+/* /ha/: the page's title over the Home Assistant demo, which runs in a window that fills the
+   rest of the screen (ADR-001 point 5). */
+body.ha-frame {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+body.ha-frame main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 32px max(40px, env(safe-area-inset-right)) 40px max(40px, env(safe-area-inset-left));
+}
+
+body.ha-frame h1 {
+  margin: 0 0 24px;
+}
+
+.ha-frame__window {
+  flex: 1;
+  display: block;
+  width: 100%;
+  min-height: 480px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+/* The demo's menu lies at the window's bottom, where the consent pill would cover it. */
+body.ha-frame .khe-analytics-consent {
+  bottom: 8.5rem;
+}
+
+@media (max-width: 1100px) {
+  body.ha-frame main {
+    padding: 24px max(24px, env(safe-area-inset-right)) 24px max(24px, env(safe-area-inset-left));
+  }
+
+  body.ha-frame .khe-analytics-consent {
+    bottom: 7.5rem;
+  }
+}
+
+@media (max-width: 736px) {
+  body.ha-frame main {
+    padding: 0;
+  }
+
+  body.ha-frame h1 {
+    display: none;
+  }
+
+  .ha-frame__window {
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  body.ha-frame .khe-analytics-consent {
+    bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+}

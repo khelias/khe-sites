@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="et" data-room="home">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Agentidega arendus | KHE</title>
+  <meta name="description" content="Kuidas AI-agendid KHE koodi teevad ülesandest avaliku muudatuseni: kes mida teeb, mida kontrollid kinni püüavad, kus agendid töötavad ja kus on nõrgad kohad.">
+  <link rel="canonical" href="https://khe.ee/agents/">
+  <link rel="alternate" hreflang="et" href="https://khe.ee/agents/">
+  <link rel="alternate" hreflang="en" href="https://khe.ee/en/agents/">
+  <link rel="alternate" hreflang="x-default" href="https://khe.ee/agents/">
+  <script>try{const q=new URLSearchParams(location.search);const l=[q.get('lang'),q.get('locale'),localStorage.getItem('app_locale')].find((v)=>v==='et'||v==='en');const a=l&&l!==document.documentElement.lang&&document.querySelector('link[rel="alternate"][hreflang="'+l+'"]');if(a){q.delete('locale');q.set('lang',l);location.replace(new URL(a.getAttribute('href'),location.href).pathname+'?'+q+location.hash)}}catch(e){}</script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KHE">
+  <meta property="og:url" content="https://khe.ee/agents/">
+  <meta property="og:locale" content="et_EE">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Agentidega arendus | KHE">
+  <meta property="og:description" content="Kuidas AI-agendid KHE koodi teevad ülesandest avaliku muudatuseni: kes mida teeb, mida kontrollid kinni püüavad, kus agendid töötavad ja kus on nõrgad kohad.">
+  <meta property="og:image" content="https://khe.ee/share/agents.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Agentidega arendus | KHE">
+  <meta name="twitter:description" content="Kuidas AI-agendid KHE koodi teevad ülesandest avaliku muudatuseni: kes mida teeb, mida kontrollid kinni püüavad, kus agendid töötavad ja kus on nõrgad kohad.">
+  <meta name="twitter:image" content="https://khe.ee/share/agents.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://khe.ee/agents/#webpage","url":"https://khe.ee/agents/","name":"Agentidega arendus | KHE","description":"Kuidas AI-agendid KHE koodi teevad ülesandest avaliku muudatuseni: kes mida teeb, mida kontrollid kinni püüavad, kus agendid töötavad ja kus on nõrgad kohad.","inLanguage":"et","isPartOf":{"@id":"https://khe.ee/#website"},"about":["Agentic software development","AI coding agents","Code review"]}</script>
+  <link rel="icon" href="/logo.svg?v=7569736b1a" type="image/svg+xml" sizes="any">
+  <meta name="theme-color" content="#f6f6f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c0e0f" media="(prefers-color-scheme: dark)">
+  <script>try{var t=localStorage.getItem('khe-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <link rel="preload" href="/assets/fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="/assets/site-locale.js?v=9a3fa5ab19">
+  <link rel="modulepreload" href="/assets/theme.js?v=e7b4c5a03a">
+  <link rel="preload" as="image" href="/agents/rooms/direction-wide-start.webp?v=2b71b01b77" media="(min-width: 720.02px) and (prefers-reduced-motion: no-preference)">
+  <link rel="preload" as="image" href="/agents/rooms/direction-tall-start.webp?v=76132b7132" media="(max-width: 720px) and (prefers-reduced-motion: no-preference)">
+  <link rel="stylesheet" href="/assets/site-header.css?v=1ed167b6eb">
+  <link rel="stylesheet" href="/assets/site.css?v=df4918de66">
+  <script defer src="/assets/analytics-consent.js?v=a636e01dbc" data-analytics-token="58734ed4ae1e4b4e8a8f8f7d50ff74f2" data-analytics-privacy-url="/privacy/"></script>
+</head>
+<body class="architecture-page" data-page="agents">
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-header__brand brand-mark" href="/?lang=et" aria-label="KHE avaleht" data-link="home" data-i18n-aria="headerHomeLanding">
+      <svg class="site-header__mark" viewBox="0 0 160 160" aria-hidden="true" focusable="false"><path class="site-header__mark-left" d="M80 149.5A3.5 3.5 0 0 1 78.25 149.03L21.05 116.03A3.5 3.5 0 0 1 19.3 113L19.3 47A3.5 3.5 0 0 1 19.77 45.25L140.23 45.25Z"></path><path class="site-header__mark-right" d="M80 80L140.23 45.25A3.5 3.5 0 0 1 140.7 47L140.7 113A3.5 3.5 0 0 1 138.95 116.03L81.75 149.03A3.5 3.5 0 0 1 80 149.5Z"></path><path class="site-header__mark-top" d="M80 80L19.77 45.25A3.5 3.5 0 0 1 21.05 43.97L78.25 10.97A3.5 3.5 0 0 1 81.75 10.97L138.95 43.97A3.5 3.5 0 0 1 140.23 45.25Z"></path><path class="site-header__mark-letter" d="M.3 .24V.76M.7 .24L.33 .5L.7 .76" transform="matrix(57.16 -33 57.16 33 22.84 47)"></path><path class="site-header__mark-letter" d="M.3 .24V.76M.7 .24V.76M.3 .5H.7" transform="matrix(57.16 33 0 66 22.84 47)"></path><path class="site-header__mark-letter" d="M.32 .24V.76M.32 .24H.7M.32 .5H.62M.32 .76H.7" transform="matrix(57.16 -33 0 66 80 80)"></path></svg>
+      <span class="site-header__brand-text"><span>KHE</span><span class="brand-mark__suffix">.ee</span></span>
+    </a>
+    <button class="site-header__rooms" type="button" popovertarget="khe-rooms" data-khe-room="agents" aria-label="Agendid, Toad"><svg class="site-header__rooms-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"></path></svg></button>
+    <nav class="site-header__rooms-menu" id="khe-rooms" popover="" aria-label="Toad">
+      <ul>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="house" href="https://khe.ee/ha/?lang=et" aria-label="Koduautomaatika, Maja juhtimine, demo"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="house" aria-hidden="true"></span></span><span class="site-header__room-name">Koduautomaatika</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="workshop" href="https://khe.ee/workshop/?lang=et" aria-label="Töökoda, Detailid, mida ise kavandame ja prindime"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="workshop" aria-hidden="true"></span></span><span class="site-header__room-name">Töökoda</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="stories" href="https://khe.ee/stories/?lang=et" aria-label="Unejänku, Unejutud, ette loetud"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="stories" aria-hidden="true"></span></span><span class="site-header__room-name">Unejänku</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="trips" href="https://khe.ee/trips/?lang=et" aria-label="Retk, Pere reisid, demo"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="trips" aria-hidden="true"></span></span><span class="site-header__room-name">Retk</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="study" href="https://games.khe.ee/study/?lang=et" aria-label="Nupukas, Õppemängud lastele"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="study" aria-hidden="true"></span></span><span class="site-header__room-name">Nupukas</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="adventure" href="https://games.khe.ee/adventure/?lang=et" aria-label="AI Seiklus, Seltskonnamäng"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="adventure" aria-hidden="true"></span></span><span class="site-header__room-name">AI Seiklus</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="server" href="https://khe.ee/architecture/?lang=et" aria-label="Koduserver, Kuidas see kõik töötab"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="server" aria-hidden="true"></span></span><span class="site-header__room-name">Koduserver</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="agents" href="https://khe.ee/agents/?lang=et" aria-label="Agendid, Kuidas seda kõike ehitatakse" aria-current="true"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="agents" aria-hidden="true"></span></span><span class="site-header__room-name">Agendid</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="home" href="https://khe.ee/?lang=et" aria-label="Avaleht, khe.ee"><span class="site-header__room-box" aria-hidden="true"></span><span class="site-header__room-name">Avaleht</span></a></li>
+      </ul>
+    </nav>
+    <a class="site-header__title" data-khe-room="agents" href="https://khe.ee/agents/?lang=et"><span class="site-header__logo" data-khe-logo="agents" aria-hidden="true"></span><span class="site-header__title-text">Agendid</span></a>
+    <div class="site-header__actions">
+      <button class="site-header__theme" type="button" aria-label="Tume teema" aria-pressed="false" data-i18n-aria="headerTheme">
+        <svg class="site-header__theme-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 2.75a7.25 7.25 0 1 0 0 14.5a7.25 7.25 0 1 0 0-14.5"></path><path d="M10 2.75A7.25 7.25 0 0 0 10 17.25Z"></path></svg>
+      </button>
+      <div class="language-switcher" role="group" aria-label="Keel" data-i18n-aria="headerLanguage">
+        <button type="button" data-lang-option="et" aria-pressed="true">ET</button>
+        <button type="button" data-lang-option="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="arch">
+  <h1 class="house-title" data-i18n="agentsHeadline">Mina otsustan, agendid ehitavad.</h1>
+
+  <ol class="house"><li class="room room--direction" id="direction">
+      <picture>
+        <source media="(max-width: 720px)" srcset="/agents/rooms/direction-tall.webp?v=c11eb3d78e" width="1170" height="1440">
+        <img class="room__still" src="/agents/rooms/direction-wide.webp?v=f49cef13e9" width="2160" height="924" alt="">
+      </picture>
+      <video class="room__film" muted playsinline aria-hidden="true" tabindex="-1" preload="none" data-wide="/agents/rooms/direction-wide.mp4?v=1249aabcda" data-wide-start="/agents/rooms/direction-wide-start.webp?v=2b71b01b77" data-tall="/agents/rooms/direction-tall.mp4?v=913623eb32" data-tall-start="/agents/rooms/direction-tall-start.webp?v=76132b7132"></video>
+      <div class="room__text">
+        <h2 data-i18n="roomDirectionTitle">Mina annan suuna</h2>
+        <p><span data-i18n="roomDirectionBody">Ütlen, mis peab muutuma ja miks.</span></p>
+      </div>
+    </li><li class="room room--plan" id="plan">
+      <picture>
+        <source media="(max-width: 720px)" srcset="/agents/rooms/plan-tall.webp?v=8bf5f42ad0" width="1170" height="1440">
+        <img class="room__still" src="/agents/rooms/plan-wide.webp?v=59e3ab8531" width="2160" height="924" alt="" loading="lazy">
+      </picture>
+      <video class="room__film" muted playsinline aria-hidden="true" tabindex="-1" preload="none" data-wide="/agents/rooms/plan-wide.mp4?v=422022402f" data-wide-start="/agents/rooms/plan-wide-start.webp?v=7760581ae6" data-tall="/agents/rooms/plan-tall.mp4?v=37b25564e0" data-tall-start="/agents/rooms/plan-tall-start.webp?v=93a13d86a0"></video>
+      <div class="room__text">
+        <h2 data-i18n="roomPlanTitle">Agent teeb plaani</h2>
+        <p><span data-i18n="roomPlanBody">Teine agent otsib sealt lünki, enne kui koodi kirjutatakse. Nii on plaanides parandatud</span> <span data-metric="planFixes">2279</span> <span data-i18n="roomPlanAfter">kohta. Siis kiidan plaani heaks või saadan tagasi.</span></p>
+      </div>
+    </li><li class="room room--build" id="build">
+      <picture>
+        <source media="(max-width: 720px)" srcset="/agents/rooms/build-tall.webp?v=ef050a37ba" width="1170" height="1440">
+        <img class="room__still" src="/agents/rooms/build-wide.webp?v=bfd114eb2f" width="2160" height="924" alt="" loading="lazy">
+      </picture>
+      <video class="room__film" muted playsinline aria-hidden="true" tabindex="-1" preload="none" data-wide="/agents/rooms/build-wide.mp4?v=652b74e807" data-wide-start="/agents/rooms/build-wide-start.webp?v=b7811cb0a1" data-tall="/agents/rooms/build-tall.mp4?v=29f05ff5ec" data-tall-start="/agents/rooms/build-tall-start.webp?v=c6eabc9448"></video>
+      <div class="room__text">
+        <h2 data-i18n="roomBuildTitle">Agendid ehitavad</h2>
+        <p><span data-i18n="roomBuildBody">Üks samm korraga, igal sammul oma kontroll.</span></p>
+      </div>
+    </li><li class="room room--check" id="check">
+      <picture>
+        <source media="(max-width: 720px)" srcset="/agents/rooms/check-tall.webp?v=0fe12c2099" width="1170" height="1440">
+        <img class="room__still" src="/agents/rooms/check-wide.webp?v=29bf51dc09" width="2160" height="924" alt="" loading="lazy">
+      </picture>
+      <video class="room__film" muted playsinline aria-hidden="true" tabindex="-1" preload="none" data-wide="/agents/rooms/check-wide.mp4?v=6d6b5d4389" data-wide-start="/agents/rooms/check-wide-start.webp?v=fef43cc95f" data-tall="/agents/rooms/check-tall.mp4?v=de6dcdb59c" data-tall-start="/agents/rooms/check-tall-start.webp?v=fc00c051aa"></video>
+      <div class="room__text">
+        <h2 data-i18n="roomCheckTitle">Vigane osa jääb sõelale</h2>
+        <p><span data-i18n="roomCheckBody">Eraldi agent võrdleb tulemust plaaniga, koodiülevaatus otsib vigu. Enne avaldamist on nii tehtud</span> <span data-metric="workFixes">1789</span> <span data-i18n="roomCheckAfter">parandust.</span></p>
+      </div>
+    </li><li class="room room--live" id="live">
+      <picture>
+        <source media="(max-width: 720px)" srcset="/agents/rooms/live-tall.webp?v=315ddbd4c8" width="1170" height="1440">
+        <img class="room__still" src="/agents/rooms/live-wide.webp?v=d12ecac7e5" width="2160" height="924" alt="" loading="lazy">
+      </picture>
+      <video class="room__film" muted playsinline aria-hidden="true" tabindex="-1" preload="none" data-wide="/agents/rooms/live-wide.mp4?v=146459dcb6" data-wide-start="/agents/rooms/live-wide-start.webp?v=373135d3c4" data-tall="/agents/rooms/live-tall.mp4?v=8e98f31651" data-tall-start="/agents/rooms/live-tall-start.webp?v=f97179949f"></video>
+      <div class="room__text">
+        <h2 data-i18n="roomLiveTitle">Muudatus on avalik</h2>
+        <p><span data-i18n="roomLiveNoneBefore">Avaldatud</span> <span data-metric="pushed">172</span> <span data-i18n="roomLiveNoneAfter">muudatusest ei ole ühtegi tagasi võetud.</span></p>
+      </div>
+    </li></ol>
+  <script>
+    // Inline, so a room's end never flashes before its film. The still is the page; a film lies over
+    // it once, when its room is reached, and any trouble uncovers the still. The landing's film has
+    // the same guards and patience.
+    (() => {
+      const PATIENCE = 4000; // ms without a moving picture
+      const FADE = 300; // ms, .room__film.is-over
+      const cameBack = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+      if (cameBack || navigator.connection?.saveData || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!('IntersectionObserver' in window)) return;
+
+      const narrow = matchMedia('(max-width: 720px)');
+      const shape = narrow.matches ? 'tall' : 'wide';
+      const rests = [];
+
+      for (const [index, room] of document.querySelectorAll('.room').entries()) {
+        const film = room.querySelector('.room__film');
+        const still = room.querySelector('.room__still');
+        let stall;
+        let playing = false;
+
+        const showStart = () => {
+          approaching.disconnect();
+          if (!film.poster) film.poster = film.dataset[`${shape}Start`];
+        };
+        const load = () => {
+          near.disconnect();
+          showStart();
+          if (film.src) return;
+          film.preload = 'auto';
+          film.src = film.dataset[shape];
+        };
+        const whenIn = (rootMargin, then) => new IntersectionObserver((entries) => entries.some((entry) => entry.isIntersecting) && then(), { rootMargin });
+        const approaching = whenIn('150% 0%', showStart);
+        const near = whenIn('25% 0%', load);
+        // Reached: most of the room shows, or on a low screen it fills most of the window. A jump
+        // down the page can get here before the observers above, so it loads the film too.
+        const reached = new IntersectionObserver((entries) => {
+          const { intersectionRect, boundingClientRect } = entries.at(-1);
+          if (playing || intersectionRect.height < 0.6 * Math.min(boundingClientRect.height, innerHeight)) return;
+          playing = true;
+          reached.disconnect();
+          load();
+          wait();
+          film.play().catch(rest);
+        }, { threshold: Array.from({ length: 21 }, (_, step) => step / 20) });
+
+        async function rest() {
+          if (!room.classList.contains('is-moving')) return;
+          clearTimeout(stall);
+          for (const observer of [approaching, near, reached]) observer.disconnect();
+          room.classList.replace('is-moving', 'is-still');
+          film.pause();
+          if (playing) {
+            still.loading = 'eager';
+            await still.decode().catch(() => {});
+          }
+          film.classList.add('is-over');
+          // Drops what is still downloading, once the fade is over: without a film its first picture would show.
+          setTimeout(() => {
+            film.removeAttribute('src');
+            film.load();
+          }, FADE);
+        }
+        function wait() {
+          clearTimeout(stall);
+          stall = setTimeout(rest, PATIENCE);
+        }
+
+        room.classList.add('is-moving');
+        if (index === 0) showStart();
+        film.addEventListener('waiting', () => playing && wait());
+        film.addEventListener('playing', () => clearTimeout(stall));
+        film.addEventListener('pause', rest); // its end, or the browser's own when the page is left
+        film.addEventListener('error', rest);
+        for (const observer of [approaching, near, reached]) observer.observe(room);
+        rests.push(rest);
+      }
+      narrow.addEventListener('change', () => rests.forEach((rest) => rest()));
+    })();
+  </script>
+  <p class="house-source"><span data-metric="plans">178</span> <span data-i18n="agentsPlans">plaani,</span> <span class="arch-period" data-metric="period"><span lang="et">22.10.–18.12.2026</span><span lang="en">22 Oct – 18 Dec 2026</span></span>. <span data-i18n="agentsSource">Allikas: plaanifailid ja GitHub.</span></p>
+
+  <svg class="hatches" width="0" height="0" aria-hidden="true" focusable="false"><defs><pattern id="hatch-1" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1.1"/><circle cx="17" cy="17" r="1.1"/></pattern><pattern id="hatch-2" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2"/><circle cx="8.5" cy="8.5" r="1.2"/></pattern><pattern id="hatch-3" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke-width="2"/></pattern><pattern id="hatch-4" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7M0 0H7" stroke-width="3.4"/></pattern></defs></svg>
+  <a class="strip" href="/agents/inside/?lang=et" data-link="inside">
+    <span class="strip__layers"><svg class="hatch" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#hatch-1)"/></svg><svg class="hatch" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#hatch-2)"/></svg><svg class="hatch" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#hatch-3)"/></svg><svg class="hatch" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#hatch-4)"/></svg><svg class="hatch" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="currentColor"/></svg><svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="lines__edge" d="M-1.5 50H101.5"/><path d="M-1.5 50H101.5M100.2 40L101.5 50L100.2 60"/></svg></span>
+    <strong data-i18n="insideStripTitle">Kuidas see on üles ehitatud</strong>
+    <span data-i18n="insideStripBody">Põhjalikum vaade: juhised, oskused ja kontrollid koos päris failidega.</span>
+  </a>
+
+  <div class="arch-section arch-pair">
+    <section id="where" aria-labelledby="where-title">
+      <h2 id="where-title" data-i18n="agentsRunTitle">Kus agendid töötavad</h2>
+      <p class="arch-prose" data-i18n-html="agentsRunSteered"><strong>Kui mina juhin:</strong> koduserveri virtuaalmasinas liivakastis, kust pääseb ainult lubatud teenuste juurde. Iga ssh- ja Home Assistanti käsk ootab kinnitust telefonis.</p>
+      <p class="arch-prose" data-i18n-html="agentsRunAway"><strong>Kui mind ei ole:</strong> GitHubi masinates. Agent saab seal ainult lugeda, muudatused kirjutavad eraldi skriptid.</p>
+    </section>
+    <section id="weak" aria-labelledby="weak-title">
+      <h2 id="weak-title" data-i18n="agentsWeakTitle">Nõrgad kohad</h2>
+      <p class="arch-prose" data-i18n-html="agentsWeak1"><strong>Sama mudel kontrollib iseennast.</strong> Eraldi agent annab värske pilgu, aga kuulub samasse mudeliperre.</p>
+      <p class="arch-prose" data-i18n-html="agentsWeak2"><strong>Liivakast ei ole kindlus.</strong> See kaitseb eksimuste, mitte ründaja eest.</p>
+      <p class="arch-prose"><span data-i18n-html="agentsWeak3"><strong>Inimene vaatab üle harva.</strong> Enne avaldamist vaatasin üle</span> <span data-metric="looked">36</span> <span data-i18n="agentsWeak3Of">plaani</span> <span data-metric="plans">178</span><span data-i18n="agentsWeak3After">-st.</span></p>
+    </section>
+  </div>
+
+  <p class="arch-prose arch-onward" data-i18n-html="agentsDecisions">Otsused: <a href="/architecture/decisions/023/">ADR-023</a> ja <a href="/architecture/decisions/027/">ADR-027</a> (inglise keeles).</p>
+</main>
+
+<footer class="site-footer">
+  <nav aria-label="Lehe lingid" data-i18n-aria="footerLinksLabel">
+    <a href="https://github.com/khelias"><svg class="site-footer__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"></path></svg>GitHub</a>
+    <span class="site-footer__divider" aria-hidden="true">·</span>
+    <a href="https://www.linkedin.com/in/kaido-henrik-elias/"><svg class="site-footer__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg>LinkedIn</a>
+    <span class="site-footer__divider" aria-hidden="true">·</span>
+    <a href="/privacy/?lang=et" data-link="privacy" data-i18n="privacyLink">Privaatsus</a>
+  </nav>
+  <div class="site-footer__lines">
+    <span class="site-footer__line" data-i18n="footer">Töötab koduserveris Eestis</span>
+  </div>
+</footer>
+
+<script type="module" src="/architecture/architecture.js?v=5fb1d1a122"></script>
+</body>
+</html>

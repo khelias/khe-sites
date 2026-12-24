@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="et" data-room="house" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Koduautomaatika demo | KHE</title>
+  <meta name="description" content="Väljamõeldud maja Home Assistanti töölaua koopias: 3D-vaade ja simuleeritud seadmed.">
+  <link rel="canonical" href="https://khe.ee/ha/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KHE">
+  <meta property="og:url" content="https://khe.ee/ha/">
+  <meta property="og:locale" content="et_EE">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Koduautomaatika demo | KHE">
+  <meta property="og:description" content="Väljamõeldud maja Home Assistanti töölaua koopias: 3D-vaade ja simuleeritud seadmed.">
+  <meta property="og:image" content="https://khe.ee/share/house.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Koduautomaatika demo | KHE">
+  <meta name="twitter:description" content="Väljamõeldud maja Home Assistanti töölaua koopias: 3D-vaade ja simuleeritud seadmed.">
+  <meta name="twitter:image" content="https://khe.ee/share/house.jpg">
+  <link rel="icon" href="/logo.svg?v=7569736b1a" type="image/svg+xml" sizes="any">
+  <meta name="theme-color" content="#0c0e0f">
+  <link rel="preload" href="/assets/fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site-header.css?v=1ed167b6eb">
+  <link rel="stylesheet" href="/assets/site.css?v=df4918de66">
+  <script defer src="/assets/analytics-consent.js?v=a636e01dbc" data-analytics-token="58734ed4ae1e4b4e8a8f8f7d50ff74f2" data-analytics-privacy-url="/privacy?lang=en"></script>
+</head>
+<body class="ha-frame">
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-header__brand brand-mark" href="/?lang=et" aria-label="KHE avaleht" data-link="home" data-i18n-aria="headerHomeLanding">
+      <svg class="site-header__mark" viewBox="0 0 160 160" aria-hidden="true" focusable="false"><path class="site-header__mark-left" d="M80 149.5A3.5 3.5 0 0 1 78.25 149.03L21.05 116.03A3.5 3.5 0 0 1 19.3 113L19.3 47A3.5 3.5 0 0 1 19.77 45.25L140.23 45.25Z"></path><path class="site-header__mark-right" d="M80 80L140.23 45.25A3.5 3.5 0 0 1 140.7 47L140.7 113A3.5 3.5 0 0 1 138.95 116.03L81.75 149.03A3.5 3.5 0 0 1 80 149.5Z"></path><path class="site-header__mark-top" d="M80 80L19.77 45.25A3.5 3.5 0 0 1 21.05 43.97L78.25 10.97A3.5 3.5 0 0 1 81.75 10.97L138.95 43.97A3.5 3.5 0 0 1 140.23 45.25Z"></path><path class="site-header__mark-letter" d="M.3 .24V.76M.7 .24L.33 .5L.7 .76" transform="matrix(57.16 -33 57.16 33 22.84 47)"></path><path class="site-header__mark-letter" d="M.3 .24V.76M.7 .24V.76M.3 .5H.7" transform="matrix(57.16 33 0 66 22.84 47)"></path><path class="site-header__mark-letter" d="M.32 .24V.76M.32 .24H.7M.32 .5H.62M.32 .76H.7" transform="matrix(57.16 -33 0 66 80 80)"></path></svg>
+      <span class="site-header__brand-text"><span>KHE</span><span class="brand-mark__suffix">.ee</span></span>
+    </a>
+    <button class="site-header__rooms" type="button" popovertarget="khe-rooms" data-khe-room="house" aria-label="Koduautomaatika, Toad"><svg class="site-header__rooms-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"></path></svg></button>
+    <nav class="site-header__rooms-menu" id="khe-rooms" popover="" aria-label="Toad">
+      <ul>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="house" href="https://khe.ee/ha/?lang=et" aria-label="Koduautomaatika, Maja juhtimine, demo" aria-current="true"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="house" aria-hidden="true"></span></span><span class="site-header__room-name">Koduautomaatika</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="workshop" href="https://khe.ee/workshop/?lang=et" aria-label="Töökoda, Detailid, mida ise kavandame ja prindime"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="workshop" aria-hidden="true"></span></span><span class="site-header__room-name">Töökoda</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="stories" href="https://khe.ee/stories/?lang=et" aria-label="Unejänku, Unejutud, ette loetud"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="stories" aria-hidden="true"></span></span><span class="site-header__room-name">Unejänku</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="trips" href="https://khe.ee/trips/?lang=et" aria-label="Retk, Pere reisid, demo"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="trips" aria-hidden="true"></span></span><span class="site-header__room-name">Retk</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="study" href="https://games.khe.ee/study/?lang=et" aria-label="Nupukas, Õppemängud lastele"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="study" aria-hidden="true"></span></span><span class="site-header__room-name">Nupukas</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="adventure" href="https://games.khe.ee/adventure/?lang=et" aria-label="AI Seiklus, Seltskonnamäng"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="adventure" aria-hidden="true"></span></span><span class="site-header__room-name">AI Seiklus</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="server" href="https://khe.ee/architecture/?lang=et" aria-label="Koduserver, Kuidas see kõik töötab"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="server" aria-hidden="true"></span></span><span class="site-header__room-name">Koduserver</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="agents" href="https://khe.ee/agents/?lang=et" aria-label="Agendid, Kuidas seda kõike ehitatakse"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="agents" aria-hidden="true"></span></span><span class="site-header__room-name">Agendid</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="home" href="https://khe.ee/?lang=et" aria-label="Avaleht, khe.ee"><span class="site-header__room-box" aria-hidden="true"></span><span class="site-header__room-name">Avaleht</span></a></li>
+      </ul>
+      <a class="site-header__demo-link" href="https://home.khe.ee/">Pere sisselogimine →</a>
+    </nav>
+    <a class="site-header__title" data-khe-room="house" href="https://khe.ee/ha/?lang=et"><span class="site-header__logo" data-khe-logo="house" aria-hidden="true"></span><span class="site-header__title-text">Koduautomaatika</span> <span class="site-header__demo-note" data-i18n="headerDemoNoteHouse">Väljamõeldud maja</span></a>
+    <div class="site-header__actions">
+      <div class="language-switcher" role="group" aria-label="Keel" data-i18n-aria="headerLanguage">
+        <button type="button" data-lang-option="et" aria-pressed="true">ET</button>
+        <button type="button" data-lang-option="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <h1 class="hero-title" data-i18n="heading">Kodu juhtpaneel</h1>
+  <iframe class="ha-frame__window" data-ha-demo data-i18n-title="windowTitle" title="Kodu juhtpaneel, töötav demo"></iframe>
+</main>
+
+<script type="module">
+  import { createLocaleController } from '/assets/site-locale.js?v=9a3fa5ab19';
+
+  const description = document.querySelector('meta[name="description"]');
+
+  const COPY = {
+    et: {
+      title: document.title,
+      description: description ? description.content : '',
+      heading: document.querySelector('h1').textContent,
+      windowTitle: document.querySelector('[data-ha-demo]').title,
+    },
+    en: {
+      title: 'Home · Home Assistant demo',
+      description: 'A made-up house on a Home Assistant dashboard: a 3D view and simulated devices.',
+      heading: 'The home dashboard',
+      windowTitle: 'The home dashboard, a working demo',
+    },
+  };
+
+  createLocaleController({ copy: COPY });
+
+  // The demo reads its language and theme from its own URL once, when it loads (khe-home-assistant
+  // ADR-003), and routes its views by hash: the window gets all three, and the view opened inside
+  // it goes back to the address bar, so a copied link opens the same view.
+  const loaded = document.documentElement.lang;
+  const frame = document.querySelector('[data-ha-demo]');
+  const query = new URLSearchParams({ lang: loaded });
+  if (new URLSearchParams(window.location.search).has('light')) query.set('light', '');
+  frame.addEventListener('load', () => {
+    const inner = frame.contentWindow;
+    const follow = () => history.replaceState(null, '', inner.location.hash || window.location.pathname + window.location.search);
+    inner.addEventListener('hashchange', follow);
+    follow();
+  });
+  window.addEventListener('hashchange', () => {
+    const inner = frame.contentWindow;
+    if (inner.location.hash !== window.location.hash) inner.location.replace(window.location.hash || '#');
+  });
+  frame.src = `demo/?${query}${window.location.hash}`;
+
+  document.querySelectorAll('[data-lang-option]').forEach((button) => {
+    button.addEventListener('click', () => {
+      if (button.getAttribute('data-lang-option') !== loaded) window.location.reload();
+    });
+  });
+</script>
+</body>
+</html>

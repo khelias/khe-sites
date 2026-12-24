@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-room="server">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ADR-001: Repo-per-product, not monorepo | KHE</title>
+  <meta name="description" content="Repo-per-product, not monorepo">
+  <link rel="canonical" href="https://khe.ee/architecture/decisions/001/">
+  <link rel="icon" href="/logo.svg?v=7569736b1a" type="image/svg+xml" sizes="any">
+  <meta name="theme-color" content="#f6f6f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c0e0f" media="(prefers-color-scheme: dark)">
+  <script>try{var t=localStorage.getItem('khe-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://khe.ee/architecture/decisions/001/">
+  <meta property="og:site_name" content="KHE">
+  <meta property="og:title" content="ADR-001: Repo-per-product, not monorepo | KHE">
+  <meta property="og:description" content="Repo-per-product, not monorepo">
+  <meta property="og:image" content="https://khe.ee/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ADR-001: Repo-per-product, not monorepo | KHE">
+  <meta name="twitter:description" content="Repo-per-product, not monorepo">
+  <meta name="twitter:image" content="https://khe.ee/og-image.png">
+  <link rel="preload" href="/assets/fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="/assets/site-locale.js?v=9a3fa5ab19">
+  <link rel="modulepreload" href="/assets/theme.js?v=e7b4c5a03a">
+  <link rel="stylesheet" href="/assets/site-header.css?v=1ed167b6eb">
+  <link rel="stylesheet" href="/assets/site.css?v=df4918de66">
+  <script defer src="/assets/analytics-consent.js?v=a636e01dbc" data-analytics-token="58734ed4ae1e4b4e8a8f8f7d50ff74f2" data-analytics-privacy-url="/en/privacy/"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://khe.ee/architecture/decisions/001/#article","url":"https://khe.ee/architecture/decisions/001/","headline":"ADR-001: Repo-per-product, not monorepo","datePublished":"2026-12-24","inLanguage":"en","isPartOf":{"@id":"https://khe.ee/#website"}}</script>
+</head>
+<body class="architecture-page" data-page="decision">
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-header__brand brand-mark" href="/en/?lang=en" aria-label="KHE home" data-link="home" data-i18n-aria="headerHomeLanding">
+      <svg class="site-header__mark" viewBox="0 0 160 160" aria-hidden="true" focusable="false"><path class="site-header__mark-left" d="M80 149.5A3.5 3.5 0 0 1 78.25 149.03L21.05 116.03A3.5 3.5 0 0 1 19.3 113L19.3 47A3.5 3.5 0 0 1 19.77 45.25L140.23 45.25Z"></path><path class="site-header__mark-right" d="M80 80L140.23 45.25A3.5 3.5 0 0 1 140.7 47L140.7 113A3.5 3.5 0 0 1 138.95 116.03L81.75 149.03A3.5 3.5 0 0 1 80 149.5Z"></path><path class="site-header__mark-top" d="M80 80L19.77 45.25A3.5 3.5 0 0 1 21.05 43.97L78.25 10.97A3.5 3.5 0 0 1 81.75 10.97L138.95 43.97A3.5 3.5 0 0 1 140.23 45.25Z"></path><path class="site-header__mark-letter" d="M.3 .24V.76M.7 .24L.33 .5L.7 .76" transform="matrix(57.16 -33 57.16 33 22.84 47)"></path><path class="site-header__mark-letter" d="M.3 .24V.76M.7 .24V.76M.3 .5H.7" transform="matrix(57.16 33 0 66 22.84 47)"></path><path class="site-header__mark-letter" d="M.32 .24V.76M.32 .24H.7M.32 .5H.62M.32 .76H.7" transform="matrix(57.16 -33 0 66 80 80)"></path></svg>
+      <span class="site-header__brand-text"><span>KHE</span><span class="brand-mark__suffix">.ee</span></span>
+    </a>
+    <button class="site-header__rooms" type="button" popovertarget="khe-rooms" data-khe-room="server" aria-label="Home server, Rooms"><svg class="site-header__rooms-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"></path></svg></button>
+    <nav class="site-header__rooms-menu" id="khe-rooms" popover="" aria-label="Rooms">
+      <ul>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="house" href="https://khe.ee/ha/?lang=en" aria-label="Home automation, Running the house, a demo"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="house" aria-hidden="true"></span></span><span class="site-header__room-name">Home automation</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="workshop" href="https://khe.ee/workshop/?lang=en" aria-label="Workshop, Parts we design and print"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="workshop" aria-hidden="true"></span></span><span class="site-header__room-name">Workshop</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="stories" href="https://khe.ee/stories/?lang=en" aria-label="Sleepy Bunny, Bedtime stories, read aloud"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="stories" aria-hidden="true"></span></span><span class="site-header__room-name">Sleepy Bunny</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="trips" href="https://khe.ee/trips/?lang=en" aria-label="Retk, Family trips, a demo"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="trips" aria-hidden="true"></span></span><span class="site-header__room-name">Retk</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="study" href="https://games.khe.ee/study/?lang=en" aria-label="Nupukas, Learning games for children"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="study" aria-hidden="true"></span></span><span class="site-header__room-name">Nupukas</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="adventure" href="https://games.khe.ee/adventure/?lang=en" aria-label="AI Adventure, A party game"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="adventure" aria-hidden="true"></span></span><span class="site-header__room-name">AI Adventure</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="server" href="https://khe.ee/architecture/?lang=en" aria-label="Home server, How all of this runs" aria-current="true"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="server" aria-hidden="true"></span></span><span class="site-header__room-name">Home server</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="agents" href="https://khe.ee/agents/?lang=en" aria-label="Agents, How all of this is built"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="agents" aria-hidden="true"></span></span><span class="site-header__room-name">Agents</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="home" href="https://khe.ee/?lang=en" aria-label="Front page, khe.ee"><span class="site-header__room-box" aria-hidden="true"></span><span class="site-header__room-name">Front page</span></a></li>
+      </ul>
+    </nav>
+    <a class="site-header__title" data-khe-room="server" href="https://khe.ee/architecture/?lang=en"><span class="site-header__logo" data-khe-logo="server" aria-hidden="true"></span><span class="site-header__title-text">Home server</span></a>
+    <div class="site-header__actions">
+      <button class="site-header__theme" type="button" aria-label="Dark theme" aria-pressed="false" data-i18n-aria="headerTheme">
+        <svg class="site-header__theme-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 2.75a7.25 7.25 0 1 0 0 14.5a7.25 7.25 0 1 0 0-14.5"></path><path d="M10 2.75A7.25 7.25 0 0 0 10 17.25Z"></path></svg>
+      </button>
+      <div class="language-switcher" role="group" aria-label="Language" data-i18n-aria="headerLanguage">
+        <button type="button" data-lang-option="et" aria-pressed="false">ET</button>
+        <button type="button" data-lang-option="en" aria-pressed="true">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="arch arch-decision">
+  <p class="arch-breadcrumb"><a href="/en/architecture/decisions/?lang=en" data-link="register">&larr; <span data-i18n="backToRegister">All the choices</span></a></p>
+  <h1><span class="choice__q"><span data-i18n="q001">All the code in one repository, or one for each app?</span></span> <span class="choice__a"><span data-i18n="a001">One for each.</span></span></h1>
+    <div class="choice__pair"><div><img src="/architecture/decisions/pairs/repos-a.webp?v=7a42a59180" width="1040" height="758" alt=""><p><strong data-i18n="whyLabel">Why</strong> <span data-i18n="why001">Changing one app does not touch the others, and each is updated at its own pace.</span></p><p><strong data-i18n="priceLabel">At what price</strong> <span data-i18n="price001">Every repository has to take in a shared change separately, such as a new page header.</span></p></div><div><img src="/architecture/decisions/pairs/repos-b.webp?v=b9841dd819" width="1040" height="758" alt=""><p><strong data-i18n="otherLabel">The other way</strong> <span data-i18n="other001">One big repository. Then the public and the private code would sit together.</span></p></div></div>
+  <div class="arch-decision__text">
+    <p class="arch-full" data-i18n="decisionFull">The decision in full</p><h2 class="arch-decision__title"><span lang="en">Repo-per-product, not monorepo</span></h2><p class="arch-facts">ADR-001, <span data-i18n="statusAccepted">Accepted</span>, <time datetime="2026-12-24">2026-12-24</time>, <a href="https://github.com/khelias/khe-architecture/blob/main/decisions/001-repo-per-product.md" data-i18n="sourceOnGithub">On GitHub</a></p>
+
+    <article class="arch-adr" lang="en">
+<h2 id="context">Context</h2>
+<p>The estate is the set of repos under <a href="https://github.com/khelias">github.com/khelias</a> and the homelab that runs them. Each product in it started as its own project, in its own repo, long before there was an estate to organise: <code>khe-ai-adventure</code> in August 2025, <code>khe-study</code> in January 2026, then <code>khe-homelab</code>, <code>khe-sites</code> and <code>khe-trips</code> in April 2026. When the estate got a cross-repo layer, <code>khe-meta</code>, the first question to settle was why six repos, not one. The answer affects every repo in the estate.</p>
+<p>The repos differ in ways a single repo could not hold without one of them giving way:</p>
+<ul><li><strong>Visibility.</strong> Some repos are private, the rest public. GitHub sets visibility per repo.</li><li><strong>Deploy target, CI and checks.</strong> Each product deploys on its own path (static files on the homelab, container images pinned in <code>khe-homelab</code>, Compose stacks), runs its own CI, and has its own local check that runs before every commit.</li><li><strong>History.</strong> Each started as its own project, with its own history worth keeping.</li><li><strong>Reference value.</strong> The public repos are meant to stand alone as reference projects: a reader should be able to clone one and see the whole of it.</li></ul>
+<h2 id="decision">Decision</h2>
+<p>One repo per product. A new product gets a new repo, with its own check, its own CI and deploy where it has something to deploy, and an entry in the estate's <a href="https://github.com/khelias/khe-workspace/blob/main/repos/repos.yaml">list of repos</a> in the workspace repo. Cross-repo concerns live in the cross-repo layer, now <code>khe-architecture</code> and <code>khe-meta</code> (<a href="/architecture/decisions/012/?lang=en" data-link="decision">ADR-012</a>); nothing is shared through a common source tree.</p>
+<p>A product publishes its own pages, also when they are a path of a site another repo owns: a change reaches the visitor from the product's own <code>main</code>, and a mistake in it holds back nothing else (amended 2026-12-24).</p>
+<p>A public product with static pages has no homelab runner: its CI commits the built pages to a branch and a ready-made container in the homelab fetches it every two minutes, so neither side can start work on the other. The committing job is one reusable workflow in <code>khe-homelab</code>, pinned by commit and moved by hand (amended 2026-12-25). <code>khe-home-assistant</code> needs its runner for the house's config and publishes its demo with it.</p>
+<p>A new repo, and each part of one, is public unless family data, a licence or a business keeps it private, and then only that part is private (amended 2026-12-24).</p>
+<p>Deliberate exceptions:</p>
+<ul><li><code>khe-sites</code> holds two sites, <code>khe.ee</code> and the <code>games.khe.ee</code> launcher, in one repo. They share a build and assets, and are deployed as two independent sites.</li><li>A product whose code is public and whose data is private has a repo for each, as the stories (<a href="/architecture/decisions/031/?lang=en" data-link="decision">ADR-031</a>) and the workshop (<a href="/architecture/decisions/056/?lang=en" data-link="decision">ADR-056</a>) do.</li><li><code>khe-meta</code> holds no product; it is the cross-repo layer.</li><li>The <a href="https://github.com/khelias/khe-workspace"><code>khe-workspace</code></a> repo gives an AI coding agent one root over all repos, with the repos cloned into it. It holds no product code: git, CI, deploys and visibility stay per repo.</li></ul>
+<h2 id="alternatives-considered">Alternatives considered</h2>
+<ul><li><strong>A homelab runner per public product.</strong> Faster by minutes, but installed by hand for each, and a stranger's pull request could reach for it.</li><li><strong>Static pages as images (<a href="/architecture/decisions/008/?lang=en" data-link="decision">ADR-008</a>).</strong> No runner, but a base image to patch, a scan, a GitHub App and a pin commit for every push.</li><li><strong>One monorepo.</strong> One visibility for private and public products, one CI for unrelated deploys, and public reference projects that could not be cloned on their own.</li></ul>
+<h2 id="consequences">Consequences</h2>
+<ul><li>Shared versions and shared code have no natural place, which is what <a href="/architecture/decisions/014/?lang=en" data-link="decision">ADR-014</a>, <a href="/architecture/decisions/053/?lang=en" data-link="decision">ADR-053</a> and <a href="/architecture/decisions/003/?lang=en" data-link="decision">ADR-003</a> settle.</li><li>Conventions are kept per repo: each product repo has its own <code>AGENTS.md</code>, CI and check, and branch rules are set per repo (<a href="/architecture/decisions/023/?lang=en" data-link="decision">ADR-023</a>).</li><li>Cross-repo work costs a commit and a push per repo, which the workspace makes cheaper but does not remove.</li><li>Revisit if two products start sharing enough code that keeping them apart costs more than visibility and standalone reference value are worth.</li></ul>
+    </article>
+    <section class="arch-linked"><h2 data-i18n="metaRelated">Related</h2><ul><li><a href="/architecture/decisions/012/?lang=en" data-link="decision"><span data-i18n="q012">Are these decisions public?</span></a></li><li><a href="/architecture/decisions/031/?lang=en" data-link="decision"><span data-i18n="q031">Where are the bedtime stories if the app's code is public?</span></a></li></ul></section>
+    <nav class="arch-neighbours" aria-label="Neighbouring decisions" data-i18n-aria="railNeighbours"><a class="arch-neighbour arch-neighbour--next" href="/architecture/decisions/003/?lang=en" data-link="decision"><span class="arch-neighbour__dir" data-i18n="railNext">Next</span><span class="arch-neighbour__title"><span data-i18n="q003">Do the apps share one AI service?</span></span></a></nav>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <nav aria-label="Page links" data-i18n-aria="footerLinksLabel">
+    <a href="https://github.com/khelias"><svg class="site-footer__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"></path></svg>GitHub</a>
+    <span class="site-footer__divider" aria-hidden="true">·</span>
+    <a href="https://www.linkedin.com/in/kaido-henrik-elias/"><svg class="site-footer__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg>LinkedIn</a>
+    <span class="site-footer__divider" aria-hidden="true">·</span>
+    <a href="/en/privacy/?lang=en" data-link="privacy" data-i18n="privacyLink">Privacy</a>
+  </nav>
+  <div class="site-footer__lines">
+    <span class="site-footer__line" data-i18n="footer">Runs on a home server in Estonia</span>
+  </div>
+</footer>
+
+<script type="module" src="/architecture/architecture.js?v=5fb1d1a122"></script>
+</body>
+</html>

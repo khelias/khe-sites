@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-room="server">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ADR-035: khe.ee and the workshop share one look, an app may draw its own, and a design check watches both | KHE</title>
+  <meta name="description" content="khe.ee and the workshop share one look, an app may draw its own, and a design check watches both">
+  <link rel="canonical" href="https://khe.ee/architecture/decisions/035/">
+  <link rel="icon" href="/logo.svg?v=7569736b1a" type="image/svg+xml" sizes="any">
+  <meta name="theme-color" content="#f6f6f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c0e0f" media="(prefers-color-scheme: dark)">
+  <script>try{var t=localStorage.getItem('khe-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://khe.ee/architecture/decisions/035/">
+  <meta property="og:site_name" content="KHE">
+  <meta property="og:title" content="ADR-035: khe.ee and the workshop share one look, an app may draw its own, and a design check watches both | KHE">
+  <meta property="og:description" content="khe.ee and the workshop share one look, an app may draw its own, and a design check watches both">
+  <meta property="og:image" content="https://khe.ee/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ADR-035: khe.ee and the workshop share one look, an app may draw its own, and a design check watches both | KHE">
+  <meta name="twitter:description" content="khe.ee and the workshop share one look, an app may draw its own, and a design check watches both">
+  <meta name="twitter:image" content="https://khe.ee/og-image.png">
+  <link rel="preload" href="/assets/fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="/assets/site-locale.js?v=9a3fa5ab19">
+  <link rel="modulepreload" href="/assets/theme.js?v=e7b4c5a03a">
+  <link rel="stylesheet" href="/assets/site-header.css?v=1ed167b6eb">
+  <link rel="stylesheet" href="/assets/site.css?v=df4918de66">
+  <script defer src="/assets/analytics-consent.js?v=a636e01dbc" data-analytics-token="58734ed4ae1e4b4e8a8f8f7d50ff74f2" data-analytics-privacy-url="/en/privacy/"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://khe.ee/architecture/decisions/035/#article","url":"https://khe.ee/architecture/decisions/035/","headline":"ADR-035: khe.ee and the workshop share one look, an app may draw its own, and a design check watches both","datePublished":"2026-12-23","inLanguage":"en","isPartOf":{"@id":"https://khe.ee/#website"}}</script>
+</head>
+<body class="architecture-page" data-page="decision">
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-header__brand brand-mark" href="/en/?lang=en" aria-label="KHE home" data-link="home" data-i18n-aria="headerHomeLanding">
+      <svg class="site-header__mark" viewBox="0 0 160 160" aria-hidden="true" focusable="false"><path class="site-header__mark-left" d="M80 149.5A3.5 3.5 0 0 1 78.25 149.03L21.05 116.03A3.5 3.5 0 0 1 19.3 113L19.3 47A3.5 3.5 0 0 1 19.77 45.25L140.23 45.25Z"></path><path class="site-header__mark-right" d="M80 80L140.23 45.25A3.5 3.5 0 0 1 140.7 47L140.7 113A3.5 3.5 0 0 1 138.95 116.03L81.75 149.03A3.5 3.5 0 0 1 80 149.5Z"></path><path class="site-header__mark-top" d="M80 80L19.77 45.25A3.5 3.5 0 0 1 21.05 43.97L78.25 10.97A3.5 3.5 0 0 1 81.75 10.97L138.95 43.97A3.5 3.5 0 0 1 140.23 45.25Z"></path><path class="site-header__mark-letter" d="M.3 .24V.76M.7 .24L.33 .5L.7 .76" transform="matrix(57.16 -33 57.16 33 22.84 47)"></path><path class="site-header__mark-letter" d="M.3 .24V.76M.7 .24V.76M.3 .5H.7" transform="matrix(57.16 33 0 66 22.84 47)"></path><path class="site-header__mark-letter" d="M.32 .24V.76M.32 .24H.7M.32 .5H.62M.32 .76H.7" transform="matrix(57.16 -33 0 66 80 80)"></path></svg>
+      <span class="site-header__brand-text"><span>KHE</span><span class="brand-mark__suffix">.ee</span></span>
+    </a>
+    <button class="site-header__rooms" type="button" popovertarget="khe-rooms" data-khe-room="server" aria-label="Home server, Rooms"><svg class="site-header__rooms-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"></path></svg></button>
+    <nav class="site-header__rooms-menu" id="khe-rooms" popover="" aria-label="Rooms">
+      <ul>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="house" href="https://khe.ee/ha/?lang=en" aria-label="Home automation, Running the house, a demo"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="house" aria-hidden="true"></span></span><span class="site-header__room-name">Home automation</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="workshop" href="https://khe.ee/workshop/?lang=en" aria-label="Workshop, Parts we design and print"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="workshop" aria-hidden="true"></span></span><span class="site-header__room-name">Workshop</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="stories" href="https://khe.ee/stories/?lang=en" aria-label="Sleepy Bunny, Bedtime stories, read aloud"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="stories" aria-hidden="true"></span></span><span class="site-header__room-name">Sleepy Bunny</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="trips" href="https://khe.ee/trips/?lang=en" aria-label="Retk, Family trips, a demo"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="trips" aria-hidden="true"></span></span><span class="site-header__room-name">Retk</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="study" href="https://games.khe.ee/study/?lang=en" aria-label="Nupukas, Learning games for children"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="study" aria-hidden="true"></span></span><span class="site-header__room-name">Nupukas</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="adventure" href="https://games.khe.ee/adventure/?lang=en" aria-label="AI Adventure, A party game"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="adventure" aria-hidden="true"></span></span><span class="site-header__room-name">AI Adventure</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="server" href="https://khe.ee/architecture/?lang=en" aria-label="Home server, How all of this runs" aria-current="true"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="server" aria-hidden="true"></span></span><span class="site-header__room-name">Home server</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="agents" href="https://khe.ee/agents/?lang=en" aria-label="Agents, How all of this is built"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="agents" aria-hidden="true"></span></span><span class="site-header__room-name">Agents</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="home" href="https://khe.ee/?lang=en" aria-label="Front page, khe.ee"><span class="site-header__room-box" aria-hidden="true"></span><span class="site-header__room-name">Front page</span></a></li>
+      </ul>
+    </nav>
+    <a class="site-header__title" data-khe-room="server" href="https://khe.ee/architecture/?lang=en"><span class="site-header__logo" data-khe-logo="server" aria-hidden="true"></span><span class="site-header__title-text">Home server</span></a>
+    <div class="site-header__actions">
+      <button class="site-header__theme" type="button" aria-label="Dark theme" aria-pressed="false" data-i18n-aria="headerTheme">
+        <svg class="site-header__theme-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 2.75a7.25 7.25 0 1 0 0 14.5a7.25 7.25 0 1 0 0-14.5"></path><path d="M10 2.75A7.25 7.25 0 0 0 10 17.25Z"></path></svg>
+      </button>
+      <div class="language-switcher" role="group" aria-label="Language" data-i18n-aria="headerLanguage">
+        <button type="button" data-lang-option="et" aria-pressed="false">ET</button>
+        <button type="button" data-lang-option="en" aria-pressed="true">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="arch arch-decision">
+  <p class="arch-breadcrumb"><a href="/en/architecture/decisions/?lang=en" data-link="register">&larr; <span data-i18n="backToRegister">All the choices</span></a></p>
+  <h1><span class="choice__q"><span data-i18n="q035">Do all the pages have to look the same?</span></span> <span class="choice__a"><span data-i18n="a035">No. The khe.ee pages and the workshop look alike. An app may have a look of its own.</span></span></h1>
+
+  <div class="arch-decision__text">
+    <p class="arch-full" data-i18n="decisionFull">The decision in full</p><h2 class="arch-decision__title"><span lang="en">khe.ee and the workshop share one look, an app may draw its own, and a design check watches both</span></h2><p class="arch-facts">ADR-035, <span data-i18n="statusAccepted">Accepted</span>, <time datetime="2026-12-23">2026-12-23</time>, <a href="https://github.com/khelias/khe-architecture/blob/main/decisions/035-family-shell-and-design-check-with-its-exceptions.md" data-i18n="sourceOnGithub">On GitHub</a></p>
+
+    <article class="arch-adr" lang="en">
+<h2 id="context">Context</h2>
+<p>The pages of khe.ee read as one family, but what stood behind them read as generated (gradients, shadows, large radii, default colours, emoji), and a rule in a document is skipped by the next agent, so it needs a check. At first the rule covered every app's shell too, with an exception per app. By December 2026 most apps had one, since a game, a bedtime story, a trip and a house each have a mood of their own, so the exception became the rule.</p>
+<h2 id="decision">Decision</h2>
+<ol start="1"><li><strong>The khe.ee pages, the games hub, the house demo's frame and the workshop follow the family whole:</strong> ground, type, surfaces, controls, dialogs, notifications, menus and lists. Each room has one accent, in the mark's <code>.ee</code>; the mark's block is Home red in every room. Canvases, maps and drawings keep their own look; state colour is meaning, not an accent.</li><li><strong>A page has a light and a dark theme following the system setting.</strong> An app may commit its content to one theme, which its header then takes, marked on <code>&lt;html data-theme&gt;</code>, and may offer an override.</li><li><strong><a href="https://github.com/khelias/khe-sites"><code>khe-sites</code></a> owns the family <code>DESIGN.md</code></strong>, the one source of the family values; other repos keep only their room in their own design docs and cite it.</li><li><strong>The header's and footer's values and the typeface are the shared package's defaults</strong> (<a href="/architecture/decisions/014/?lang=en" data-link="decision">ADR-014</a>), in both themes; a room sets its own accent. A check in <code>khe-sites</code> compares the package's colours with <code>DESIGN.md</code>.</li><li><strong>An app may draw its own look,</strong> its content only or its header and footer too, by its own repo's decision. Its <code>AGENTS.md</code> says how far that goes and what the check reads. What it does not claim, and a new app until it decides, follows the family. A page under point 1 that departs in one thing says so in its <code>AGENTS.md</code> too.</li><li><strong>Every KHE header reads the same:</strong> the mark to the khe.ee front page, the menu's chevron, the page's logo and name (no name on the privacy and 404 pages, the mark alone on the front page). The menu is the front page's boxes with each app's logo, and the front page itself; on a product page in its frame view only.</li><li><strong>The room list lives in <a href="https://github.com/khelias/khe-ui"><code>khe-ui</code></a> and is presentation</strong> (ADR-014 points 2 and 6): chrome, not app state.</li><li><strong><code>@khelias/ui</code> carries a design check of presentation rules,</strong> presentation under ADR-014 point 2. Every web app lints with it against a committed baseline that only shrinks; a line may opt out with a reason (<a href="https://github.com/khelias/khe-ui/blob/main/AGENTS.md">khe-ui <code>AGENTS.md</code></a>).</li><li><strong>Home Assistant's dashboard</strong> has its own look under point 5, glass and blur included; the house demo's frame around it follows point 1.</li><li><strong>Unejänku's content</strong> has its own look on both builds (<a href="/architecture/decisions/031/?lang=en" data-link="decision">ADR-031</a>), outside the check.</li><li><strong>An app that keeps the KHE header has two views.</strong> The header is the portfolio frame, always on khe.ee pages, the games hub and the demos' front pages. The app shows it for a visit from a frame page; otherwise, and always when installed, the product view: its own logo, title, language switcher, a theme toggle where it has one, and a khe.ee link in the footer, decided by the shared package before first paint. A game may hide it during play. A demo says what is made up in two or three words under its name, and its rooms menu ends in a link for the family (<a href="https://github.com/khelias/khe-ui/blob/main/docs/decisions/006-the-demo-line-links-the-real-site.md">khe-ui ADR-006</a>).</li><li><strong>Unejänku's family build</strong> also draws its own header and footer, in its night theme only. The public build keeps the family's over its sky and says what it holds under the list of stories, not under its name; both show the footer there only.</li><li><strong>The adventure game</strong> has its own look below the header.</li><li><strong>khe-makett's side business</strong> is outside the family: no header, no check.</li><li><strong>The trip atlas</strong> draws all of it, header included (khe-trips ADR-015 to 017), also on a plan share and the demo's trip pages. The demo's shelf and the look-back shares always show the KHE header.</li><li><strong>swipe.khe.ee is a tool:</strong> no header, family values, the check (khe-albums ADR-002).</li><li><strong>Nupukas, the study games,</strong> draws all of it, with no header and light only (<a href="https://github.com/khelias/khe-study/blob/main/docs/decisions/0009-nupukas-one-lit-shell.md">khe-study ADR-0009</a>).</li></ol>
+<h2 id="alternatives-considered">Alternatives considered</h2>
+<ul><li><strong>A stricter <code>DESIGN.md</code>, a gate script or Stylelint:</strong> agents skip documents, no CI runs a script, Stylelint adds dependencies, lacks emoji rules.</li><li><strong>One look for every app, with an exception for each that differs:</strong> most apps ended up excepted, and each new look was an edit here.</li><li><strong>Always hide the header on products, or a parameter on frame links:</strong> a visitor loses the way between rooms, or a copied link opens the frame.</li></ul>
+<h2 id="consequences">Consequences</h2>
+<ul><li>A new room, accent or check rule is a <code>khe-ui</code> release plus each app's bump, which may raise a baseline; it does not reach Unejänku's family build.</li><li>The check reads source, not rendering: a centred hero stays for review, as does <code>khe-home-assistant</code>, whose npm project builds only the 3D card.</li><li>An app with its own look can drift from the family; it still honours reduced motion and transparency. No referrer: the product view; no Popover API: the mark alone.</li><li>Revisit when a room needs its own menu links, the menu outgrows nine boxes, or two rooms need the same state colours (then shared tokens).</li></ul>
+    </article>
+    <section class="arch-linked"><h2 data-i18n="metaSupersedes">Supersedes</h2><ul><li><a href="/architecture/decisions/021/?lang=en" data-link="decision"><span lang="en">The family covers the application shell, and a design check in the shared package enforces it</span></a></li><li><a href="/architecture/decisions/025/?lang=en" data-link="decision"><span lang="en">The house dashboard keeps its own look</span></a></li><li><a href="/architecture/decisions/028/?lang=en" data-link="decision"><span lang="en">The stories room keeps its own look</span></a></li><li><a href="/architecture/decisions/030/?lang=en" data-link="decision"><span lang="en">The portfolio frame and the product view</span></a></li><li><a href="/architecture/decisions/032/?lang=en" data-link="decision"><span lang="en">Unejänku's family build draws its own header and footer</span></a></li></ul></section><section class="arch-linked"><h2 data-i18n="metaRelated">Related</h2><ul><li><a href="/architecture/decisions/014/?lang=en" data-link="decision"><span data-i18n="q014">What do the apps share?</span></a></li><li><a href="/architecture/decisions/031/?lang=en" data-link="decision"><span data-i18n="q031">Where are the bedtime stories if the app's code is public?</span></a></li></ul></section>
+    <nav class="arch-neighbours" aria-label="Neighbouring decisions" data-i18n-aria="railNeighbours"><a class="arch-neighbour" href="/architecture/decisions/031/?lang=en" data-link="decision"><span class="arch-neighbour__dir" data-i18n="railPrevious">Previous</span><span class="arch-neighbour__title"><span data-i18n="q031">Where are the bedtime stories if the app's code is public?</span></span></a><a class="arch-neighbour arch-neighbour--next" href="/architecture/decisions/037/?lang=en" data-link="decision"><span class="arch-neighbour__dir" data-i18n="railNext">Next</span><span class="arch-neighbour__title"><span data-i18n="q037">Can a child order a story?</span></span></a></nav>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <nav aria-label="Page links" data-i18n-aria="footerLinksLabel">
+    <a href="https://github.com/khelias"><svg class="site-footer__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"></path></svg>GitHub</a>
+    <span class="site-footer__divider" aria-hidden="true">·</span>
+    <a href="https://www.linkedin.com/in/kaido-henrik-elias/"><svg class="site-footer__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg>LinkedIn</a>
+    <span class="site-footer__divider" aria-hidden="true">·</span>
+    <a href="/en/privacy/?lang=en" data-link="privacy" data-i18n="privacyLink">Privacy</a>
+  </nav>
+  <div class="site-footer__lines">
+    <span class="site-footer__line" data-i18n="footer">Runs on a home server in Estonia</span>
+  </div>
+</footer>
+
+<script type="module" src="/architecture/architecture.js?v=5fb1d1a122"></script>
+</body>
+</html>

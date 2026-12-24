@@ -1,0 +1,127 @@
+// The KHE rooms the header's menu lists (estate ADR-035 points 6 and 7), in order: the boxes of
+// khe.ee's front page and the front page itself. Imports nothing and touches no DOM at load, so
+// khe-sites can serve dist/rooms.js as it is.
+export const ROOM_IDS = ['house', 'workshop', 'stories', 'trips', 'study', 'adventure', 'server', 'agents', 'home', 'games'];
+export const ROOMS = [
+    {
+        id: 'house',
+        name: { et: 'Koduautomaatika', en: 'Home automation' },
+        note: { et: 'Maja juhtimine, demo', en: 'Running the house, a demo' },
+        href: 'https://khe.ee/ha/',
+    },
+    {
+        id: 'workshop',
+        name: { et: 'Töökoda', en: 'Workshop' },
+        note: { et: 'Detailid, mida ise kavandame ja prindime', en: 'Parts we design and print' },
+        href: 'https://khe.ee/workshop/',
+    },
+    {
+        id: 'stories',
+        name: { et: 'Unejänku', en: 'Sleepy Bunny' },
+        note: { et: 'Unejutud, ette loetud', en: 'Bedtime stories, read aloud' },
+        href: 'https://khe.ee/stories/',
+    },
+    {
+        id: 'trips',
+        name: { et: 'Retk', en: 'Retk' },
+        note: { et: 'Pere reisid, demo', en: 'Family trips, a demo' },
+        href: 'https://khe.ee/trips/',
+    },
+    {
+        id: 'study',
+        name: { et: 'Nupukas', en: 'Nupukas' },
+        note: { et: 'Õppemängud lastele', en: 'Learning games for children' },
+        href: 'https://games.khe.ee/study/',
+    },
+    {
+        id: 'adventure',
+        name: { et: 'AI Seiklus', en: 'AI Adventure' },
+        note: { et: 'Seltskonnamäng', en: 'A party game' },
+        href: 'https://games.khe.ee/adventure/',
+    },
+    {
+        id: 'server',
+        name: { et: 'Koduserver', en: 'Home server' },
+        note: { et: 'Kuidas see kõik töötab', en: 'How all of this runs' },
+        href: 'https://khe.ee/architecture/',
+    },
+    {
+        id: 'agents',
+        name: { et: 'Agendid', en: 'Agents' },
+        note: { et: 'Kuidas seda kõike ehitatakse', en: 'How all of this is built' },
+        href: 'https://khe.ee/agents/',
+    },
+    { id: 'home', name: { et: 'Avaleht', en: 'Front page' }, note: { et: 'khe.ee', en: 'khe.ee' }, href: 'https://khe.ee/' },
+    {
+        id: 'games',
+        name: { et: 'Mängud', en: 'Games' },
+        note: { et: 'Õppemängud ja AI Seiklus', en: 'Learning games and AI Adventure' },
+        href: 'https://games.khe.ee/',
+    },
+];
+/** The menu's rooms. The games hub is left out: both its games have a box of their own. */
+export const MENU_ROOMS = ROOMS.filter((room) => room.id !== 'games');
+/** The list's accessible name, also the end of the button's, after the room name. */
+export const ROOMS_LABEL = { et: 'Toad', en: 'Rooms' };
+/** @internal A demo's link to the real site, at the end of its menu (docs/decisions/006). */
+export const FAMILY_LINK_LABEL = { et: 'Pere sisselogimine →', en: 'Family sign-in →' };
+/** @internal Shared with the renderers; not part of the contract. */
+export function checkedRoomLocale(locale) {
+    if (locale !== 'et' && locale !== 'en')
+        throw new TypeError(`rooms: unknown locale ${locale}`);
+    return locale;
+}
+/** @internal Shared with the renderers; not part of the contract. */
+export function roomById(id) {
+    const room = ROOMS.find((candidate) => candidate.id === id);
+    if (!room)
+        throw new TypeError(`rooms: unknown room ${id}`);
+    return room;
+}
+// Labels rather than visually hidden text: Chrome puts a space between the flex and grid
+// items of the button and the links, so hidden text would read "Games , Rooms".
+/** @internal The button's accessible name, e.g. "Games, Rooms". */
+export function roomsButtonName(room, locale) {
+    return `${room.name[locale]}, ${ROOMS_LABEL[locale]}`;
+}
+/** @internal A room link's accessible name, e.g. "Front page, khe.ee". */
+export function roomItemName(room, locale) {
+    return `${room.name[locale]}, ${room.note[locale]}`;
+}
+/** @internal `room.href` with `lang`, for a room and locale already checked. */
+export function hrefWithLang(room, locale) {
+    return `${room.href}?lang=${locale}`;
+}
+/** The room's public address with `?lang=<locale>`, which khe-sites, khe-trips and khe-study read. */
+export function roomHref(room, locale) {
+    return hrefWithLang(roomById(room), checkedRoomLocale(locale));
+}
+/**
+ * Rewrites a rendered rooms menu inside `root` to `locale`: the button's and the menu's
+ * labels, every room's name, label and href, and the header's own name where it is the
+ * room's (`data-khe-room` on the title). An href an app set itself stays
+ * (`data-khe-room-own`), and a demo's family link changes only its words. For a page that switches language without re-rendering the header.
+ */
+export function setRoomsLocale(root, locale) {
+    const lang = checkedRoomLocale(locale);
+    // Every room is looked up before anything is written, so an unknown one leaves the menu whole.
+    const found = (selector) => [...root.querySelectorAll(`${selector}[data-khe-room]`)].map((element) => ({ element, room: roomById(element.dataset.kheRoom ?? '') }));
+    const buttons = found('.site-header__rooms');
+    const items = found('.site-header__room');
+    const titles = found('.site-header__title');
+    for (const { element, room } of buttons)
+        element.setAttribute('aria-label', roomsButtonName(room, lang));
+    for (const menu of root.querySelectorAll('.site-header__rooms-menu'))
+        menu.setAttribute('aria-label', ROOMS_LABEL[lang]);
+    for (const { element, room } of items)
+        element.setAttribute('aria-label', roomItemName(room, lang));
+    for (const link of root.querySelectorAll('.site-header__demo-link'))
+        link.textContent = FAMILY_LINK_LABEL[lang];
+    for (const { element, room } of [...items, ...titles]) {
+        const name = element.querySelector('.site-header__room-name, .site-header__title-text');
+        if (name)
+            name.textContent = room.name[lang];
+        if (!element.hasAttribute('data-khe-room-own'))
+            element.setAttribute('href', hrefWithLang(room, lang));
+    }
+}

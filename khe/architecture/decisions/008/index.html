@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-room="server">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ADR-008: Container images are built in CI, published to GHCR and pinned in khe-homelab | KHE</title>
+  <meta name="description" content="Container images are built in CI, published to GHCR and pinned in khe-homelab">
+  <link rel="canonical" href="https://khe.ee/architecture/decisions/008/">
+  <link rel="icon" href="/logo.svg?v=7569736b1a" type="image/svg+xml" sizes="any">
+  <meta name="theme-color" content="#f6f6f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c0e0f" media="(prefers-color-scheme: dark)">
+  <script>try{var t=localStorage.getItem('khe-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://khe.ee/architecture/decisions/008/">
+  <meta property="og:site_name" content="KHE">
+  <meta property="og:title" content="ADR-008: Container images are built in CI, published to GHCR and pinned in khe-homelab | KHE">
+  <meta property="og:description" content="Container images are built in CI, published to GHCR and pinned in khe-homelab">
+  <meta property="og:image" content="https://khe.ee/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ADR-008: Container images are built in CI, published to GHCR and pinned in khe-homelab | KHE">
+  <meta name="twitter:description" content="Container images are built in CI, published to GHCR and pinned in khe-homelab">
+  <meta name="twitter:image" content="https://khe.ee/og-image.png">
+  <link rel="preload" href="/assets/fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="/assets/site-locale.js?v=9a3fa5ab19">
+  <link rel="modulepreload" href="/assets/theme.js?v=e7b4c5a03a">
+  <link rel="stylesheet" href="/assets/site-header.css?v=1ed167b6eb">
+  <link rel="stylesheet" href="/assets/site.css?v=df4918de66">
+  <script defer src="/assets/analytics-consent.js?v=a636e01dbc" data-analytics-token="58734ed4ae1e4b4e8a8f8f7d50ff74f2" data-analytics-privacy-url="/en/privacy/"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://khe.ee/architecture/decisions/008/#article","url":"https://khe.ee/architecture/decisions/008/","headline":"ADR-008: Container images are built in CI, published to GHCR and pinned in khe-homelab","datePublished":"2026-12-23","inLanguage":"en","isPartOf":{"@id":"https://khe.ee/#website"}}</script>
+</head>
+<body class="architecture-page" data-page="decision">
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-header__brand brand-mark" href="/en/?lang=en" aria-label="KHE home" data-link="home" data-i18n-aria="headerHomeLanding">
+      <svg class="site-header__mark" viewBox="0 0 160 160" aria-hidden="true" focusable="false"><path class="site-header__mark-left" d="M80 149.5A3.5 3.5 0 0 1 78.25 149.03L21.05 116.03A3.5 3.5 0 0 1 19.3 113L19.3 47A3.5 3.5 0 0 1 19.77 45.25L140.23 45.25Z"></path><path class="site-header__mark-right" d="M80 80L140.23 45.25A3.5 3.5 0 0 1 140.7 47L140.7 113A3.5 3.5 0 0 1 138.95 116.03L81.75 149.03A3.5 3.5 0 0 1 80 149.5Z"></path><path class="site-header__mark-top" d="M80 80L19.77 45.25A3.5 3.5 0 0 1 21.05 43.97L78.25 10.97A3.5 3.5 0 0 1 81.75 10.97L138.95 43.97A3.5 3.5 0 0 1 140.23 45.25Z"></path><path class="site-header__mark-letter" d="M.3 .24V.76M.7 .24L.33 .5L.7 .76" transform="matrix(57.16 -33 57.16 33 22.84 47)"></path><path class="site-header__mark-letter" d="M.3 .24V.76M.7 .24V.76M.3 .5H.7" transform="matrix(57.16 33 0 66 22.84 47)"></path><path class="site-header__mark-letter" d="M.32 .24V.76M.32 .24H.7M.32 .5H.62M.32 .76H.7" transform="matrix(57.16 -33 0 66 80 80)"></path></svg>
+      <span class="site-header__brand-text"><span>KHE</span><span class="brand-mark__suffix">.ee</span></span>
+    </a>
+    <button class="site-header__rooms" type="button" popovertarget="khe-rooms" data-khe-room="server" aria-label="Home server, Rooms"><svg class="site-header__rooms-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"></path></svg></button>
+    <nav class="site-header__rooms-menu" id="khe-rooms" popover="" aria-label="Rooms">
+      <ul>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="house" href="https://khe.ee/ha/?lang=en" aria-label="Home automation, Running the house, a demo"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="house" aria-hidden="true"></span></span><span class="site-header__room-name">Home automation</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="workshop" href="https://khe.ee/workshop/?lang=en" aria-label="Workshop, Parts we design and print"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="workshop" aria-hidden="true"></span></span><span class="site-header__room-name">Workshop</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="stories" href="https://khe.ee/stories/?lang=en" aria-label="Sleepy Bunny, Bedtime stories, read aloud"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="stories" aria-hidden="true"></span></span><span class="site-header__room-name">Sleepy Bunny</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="trips" href="https://khe.ee/trips/?lang=en" aria-label="Retk, Family trips, a demo"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="trips" aria-hidden="true"></span></span><span class="site-header__room-name">Retk</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="study" href="https://games.khe.ee/study/?lang=en" aria-label="Nupukas, Learning games for children"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="study" aria-hidden="true"></span></span><span class="site-header__room-name">Nupukas</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="adventure" href="https://games.khe.ee/adventure/?lang=en" aria-label="AI Adventure, A party game"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="adventure" aria-hidden="true"></span></span><span class="site-header__room-name">AI Adventure</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="server" href="https://khe.ee/architecture/?lang=en" aria-label="Home server, How all of this runs" aria-current="true"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="server" aria-hidden="true"></span></span><span class="site-header__room-name">Home server</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="agents" href="https://khe.ee/agents/?lang=en" aria-label="Agents, How all of this is built"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="agents" aria-hidden="true"></span></span><span class="site-header__room-name">Agents</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="home" href="https://khe.ee/?lang=en" aria-label="Front page, khe.ee"><span class="site-header__room-box" aria-hidden="true"></span><span class="site-header__room-name">Front page</span></a></li>
+      </ul>
+    </nav>
+    <a class="site-header__title" data-khe-room="server" href="https://khe.ee/architecture/?lang=en"><span class="site-header__logo" data-khe-logo="server" aria-hidden="true"></span><span class="site-header__title-text">Home server</span></a>
+    <div class="site-header__actions">
+      <button class="site-header__theme" type="button" aria-label="Dark theme" aria-pressed="false" data-i18n-aria="headerTheme">
+        <svg class="site-header__theme-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 2.75a7.25 7.25 0 1 0 0 14.5a7.25 7.25 0 1 0 0-14.5"></path><path d="M10 2.75A7.25 7.25 0 0 0 10 17.25Z"></path></svg>
+      </button>
+      <div class="language-switcher" role="group" aria-label="Language" data-i18n-aria="headerLanguage">
+        <button type="button" data-lang-option="et" aria-pressed="false">ET</button>
+        <button type="button" data-lang-option="en" aria-pressed="true">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="arch arch-decision">
+  <p class="arch-breadcrumb"><a href="/en/architecture/decisions/?lang=en" data-link="register">&larr; <span data-i18n="backToRegister">All the choices</span></a></p>
+  <h1><span class="choice__q"><span data-i18n="q008">Where are our own programs for the server put together?</span></span> <span class="choice__a"><span data-i18n="a008">On GitHub, not on the home server.</span></span></h1>
+    <div class="choice__pair"><div><img src="/architecture/decisions/pairs/build-a.webp?v=695aa99984" width="1040" height="758" alt=""><p><strong data-i18n="whyLabel">Why</strong> <span data-i18n="why008">Each version is checked first. If it still turns out wrong, one change brings the previous one back.</span></p><p><strong data-i18n="priceLabel">At what price</strong> <span data-i18n="price008">Each new version passes through two code repositories before it runs.</span></p></div><div><img src="/architecture/decisions/pairs/build-b.webp?v=a1e87f4475" width="1040" height="758" alt=""><p><strong data-i18n="otherLabel">The other way</strong> <span data-i18n="other008">Put them together on the server itself. That is how it began, but then there was no earlier version to go back to.</span></p></div></div>
+  <div class="arch-decision__text">
+    <p class="arch-full" data-i18n="decisionFull">The decision in full</p><h2 class="arch-decision__title"><span lang="en">Container images are built in CI, published to GHCR and pinned in khe-homelab</span></h2><p class="arch-facts">ADR-008, <span data-i18n="statusAccepted">Accepted</span>, <time datetime="2026-12-23">2026-12-23</time>, <a href="https://github.com/khelias/khe-architecture/blob/main/decisions/008-container-images.md" data-i18n="sourceOnGithub">On GitHub</a></p>
+
+    <article class="arch-adr" lang="en">
+<h2 id="context">Context</h2>
+<p>The estate's first images, the adventure game's AI proxy and frontend, were built on the homelab VM and tagged <code>latest</code>: no registry, version, rollback, SBOM or scan, and baked-in frontend configuration, so a rebuild on an empty VM could not start the game. More backends were coming (<a href="/architecture/decisions/004/?lang=en" data-link="decision">ADR-004</a>), to run on Compose in <code>khe-homelab</code> (<a href="/architecture/decisions/010/?lang=en" data-link="decision">ADR-010</a>).</p>
+<h2 id="decision">Decision</h2>
+<p>The job layout, tags, scan and ignore formats and the backend conventions are in khe-homelab's <a href="https://github.com/khelias/khe-homelab/blob/main/docs/operational-notes.md#image-pins">operational notes</a>.</p>
+<ol start="1"><li><strong>Images are built on GitHub-hosted runners</strong>, never on the VM. The image that runs is rebuilt from the same commit, lockfiles and pinned base images as the one that was scanned, plus the distribution's current fixes.</li><li><strong>Registry: GHCR, with public packages,</strong> so neither the VM nor a fresh recovery VM needs registry credentials.</li><li><strong>A moving <code>main</code> tag and a per-commit tag that never moves.</strong> Publish never overwrites a commit tag and never moves <code>main</code> backwards.</li><li><strong>Pins live in <code>khe-homelab</code> by digest.</strong> Homelab git says what runs, a rollback is a git change, and a rebuild knows what to pull.</li><li><strong>Scanning and publishing are separate jobs.</strong> The job that builds and scans every change can only read and is the required check. Only the publish job, after the checks on <code>main</code>, can write packages, mint a token or write attestations, and it uses no cache, which any step of a reading job can write. The scanner never runs in a job that can write.</li><li><strong>The scan gate is Grype</strong>, pinned by digest, failing on high or critical findings that have a fix. Trivy, the default candidate, had its release channels compromised twice in March 2026 (GHSA-69fq-xp46-6x23), and a scanner is where a supply-chain compromise pays off. Scanner updates are never automerged and wait out a release age.</li><li><strong>The only way past a finding that cannot be fixed yet is a dated ignore rule,</strong> which fails the scan once its date has passed.</li><li><strong>Runtime stages carry no language package manager,</strong> so the gate does not trip on tooling the app never runs.</li><li><strong>The app's CI writes the pin</strong> through an auto-merging pull request in <code>khe-homelab</code>, only while the registry's <code>main</code> still points at its own commit, so an old run cannot pin backwards. Renovate does not move them.</li><li><strong>The cross-repo credential is a GitHub App per source repo,</strong> installed on <code>khe-homelab</code> only, with write access to contents and pull requests and nothing else, its key usable only from <code>main</code>. One App per repo means a compromised repo cannot re-pin another app.</li><li><strong>Two checks in homelab's required validation, run from the base branch, make an App PR safe to automerge:</strong> the App may change nothing but its own image digests, and every pinned estate digest must be attested as built by its own repo's CI on <code>main</code> on a GitHub-hosted runner.</li><li><strong>Accepted residual risk.</strong> The App can merge, or fast-forward <code>main</code> to, a green commit someone else wrote, so a held-back update could go live early, though nothing unvalidated; a required pull request on <code>khe-homelab</code>'s <code>main</code> would close it.</li><li><strong>Rollback pins every image of the app to the same commit tag and digest,</strong> which the pin job leaves alone until the pins return to <code>main</code>.</li><li><strong>An image is the same in every environment.</strong> Configuration, secrets included, comes from the container's environment at start, so no secret is stored in a public image and rotating one needs no rebuild.</li><li><strong>One workflow file per repo until a public reusable workflow replaces the copies,</strong> which is due, since a second caller has arrived.</li><li><strong>An app whose images depend on each other ships them as one unit:</strong> built from one commit, published before any <code>main</code> tag moves, pinned in one commit, and refused by the attestation check if they are not.</li><li><strong>One exception: the trips reader</strong> (<a href="/architecture/decisions/054/?lang=en" data-link="decision">ADR-054</a>). A private repo's package can be neither public nor attested, so it runs on a stock image pinned by digest, its one bundled file written to the VM by the app's deploy. Points 1 to 5, 9 to 11 and 16 do not apply to it.</li></ol>
+<h2 id="alternatives-considered">Alternatives considered</h2>
+<ul><li><strong>Renovate moves the pins</strong>, with no cross-repo credential: its registry lookups lag by hours, and a lagging one could automerge a silent downgrade.</li></ul>
+<h2 id="consequences">Consequences</h2>
+<ul><li>A fresh VM pulls every estate image anonymously at its pinned digest.</li><li>The pin App deploys with no person in the loop, inside points 5, 6 and 11: an automated writer under <a href="/architecture/decisions/007/?lang=en" data-link="decision">ADR-007</a>.</li><li>A private repo's images would need a read token on the VM and could not be attested (point 11 needs that).</li><li>An app on images needs no self-hosted runner, which shrinks the fork-PR surface of <a href="/architecture/decisions/023/?lang=en" data-link="decision">ADR-023</a>.</li><li>Not decided here: Kubernetes (ADR-010), multi-arch, image retention.</li></ul>
+    </article>
+    <section class="arch-linked"><h2 data-i18n="metaRelated">Related</h2><ul><li><a href="/architecture/decisions/004/?lang=en" data-link="decision"><span data-i18n="q004">How do people sign in to our own apps?</span></a></li><li><a href="/architecture/decisions/007/?lang=en" data-link="decision"><span data-i18n="q007">What may automation change on its own?</span></a></li><li><a href="/architecture/decisions/010/?lang=en" data-link="decision"><span data-i18n="q010">One computer or several?</span></a></li><li><a href="/architecture/decisions/023/?lang=en" data-link="decision"><span data-i18n="q023">Who makes a change public?</span></a></li><li><a href="/architecture/decisions/054/?lang=en" data-link="decision"><span data-i18n="q054">Where are the family's trips edited?</span></a></li></ul></section>
+    <nav class="arch-neighbours" aria-label="Neighbouring decisions" data-i18n-aria="railNeighbours"><a class="arch-neighbour" href="/architecture/decisions/007/?lang=en" data-link="decision"><span class="arch-neighbour__dir" data-i18n="railPrevious">Previous</span><span class="arch-neighbour__title"><span data-i18n="q007">What may automation change on its own?</span></span></a><a class="arch-neighbour arch-neighbour--next" href="/architecture/decisions/010/?lang=en" data-link="decision"><span class="arch-neighbour__dir" data-i18n="railNext">Next</span><span class="arch-neighbour__title"><span data-i18n="q010">One computer or several?</span></span></a></nav>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <nav aria-label="Page links" data-i18n-aria="footerLinksLabel">
+    <a href="https://github.com/khelias"><svg class="site-footer__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"></path></svg>GitHub</a>
+    <span class="site-footer__divider" aria-hidden="true">·</span>
+    <a href="https://www.linkedin.com/in/kaido-henrik-elias/"><svg class="site-footer__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg>LinkedIn</a>
+    <span class="site-footer__divider" aria-hidden="true">·</span>
+    <a href="/en/privacy/?lang=en" data-link="privacy" data-i18n="privacyLink">Privacy</a>
+  </nav>
+  <div class="site-footer__lines">
+    <span class="site-footer__line" data-i18n="footer">Runs on a home server in Estonia</span>
+  </div>
+</footer>
+
+<script type="module" src="/architecture/architecture.js?v=5fb1d1a122"></script>
+</body>
+</html>

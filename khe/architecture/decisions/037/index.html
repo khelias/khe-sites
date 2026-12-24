@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-room="server">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ADR-037: The children's stories are made by an unattended job from a request the app sends | KHE</title>
+  <meta name="description" content="The children's stories are made by an unattended job from a request the app sends">
+  <link rel="canonical" href="https://khe.ee/architecture/decisions/037/">
+  <link rel="icon" href="/logo.svg?v=7569736b1a" type="image/svg+xml" sizes="any">
+  <meta name="theme-color" content="#f6f6f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c0e0f" media="(prefers-color-scheme: dark)">
+  <script>try{var t=localStorage.getItem('khe-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://khe.ee/architecture/decisions/037/">
+  <meta property="og:site_name" content="KHE">
+  <meta property="og:title" content="ADR-037: The children's stories are made by an unattended job from a request the app sends | KHE">
+  <meta property="og:description" content="The children's stories are made by an unattended job from a request the app sends">
+  <meta property="og:image" content="https://khe.ee/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ADR-037: The children's stories are made by an unattended job from a request the app sends | KHE">
+  <meta name="twitter:description" content="The children's stories are made by an unattended job from a request the app sends">
+  <meta name="twitter:image" content="https://khe.ee/og-image.png">
+  <link rel="preload" href="/assets/fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="/assets/site-locale.js?v=9a3fa5ab19">
+  <link rel="modulepreload" href="/assets/theme.js?v=e7b4c5a03a">
+  <link rel="stylesheet" href="/assets/site-header.css?v=1ed167b6eb">
+  <link rel="stylesheet" href="/assets/site.css?v=df4918de66">
+  <script defer src="/assets/analytics-consent.js?v=a636e01dbc" data-analytics-token="58734ed4ae1e4b4e8a8f8f7d50ff74f2" data-analytics-privacy-url="/en/privacy/"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://khe.ee/architecture/decisions/037/#article","url":"https://khe.ee/architecture/decisions/037/","headline":"ADR-037: The children's stories are made by an unattended job from a request the app sends","datePublished":"2026-11-21","inLanguage":"en","isPartOf":{"@id":"https://khe.ee/#website"}}</script>
+</head>
+<body class="architecture-page" data-page="decision">
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-header__brand brand-mark" href="/en/?lang=en" aria-label="KHE home" data-link="home" data-i18n-aria="headerHomeLanding">
+      <svg class="site-header__mark" viewBox="0 0 160 160" aria-hidden="true" focusable="false"><path class="site-header__mark-left" d="M80 149.5A3.5 3.5 0 0 1 78.25 149.03L21.05 116.03A3.5 3.5 0 0 1 19.3 113L19.3 47A3.5 3.5 0 0 1 19.77 45.25L140.23 45.25Z"></path><path class="site-header__mark-right" d="M80 80L140.23 45.25A3.5 3.5 0 0 1 140.7 47L140.7 113A3.5 3.5 0 0 1 138.95 116.03L81.75 149.03A3.5 3.5 0 0 1 80 149.5Z"></path><path class="site-header__mark-top" d="M80 80L19.77 45.25A3.5 3.5 0 0 1 21.05 43.97L78.25 10.97A3.5 3.5 0 0 1 81.75 10.97L138.95 43.97A3.5 3.5 0 0 1 140.23 45.25Z"></path><path class="site-header__mark-letter" d="M.3 .24V.76M.7 .24L.33 .5L.7 .76" transform="matrix(57.16 -33 57.16 33 22.84 47)"></path><path class="site-header__mark-letter" d="M.3 .24V.76M.7 .24V.76M.3 .5H.7" transform="matrix(57.16 33 0 66 22.84 47)"></path><path class="site-header__mark-letter" d="M.32 .24V.76M.32 .24H.7M.32 .5H.62M.32 .76H.7" transform="matrix(57.16 -33 0 66 80 80)"></path></svg>
+      <span class="site-header__brand-text"><span>KHE</span><span class="brand-mark__suffix">.ee</span></span>
+    </a>
+    <button class="site-header__rooms" type="button" popovertarget="khe-rooms" data-khe-room="server" aria-label="Home server, Rooms"><svg class="site-header__rooms-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"></path></svg></button>
+    <nav class="site-header__rooms-menu" id="khe-rooms" popover="" aria-label="Rooms">
+      <ul>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="house" href="https://khe.ee/ha/?lang=en" aria-label="Home automation, Running the house, a demo"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="house" aria-hidden="true"></span></span><span class="site-header__room-name">Home automation</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="workshop" href="https://khe.ee/workshop/?lang=en" aria-label="Workshop, Parts we design and print"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="workshop" aria-hidden="true"></span></span><span class="site-header__room-name">Workshop</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="stories" href="https://khe.ee/stories/?lang=en" aria-label="Sleepy Bunny, Bedtime stories, read aloud"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="stories" aria-hidden="true"></span></span><span class="site-header__room-name">Sleepy Bunny</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="trips" href="https://khe.ee/trips/?lang=en" aria-label="Retk, Family trips, a demo"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="trips" aria-hidden="true"></span></span><span class="site-header__room-name">Retk</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="study" href="https://games.khe.ee/study/?lang=en" aria-label="Nupukas, Learning games for children"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="study" aria-hidden="true"></span></span><span class="site-header__room-name">Nupukas</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="adventure" href="https://games.khe.ee/adventure/?lang=en" aria-label="AI Adventure, A party game"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="adventure" aria-hidden="true"></span></span><span class="site-header__room-name">AI Adventure</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="server" href="https://khe.ee/architecture/?lang=en" aria-label="Home server, How all of this runs" aria-current="true"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="server" aria-hidden="true"></span></span><span class="site-header__room-name">Home server</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="agents" href="https://khe.ee/agents/?lang=en" aria-label="Agents, How all of this is built"><span class="site-header__room-box" aria-hidden="true"><span class="site-header__logo" data-khe-logo="agents" aria-hidden="true"></span></span><span class="site-header__room-name">Agents</span></a></li>
+        <li class="site-header__rooms-item"><a class="site-header__room" data-khe-room="home" href="https://khe.ee/?lang=en" aria-label="Front page, khe.ee"><span class="site-header__room-box" aria-hidden="true"></span><span class="site-header__room-name">Front page</span></a></li>
+      </ul>
+    </nav>
+    <a class="site-header__title" data-khe-room="server" href="https://khe.ee/architecture/?lang=en"><span class="site-header__logo" data-khe-logo="server" aria-hidden="true"></span><span class="site-header__title-text">Home server</span></a>
+    <div class="site-header__actions">
+      <button class="site-header__theme" type="button" aria-label="Dark theme" aria-pressed="false" data-i18n-aria="headerTheme">
+        <svg class="site-header__theme-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 2.75a7.25 7.25 0 1 0 0 14.5a7.25 7.25 0 1 0 0-14.5"></path><path d="M10 2.75A7.25 7.25 0 0 0 10 17.25Z"></path></svg>
+      </button>
+      <div class="language-switcher" role="group" aria-label="Language" data-i18n-aria="headerLanguage">
+        <button type="button" data-lang-option="et" aria-pressed="false">ET</button>
+        <button type="button" data-lang-option="en" aria-pressed="true">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="arch arch-decision">
+  <p class="arch-breadcrumb"><a href="/en/architecture/decisions/?lang=en" data-link="register">&larr; <span data-i18n="backToRegister">All the choices</span></a></p>
+  <h1><span class="choice__q"><span data-i18n="q037">Can a child order a story?</span></span> <span class="choice__a"><span data-i18n="a037">Yes. A second AI model reads it first, not a parent.</span></span></h1>
+
+  <div class="arch-decision__text">
+    <p class="arch-full" data-i18n="decisionFull">The decision in full</p><h2 class="arch-decision__title"><span lang="en">The children's stories are made by an unattended job from a request the app sends</span></h2><p class="arch-facts">ADR-037, <span data-i18n="statusProposed">Proposed</span>, <time datetime="2026-11-21">2026-11-21</time>, <a href="https://github.com/khelias/khe-architecture/blob/main/decisions/037-childrens-stories-are-made-by-an-unattended-job.md" data-i18n="sourceOnGithub">On GitHub</a></p>
+
+    <article class="arch-adr" lang="en">
+<h2 id="context">Context</h2>
+<p>The children want to make their own bedtime stories in Unejänku, on their own phones, and hear them read in their dad's voice, as the family's stories are: either a child's own text, only tidied up, or a story a model writes from who, where and what kind she picks and the idea she says or types. Waiting is fine if it happens in the background and a notification says when the story is ready.</p>
+<p>What a story needs is in three places. The text is written by Claude on the subscription, not per call. The reader (ADR-031 point 14) takes minutes per story and needs the dad's voice clips, which live in the private content repo. The audio store and the family build's deploy sit in the homelab, which a GitHub-hosted runner cannot reach; the content repo's deploy job on the homelab runner is the only bridge. A story appears in the app only after a deploy, because the catalog is bundled at build time. ADR-027 points 4-6 already describe an unattended job on the subscription.</p>
+<h2 id="decision">Decision</h2>
+<ol start="1"><li><strong>A paired phone sends a request to a small service in the homelab.</strong> The service queues it and dispatches one run of a content-repo workflow at a time, from a request's text to its reading.</li><li><strong>The run follows ADR-027 points 4-6.</strong> A model job with a read-only token writes the story file. Jobs without a model take only that file, review it with a second model, draw its picture and read it on the GitHub-hosted runner; a homelab-runner job puts the audio in the store. Model-free jobs commit twice to the content repo's <code>main</code>, each deployed to the family build: the text right after the review, then the reading and the picture, only while the story on <code>main</code> is still the run's text. The service reads the deployed catalog and tells the child once for the text and once for the reading; a reading that does not come leaves the text on the shelf and tells nobody. The states and timings are in the content repo's <code>AGENTS.md</code> &quot;Deploy&quot;.</li><li><strong>No parent approves a story before the children hear it.</strong> The second model's review, the content repo's own checks and the personal-data scan gate the text; the reader's Whisper check gates only the reading. A story is withdrawn by deleting its file. A child's story reaches the public build only as any story does, by being marked published.</li><li><strong>It is a content writer, not the builder of ADR-027 point 7.</strong> It pushes story files, never code, so ADR-023 stands for it and this ADR is its envelope in the writer register (ADR-007).</li><li><strong>ADR-004 points 2, 5 and 6 do not apply.</strong> Those cover app data behind an API. These stories are git content with git's history, and the child's request is the acceptance. The service's queue, paired devices and push subscriptions hold no story, and losing them means pairing and asking for notifications again.</li><li><strong>A child's story may have a raster picture</strong>, as every story may (ADR-031 point 10); point 13's checks apply, with raster rules beside the SVG ones, and it is still drawn as an image.</li><li><strong>The reader also runs on Linux x86 CPU</strong>, extending ADR-031 point 14. The macOS reading of existing stories does not change.</li></ol>
+<h2 id="alternatives-considered">Alternatives considered</h2>
+<ul><li><strong>A live API with keys, as the adventure game's proxy does:</strong> billed per call, and the reading takes minutes anyway, so nothing is gained by answering live.</li><li><strong>Reading on docker-vm:</strong> faster, but the load lands on the house's services and a model-adjacent job runs in the homelab, which ADR-027 keeps out.</li><li><strong>A parent approving each story first:</strong> the child waits for a parent, which is the waiting she did not want.</li></ul>
+<h2 id="consequences">Consequences</h2>
+<ul><li>The reading is the job's cost: about half an hour of the private repos' free Actions minutes per story, so the service caps the children's stories a month.</li><li>A bad story is on the children's shelf until we delete it; the review and the checks are the only gate before it.</li><li>The subscription token and the Gemini key are repository secrets, not the environment limited to <code>main</code> that ADR-027 point 5 names: GitHub Free has no environment secrets in a private repository. Only a workflow someone with write access pushes can read them, which is us alone, and every job of the chain runs from <code>main</code> only.</li><li>The homelab gains a small backend whose state is disposable, with its own image built in CI and pinned by digest (ADR-008).</li></ul>
+    </article>
+    <section class="arch-linked"><h2 data-i18n="metaRelated">Related</h2><ul><li><a href="/architecture/decisions/004/?lang=en" data-link="decision"><span data-i18n="q004">How do people sign in to our own apps?</span></a></li><li><a href="/architecture/decisions/027/?lang=en" data-link="decision"><span data-i18n="q027">Where does an agent work when it starts by itself?</span></a></li><li><a href="/architecture/decisions/031/?lang=en" data-link="decision"><span data-i18n="q031">Where are the bedtime stories if the app's code is public?</span></a></li><li><a href="/architecture/decisions/038/?lang=en" data-link="decision"><span data-i18n="q038">How does a child without an e-mail address get into an app?</span></a></li></ul></section>
+    <nav class="arch-neighbours" aria-label="Neighbouring decisions" data-i18n-aria="railNeighbours"><a class="arch-neighbour" href="/architecture/decisions/035/?lang=en" data-link="decision"><span class="arch-neighbour__dir" data-i18n="railPrevious">Previous</span><span class="arch-neighbour__title"><span data-i18n="q035">Do all the pages have to look the same?</span></span></a><a class="arch-neighbour arch-neighbour--next" href="/architecture/decisions/038/?lang=en" data-link="decision"><span class="arch-neighbour__dir" data-i18n="railNext">Next</span><span class="arch-neighbour__title"><span data-i18n="q038">How does a child without an e-mail address get into an app?</span></span></a></nav>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <nav aria-label="Page links" data-i18n-aria="footerLinksLabel">
+    <a href="https://github.com/khelias"><svg class="site-footer__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"></path></svg>GitHub</a>
+    <span class="site-footer__divider" aria-hidden="true">·</span>
+    <a href="https://www.linkedin.com/in/kaido-henrik-elias/"><svg class="site-footer__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg>LinkedIn</a>
+    <span class="site-footer__divider" aria-hidden="true">·</span>
+    <a href="/en/privacy/?lang=en" data-link="privacy" data-i18n="privacyLink">Privacy</a>
+  </nav>
+  <div class="site-footer__lines">
+    <span class="site-footer__line" data-i18n="footer">Runs on a home server in Estonia</span>
+  </div>
+</footer>
+
+<script type="module" src="/architecture/architecture.js?v=5fb1d1a122"></script>
+</body>
+</html>

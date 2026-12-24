@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://khe.ee/</loc>
+    <xhtml:link rel="alternate" hreflang="et" href="https://khe.ee/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://khe.ee/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://khe.ee/"/>
+  </url>
+  <url>
+    <loc>https://khe.ee/en/</loc>
+    <xhtml:link rel="alternate" hreflang="et" href="https://khe.ee/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://khe.ee/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://khe.ee/"/>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/</loc>
+    <xhtml:link rel="alternate" hreflang="et" href="https://khe.ee/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://khe.ee/en/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://khe.ee/architecture/"/>
+  </url>
+  <url>
+    <loc>https://khe.ee/en/architecture/</loc>
+    <xhtml:link rel="alternate" hreflang="et" href="https://khe.ee/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://khe.ee/en/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://khe.ee/architecture/"/>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/</loc>
+    <xhtml:link rel="alternate" hreflang="et" href="https://khe.ee/architecture/decisions/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://khe.ee/en/architecture/decisions/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://khe.ee/architecture/decisions/"/>
+  </url>
+  <url>
+    <loc>https://khe.ee/en/architecture/decisions/</loc>
+    <xhtml:link rel="alternate" hreflang="et" href="https://khe.ee/architecture/decisions/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://khe.ee/en/architecture/decisions/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://khe.ee/architecture/decisions/"/>
+  </url>
+  <url>
+    <loc>https://khe.ee/agents/</loc>
+    <xhtml:link rel="alternate" hreflang="et" href="https://khe.ee/agents/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://khe.ee/en/agents/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://khe.ee/agents/"/>
+  </url>
+  <url>
+    <loc>https://khe.ee/en/agents/</loc>
+    <xhtml:link rel="alternate" hreflang="et" href="https://khe.ee/agents/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://khe.ee/en/agents/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://khe.ee/agents/"/>
+  </url>
+  <url>
+    <loc>https://khe.ee/agents/inside/</loc>
+    <xhtml:link rel="alternate" hreflang="et" href="https://khe.ee/agents/inside/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://khe.ee/en/agents/inside/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://khe.ee/agents/inside/"/>
+  </url>
+  <url>
+    <loc>https://khe.ee/en/agents/inside/</loc>
+    <xhtml:link rel="alternate" hreflang="et" href="https://khe.ee/agents/inside/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://khe.ee/en/agents/inside/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://khe.ee/agents/inside/"/>
+  </url>
+  <url>
+    <loc>https://khe.ee/stories/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/001/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/002/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/003/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/004/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/005/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/006/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/007/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/008/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/009/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/010/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/011/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/012/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/013/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/014/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/015/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/016/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/017/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/018/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/019/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/020/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/021/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/022/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/023/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/024/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/025/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/026/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/027/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/028/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/029/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/030/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/031/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/032/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/033/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/034/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/035/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/036/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/037/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/038/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/039/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/040/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/041/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/043/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/044/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/045/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/046/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/047/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/048/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/049/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/050/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/051/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/052/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/053/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/054/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/055/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/architecture/decisions/056/</loc>
+  </url>
+  <url>
+    <loc>https://khe.ee/ha/</loc>
+  </url>
+</urlset>
