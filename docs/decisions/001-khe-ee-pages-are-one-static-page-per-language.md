@@ -40,8 +40,8 @@ Indexed addresses are hard to take back.
 5. **A room may keep its own language folders.** The workshop room (estate
    ADR-043) has `/workshop/` and `/workshop/en/`, built by its own repo: the
    same scheme inside the room, not `/en/workshop/`. `/ha/` is one page
-   translated in place: its demo, which khe-home-assistant builds and runs
-   in a window on it, reads its language from `?lang` once at load, so the
+   translated in place: its demo, which khe-home-assistant publishes and
+   the page shows in a window, reads its language from `?lang` once at load, so the
    page and the demo reload on a switch and stay out of points 1 to 4.
 6. **The ADR pages stay one page each,** self-canonical with no hreflang,
    since their text exists only in English. The question and answer above it

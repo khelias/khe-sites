@@ -7,7 +7,7 @@ import { appendFileSync, existsSync, readFileSync, realpathSync, writeFileSync }
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const SOURCES = ['khe-architecture', 'khe-homelab', 'khe-home-assistant', 'khe-workshop'];
+export const SOURCES = ['khe-architecture', 'khe-homelab', 'khe-workshop'];
 export const RECORD = 'last-good-sources.json';
 
 class FallbackError extends Error {}
@@ -20,7 +20,7 @@ function parseRecord(text) {
     throw new FallbackError('the record is not JSON');
   }
   if (Object.keys(record ?? {}).sort().join() !== [...SOURCES].sort().join()) {
-    throw new FallbackError('the record does not name exactly the four source repos');
+    throw new FallbackError('the record does not name exactly the source repos');
   }
   for (const repo of SOURCES) {
     if (typeof record[repo] !== 'string' || !/^[0-9a-f]{40}$/.test(record[repo])) {

@@ -3,7 +3,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadSources, runReportingSourceErrors } from './architecture-sources.mjs';
 import { renderArchitecture } from './render-architecture.mjs';
-import { buildHouse3dDemo } from './house3d-demo.mjs';
+import { fillHaPage } from './ha-page.mjs';
 import { buildWorkshopRoom } from './workshop-room.mjs';
 import { renderLanguagePages } from './language-pages.mjs';
 import { fillSiteChrome } from './site-header.mjs';
@@ -58,7 +58,7 @@ await runReportingSourceErrors(async () => {
   const sources = await loadSources();
   await renderArchitecture(join(dist, 'landing'), sources);
   await renderLanguagePages(join(dist, 'landing'));
-  await buildHouse3dDemo(join(dist, 'landing', 'ha'));
+  await fillHaPage(join(dist, 'landing'));
   await buildWorkshopRoom(join(dist, 'landing'));
 
   for (const app of apps) {
