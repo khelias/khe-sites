@@ -615,7 +615,8 @@ body.architecture-page {
 }
 
 .arch-section,
-#key-decisions {
+#key-decisions,
+main :is(section, li, h2, h3, p)[id] {
   scroll-margin-top: var(--below-header);
 }
 
@@ -1611,6 +1612,10 @@ html[lang="et"] .arch-period [lang="en"] {
 
 .inside section {
   padding-block: clamp(2.75rem, 6vw, 4.75rem);
+}
+
+.inside section[id] {
+  scroll-margin-top: calc(var(--header-row) + env(safe-area-inset-top));
 }
 
 .inside > .arch:first-child > section:first-child {

@@ -46,7 +46,7 @@ const rooms = (loop) => [
 function renderRooms(loop) {
   const items = rooms(loop).map(({ name, title, body }, index) => {
     const file = (rest) => `/agents/rooms/${name}-${rest}`;
-    return `<li class="room room--${name}">
+    return `<li class="room room--${name}" id="${name}">
       <picture>
         <source media="(max-width: 720px)" srcset="${file('tall.webp')}" width="1170" height="1440">
         <img class="room__still" src="${file('wide.webp')}" width="2160" height="924" alt=""${index ? ' loading="lazy"' : ''}>
