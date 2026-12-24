@@ -24,7 +24,6 @@ jobs:
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
       ARCHITECTURE_ROOT: ${{ github.workspace }}/.sources/khe-architecture
-      HOME_ASSISTANT_ROOT: ${{ github.workspace }}/.sources/khe-home-assistant
       WORKSHOP_ROOT: ${{ github.workspace }}/.sources/khe-workshop
       # khe-homelab's main, as in CI, not the runner's /home/khe/homelab,
       # which its deploy updates only on a services change.
@@ -47,14 +46,6 @@ jobs:
         with:
           repository: khelias/khe-homelab
           path: .sources/khe-homelab
-          persist-credentials: false
-
-      # The 3D house demo at /ha/, built by its own script from the test house.
-      - name: Checkout khe-home-assistant
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          repository: khelias/khe-home-assistant
-          path: .sources/khe-home-assistant
           persist-credentials: false
 
       # Töökoda at /workshop/, built by khe-workshop's own script from its published parts.

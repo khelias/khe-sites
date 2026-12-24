@@ -21,8 +21,8 @@ anyone curious how one family's sites and homelab fit together.
   room by room, and where that is weak), with [a closer look](https://khe.ee/agents/inside/)
   at how it is set up
 - [khe.ee/ha](https://khe.ee/ha/) - the Home Assistant 3D house view on a
-  made-up house, built from
-  [khe-home-assistant](https://github.com/khelias/khe-home-assistant)
+  made-up house, which
+  [khe-home-assistant](https://github.com/khelias/khe-home-assistant) publishes
 - [khe.ee/workshop](https://khe.ee/workshop/) - Töökoda, the household's
   printable parts, built from
   [khe-workshop](https://github.com/khelias/khe-workshop)
@@ -43,10 +43,9 @@ npm ci
 npm run check
 ```
 
-The build reads `khe-architecture`, `khe-homelab`, `khe-home-assistant` and
-`khe-workshop` checked out next to this repo, or the paths in their
-environment variables, and needs `python3` for the 3D house and Töökoda
-builds. The rules for working on the code are in [AGENTS.md](AGENTS.md).
+The build reads `khe-architecture`, `khe-homelab` and `khe-workshop` checked out next to this repo, or the paths in their
+environment variables, and needs `python3` for the Töökoda
+build. The rules for working on the code are in [AGENTS.md](AGENTS.md).
 
 ## Where it runs
 

@@ -22,13 +22,13 @@ const DEMO_LINKS = {
   house: 'https://home.khe.ee/',
 };
 
-// <!-- site-header home=<HOMES key> [rooms[=<room>]] [theme] [fixed] [demo] -->
+// <!-- site-header home=<HOMES key> [rooms[=<room>]] [theme] [demo] -->
 // on a line of its own; the header keeps the marker's indent and renders in the page's
 // <html lang>. rooms shows the rooms menu, the page's name and its logo (estate ADR-035
 // point 6), from <html data-room> or from its own value on a page whose accent is another
 // room's; every page but the landing has it. demo adds the note under the name and the menu's family link.
 const MARKER = /^([ \t]*)<!-- site-header ([^>]*?) -->$/gm;
-const OPTIONS = ['home', 'rooms', 'theme', 'fixed', 'demo'];
+const OPTIONS = ['home', 'rooms', 'theme', 'demo'];
 // <!-- site-theme --> in <head>, before the first stylesheet: the stored theme before first paint.
 const THEME_MARKER = /^([ \t]*)<!-- site-theme -->$/gm;
 // <!-- site-footer --> where the page's footer goes.
@@ -63,7 +63,7 @@ export function readPageCopy(html, file) {
   return new Function(`return ${literal}`)();
 }
 
-function renderHeader({ home, rooms, theme, fixed, demo }, locale, room, indent, file) {
+function renderHeader({ home, rooms, theme, demo }, locale, room, indent, file) {
   const copyText = copyFor(SITE_HEADER_COPY, 'site-header', locale, file);
   const target = HOMES[home];
   if (!target) throw new Error(`${file}: site-header home=${home} is not one of ${Object.keys(HOMES).join(', ')}`);
@@ -80,7 +80,6 @@ function renderHeader({ home, rooms, theme, fixed, demo }, locale, room, indent,
     locales: [{ code: 'et', label: 'ET' }, { code: 'en', label: 'EN' }],
     activeLocale: locale,
     languageLabel: copyText('headerLanguage'),
-    fixed: Boolean(fixed),
     indent,
     attrs: {
       brand: { 'data-link': 'home', 'data-i18n-aria': target.label },

@@ -1,7 +1,6 @@
 /* The family tokens (DESIGN.md) and what khe-sites' pages set on the KHE site header. The
    build puts @khelias/ui's font, header and footer CSS in front of this file as
-   /assets/site-header.css. Every page loads it before site.css; /ha/, a Home Assistant mock
-   with its own styles, loads only it. */
+   /assets/site-header.css. Every page loads it before site.css. */
 
 /* The family tokens, light by default and dark with the system setting; a page that commits
    to one theme sets data-theme on <html>. DESIGN.md holds the light values and check.mjs
@@ -123,8 +122,3 @@
   --khe-header-suffix: var(--room-text);
 }
 
-/* A fixed header sits over a full-bleed app (/ha/), so it spans the width and its
-   1rem gutter lines up with the app's own toolbar. */
-.site-header--fixed {
-  --khe-header-max-width: 100%;
-}

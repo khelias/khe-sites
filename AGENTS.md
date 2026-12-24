@@ -49,6 +49,7 @@ src/
       decisions/   the decisions as questions and answers, rendered at
              build time; pairs/ has the five largest ones' stages; the ADR
              pages are built beside it
+    ha/      the page around khe-home-assistant's demo
     agents/  agentic development (home room): how a change is made, as
              five rooms, where the agents run; rooms/ has the films
       inside/      the closer look: layers, skills, gate, with real files
@@ -63,8 +64,7 @@ scripts/
   last-good-sources.mjs    the check step of CI and deploy: the newest sources,
                            else the last good ones (ADR-002)
   architecture-sources.mjs reads khe-architecture and khe-homelab
-  house3d-demo.mjs         runs khe-home-assistant's demo build into
-                           dist/landing/ha/demo/ and writes /ha/ around it
+  ha-page.mjs              fills the share card of /ha/
   workshop-room.mjs        runs khe-workshop's room build into
                            dist/landing/workshop/
   architecture-model.mjs   the house's parts, what of khe-homelab they and
@@ -79,10 +79,8 @@ scripts/
   asset-versions.mjs       stamps ?v=<content hash> on asset links
   markdown.mjs             strict Markdown subset for the ADRs
   templates/decision.html  the ADR page
-  templates/house3d-header.html  the header marker and script the build puts
-                           on /ha/demo/
-  templates/house3d-frame.html   the /ha/ page: title and the demo's window
-  templates/workshop-header.html  the same for /workshop/
+  templates/workshop-header.html  the header marker and script the build puts
+                           on /workshop/ pages
 ```
 
 ## Rules
@@ -220,31 +218,18 @@ reaches khe.ee at the next deploy here.
   held back. So a green CI run can carry that warning; read it on a change
   that goes with a source change. A source repo that khe.ee newly reads
   joins `SOURCES` in `scripts/last-good-sources.mjs`.
-- `/ha/` is the Home Assistant 3D view on khe-home-assistant's made-up
-  test house, shown in a window under the page's title. The demo itself is
-  `/ha/demo/`: the build runs that repo's `python3 -I
-  scripts/house3d-build.py --demo` (so the build needs `python3`) from
-  `HOME_ASSISTANT_ROOT`, else the sibling checkout, which CI and deploy
-  check out into `.sources/` too. A change there reaches khe.ee at the next
-  deploy here: a push, the weekly schedule or `gh workflow run deploy.yml`.
-  The old `/house3d/` answers 301 to the same path under `/ha/` (khe-homelab's
-  landing nginx). The build then puts the site header (`scripts/templates/house3d-header.html`),
-  the favicon, `noindex` (with no canonical, which would carry it over to
-  `/ha/`) and the share card for `/ha/`
-  (`pageShareCard` in `language-pages.mjs`, from the demo's own title and
-  description, so the build fails without them) on the demo, and writes
-  `/ha/` from `scripts/templates/house3d-frame.html` with the same head. The
-  demo starts its fixed bars and views below `--host-h`, which the header's
-  script sets to its height, and the build fails on a demo without it.
-  Inside a frame the demo marks `<html data-embedded>`, hides its header
-  (so the script measures `--host-h` as 0), loads no consent script and opens a link that
-  leaves it in the whole tab; only `/ha/demo/` may be framed, by khe.ee
-  itself (khe-homelab `SECURITY.md`). `/ha/` passes its language, `?light`
-  and hash into the window and copies the demo's hash back to the address
-  bar. The switcher translates the header and the title and reloads the
-  page: the demo reads `?lang` once at load and shows itself in that
-  language (khe-home-assistant ADR-003, its `*.en.json` files, which the
-  check requires), so `/ha/` translates in place (ADR-001 point 5).
+- `/ha/` (`src/landing/ha/`, its share card filled by `scripts/ha-page.mjs`) is the page's title over a window on the Home Assistant
+  demo. The demo itself, `/ha/demo/`, is khe-home-assistant's: it builds and
+  publishes it from its own `main` ([estate ADR-001](https://github.com/khelias/khe-architecture/blob/main/decisions/001-repo-per-product.md)),
+  so a local build here shows an empty window and check fails on a built
+  `ha/demo`. Opened alone, the demo goes to `/ha/`. Only `/ha/demo/` may be
+  framed, by khe.ee itself (khe-homelab `SECURITY.md`). `/ha/` passes its
+  language, `?light` and hash into the window and copies the demo's hash back
+  to the address bar. The switcher translates the header and the title and
+  reloads the page, since the demo reads `?lang` once at load
+  (khe-home-assistant ADR-003), so `/ha/` translates in place (ADR-001 point
+  5). The old `/house3d/` answers 301 to the same path under `/ha/`
+  (khe-homelab's landing nginx).
 - `/workshop/` is Töökoda, the household's printed parts ([estate
   ADR-043](https://github.com/khelias/khe-architecture/blob/main/decisions/043-household-parts-are-public-source-built-into-khe-sites.md)):
   the build runs khe-workshop's `python3 -I scripts/site_build.py <out> --base
@@ -268,12 +253,11 @@ reaches khe.ee at the next deploy here.
   other values are the package's defaults, which check compares with
   `DESIGN.md`'s Colors table;
   no rule here restyles a `.site-header__*` part. Every page links it
-  before `site.css`; `/ha/demo/`, with Home Assistant's own styles, links
-  only it. The package sets its defaults on `.site-header`, so a value on
+  before `site.css`. The package sets its defaults on `.site-header`, so a value on
   `:root` never reaches the header.
 - The site header markup comes from `@khelias/ui`'s `renderSiteHeader`, called
   only by `scripts/site-header.mjs`. A page
-  carries `<!-- site-header home=… [rooms[=<room>]] [theme] [fixed] [demo] -->` on a line
+  carries `<!-- site-header home=… [rooms[=<room>]] [theme] [demo] -->` on a line
   of its own, and the build replaces it with the header in the page's
   `<html lang>`, at the marker's indent. `home` names where the mark leads,
   always the khe.ee front page (`landing` is `/`, `khe.ee` its full address
@@ -292,7 +276,7 @@ reaches khe.ee at the next deploy here.
   language other than the one it was built in, and calls `setRoomsLocale`
   from `applyLocale`, so a first locale of `et` and every switch after it
   rewrite the names and `?lang` of every room link.
-- Theme (estate ADR-014 points 6-7): every page but `/ha/` and `/ha/demo/` follows the system setting
+- Theme (estate ADR-014 points 6-7): every page but `/ha/` follows the system setting
   until the visitor presses the header's toggle (`theme` on the marker,
   label `headerTheme`). The choice is stored under `THEME_STORAGE_KEY`
   (`khe-theme`, in `site-locale.js`) per origin, so khe.ee and games.khe.ee
@@ -307,14 +291,14 @@ reaches khe.ee at the next deploy here.
   rule in `site-header.css` or `site.css` follows the family pattern, under
   the media query on `:root:not([data-theme="light"])` and again on
   `:root[data-theme="dark"]`, or the override misses it (check).
-  `/ha/` and `/ha/demo/` have neither the toggle nor the script: they stay dark. The favicon
+  `/ha/` has neither the toggle nor the script: it stays dark. The favicon
   is the block mark, one drawing for both themes.
 - The footer is a `<!-- site-footer -->` marker filled at build by
   `renderSiteFooter` in the page's language: GitHub and LinkedIn with their
   marks, Privacy (`data-link="privacy"`), and the hosting line. Its strings
   are `SITE_FOOTER_COPY` in `site-locale.js`, merged like the header's;
   its look is the package's, and `site.css` sets only its focus colour and
-  places it per page. Every page but `/ha/` and `/ha/demo/` has exactly one (check).
+  places it per page. Every page but `/ha/` has exactly one (check).
 - Nothing in the sources carries `?v=`: after the pages are built, the build
   stamps every root-relative `.css`, `.js`, `.json`, picture and film URL in
   them, and in the `.css` and `.js` files those link, with the first 10 hex
@@ -322,8 +306,7 @@ reaches khe.ee at the next deploy here.
   picture needs no hand edit. The share images' absolute URLs are not
   stamped. Check fails on a
   hand-written `?v=` in a source and on a built link whose hash does not
-  match its file. Relative URLs (khe-home-assistant's files under `/ha/`) and
-  fonts are not stamped.
+  match its file. Fonts are not stamped.
 - `scripts/architecture-model.mjs` ties `/architecture/` to khe-homelab: every
   service group has a part in the house (`serviceGroupParts`), and every layer
   of its `## Resilience` list, by its title, the answer that tells of it or
@@ -416,9 +399,9 @@ reaches khe.ee at the next deploy here.
 - Every built page's `<html>` carries `data-room` (`home`, `server`,
   `trips`, `house`, `games`, `stories`, `workshop`; check), which sets `--room` (fills, dots) and
   `--room-text` (text, the `.ee`, focus). A landing box
-  sets its own `data-room` for its hover and focus accent. `/ha/` and
-  `/ha/demo/` get `data-room="house" data-theme="dark"`: the house view has
-  no light theme yet, so their header stays dark (check).
+  sets its own `data-room` for its hover and focus accent. `/ha/`
+  gets `data-room="house" data-theme="dark"`: the house view has
+  no light theme yet, so its header stays dark (check).
 - The landing opens with a film in which the KHE cube comes apart into its
   eight links (`DESIGN.md` "The opening"). The film (`src/landing/opening/`,
   one per shape and theme) lies over `end-wide.webp` or `end-tall.webp`, the
@@ -470,7 +453,7 @@ reaches khe.ee at the next deploy here.
 - Demos ([estate ADR-035](https://github.com/khelias/khe-architecture/blob/main/decisions/035-family-shell-and-design-check-with-its-exceptions.md) point 11):
   `demo` on the marker adds the package's note under the page's name,
   `headerDemoNote<Room>` from `SITE_HEADER_COPY`; `/ha/`
-  and `/ha/demo/` have it and no other page (check). The menu's link to the real site
+  has it and no other page (check). The menu's link to the real site
   ([khe-ui ADR-006](https://github.com/khelias/khe-ui/blob/main/docs/decisions/006-the-demo-line-links-the-real-site.md))
   has the package's words and the room's `DEMO_LINKS` address from
   `scripts/site-header.mjs`, which throws on a demo room without one; check
