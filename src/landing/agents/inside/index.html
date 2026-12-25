@@ -59,6 +59,8 @@
         <p><strong data-i18n="insideSkillsAlways"></strong><span data-i18n="insideSkillsAlwaysWhat"></span></p>
         <p><strong data-i18n="insideSkillsOnDemand"></strong><span data-i18n="insideSkillsOnDemandWhat"></span></p>
       </div>
+      <details class="fold">
+        <summary data-i18n="foldSkillFile"></summary>
       <div class="excerpt">
         <pre lang="en" tabindex="0">---
 name: agent-metrics
@@ -84,13 +86,19 @@ old.
           <li><strong data-i18n="noteGitTitle"></strong><span data-i18n="noteGitBody"></span></li>
         </ul>
       </div>
+      </details>
+      <details class="fold">
+        <summary data-i18n="foldSkillsAll"></summary>
       <!-- skills -->
       <p class="note"><span data-i18n="insideSkillsNote"></span> <span class="arch-period" data-metric="skillsPeriod"></span><span data-i18n="insideSkillsNoteOwn"></span></p>
+      </details>
     </section>
 
     <section id="reviewers">
       <h2 data-i18n="insideReviewersTitle"></h2>
       <p class="arch-prose" data-i18n="insideReviewersBody"></p>
+      <details class="fold">
+        <summary data-i18n="foldReviewerFile"></summary>
       <div class="excerpt">
         <pre lang="en" tabindex="0">---
 name: plan-reviewer
@@ -119,6 +127,7 @@ none, reply "no gaps".</pre>
           <li><strong data-i18n="noteOnlyTitle"></strong><span data-i18n="noteOnlyBody"></span></li>
         </ul>
       </div>
+      </details>
     </section>
   </div>
 
@@ -129,6 +138,8 @@ none, reply "no gaps".</pre>
       <div class="excerpt">
         <!-- gate -->
         <div>
+          <details class="fold">
+            <summary data-i18n="foldGateSetup"></summary>
           <pre lang="en" tabindex="0">"PreToolUse": [{
   "matcher": "Bash",
   "hooks": [{
@@ -139,6 +150,7 @@ none, reply "no gaps".</pre>
   }]
 }]</pre>
           <p class="note" data-i18n="insideGateFails"></p>
+          </details>
           <p class="note"><span data-i18n="insideGateRules"></span> <a class="file" href="https://github.com/khelias/khe-workspace/blob/main/docs/commit-gate.md">commit-gate.md</a></p>
         </div>
       </div>
@@ -149,14 +161,20 @@ none, reply "no gaps".</pre>
     <section id="knowledge">
       <h2 data-i18n="insideKnowTitle"></h2>
       <p class="arch-prose" data-i18n="insideKnowBody"></p>
+      <details class="fold">
+        <summary data-i18n="foldKnow"></summary>
       <!-- knowledge -->
+      </details>
     </section>
 
     <section id="places">
       <h2 data-i18n="insidePlacesTitle"></h2>
       <p class="arch-prose" data-i18n="insidePlacesBody"></p>
+      <details class="fold">
+        <summary data-i18n="foldPlaces"></summary>
       <!-- places -->
       <p class="note" data-i18n="insidePlacesNote"></p>
+      </details>
     </section>
 
     <section class="inside__onward">
