@@ -505,11 +505,12 @@ Hover rules sit inside `@media (hover: hover) and (pointer: fine)`; the press
 state is `:active`. Every hit area is at least 44px. The
 package's own press scale has no reduced-motion rule yet (a khe-ui follow-up).
 
-The landing's film is the one long movement: 6.4 seconds, silent, on every
-opening except Back. Any tap, scroll or key ends it, and until the names show
-the tap does nothing else. It lies over the still it ends in, so with
-reduced motion, a data saver, no script, or no moving picture for 4 seconds the
-page is simply the still.
+The landing's film is the one long movement: 6.4 seconds, silent, on a
+visitor's first opening only; after that the boxes are there at once. Any tap,
+scroll or key ends it, and until the names show the tap does nothing else. It
+lies over the still it ends in, so with reduced motion, a data saver, no script,
+or a network that keeps it waiting for 1.5 seconds in all, the page is simply
+the still.
 
 A room on `/agents/` moves once, for about four seconds, when most of it
 shows, and then stays its still. Nothing waits for it: the page scrolls and
