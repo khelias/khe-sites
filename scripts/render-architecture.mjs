@@ -109,7 +109,7 @@ function renderRegister(decisions) {
     return `<section aria-labelledby="topic-${key}">${i18n(label, 'h3', ` id="topic-${key}"`)}<ul class="choice-rows">${rows.join('')}</ul></section>`;
   });
   const stubs = decisions.filter((decision) => !decision.inForce);
-  const history = stubs.length ? `<details class="arch-history"><summary>${i18n('regHistory')} <span class="arch-history__count">${stubs.length}</span></summary><ul class="arch-history__list">${stubs.map((decision) => `<li><a ${decisionLink(decision.id)}><span class="arch-history__id">ADR-${decision.id}</span> ${englishTitle(decision)}</a> ${i18n(statusKey(decision.status), 'span', ' class="arch-history__status"')}</li>`).join('')}</ul></details>` : '';
+  const history = stubs.length ? `<details class="fold arch-history"><summary>${i18n('regHistory')} <span class="arch-history__count">${stubs.length}</span></summary><ul class="arch-history__list">${stubs.map((decision) => `<li><a ${decisionLink(decision.id)}><span class="arch-history__id">ADR-${decision.id}</span> ${englishTitle(decision)}</a> ${i18n(statusKey(decision.status), 'span', ' class="arch-history__status"')}</li>`).join('')}</ul></details>` : '';
   return `${topics.join('')}${i18n('decisionsAfter', 'p', ' class="arch-prose choice-after"')}${history}`;
 }
 

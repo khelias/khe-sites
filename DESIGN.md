@@ -148,7 +148,7 @@ colour of the package differs from the Colors table below.
 | Games | the games.khe.ee hub and its privacy page | `games` | `games` |
 
 AI Seiklus (`adventure`) and Nupukas (`study`) live inside the Games room:
-their colours mark their rows on the hub, and `adventure` the `.ee` of its own
+their colours underline their boxes on the hub, and `adventure` the `.ee` of its own
 header. Nupukas has no KHE header (estate ADR-035 point 17).
 
 `data-room` on `<html>` maps the room to two properties: `--room` for fills, `--room-text` for text, the `.ee` and the focus ring. Trips is the
@@ -287,7 +287,7 @@ Grotesk from renders of the landing at desktop and phone width.
 
 - `display` 500, clamp(2rem, 4.6vw, 3.375rem) / 1.06, -0.025em: the games hub
   title and the landing's one sentence, each at its own size; the landing's
-  scales with its stage, 22px to 46px, beside the portrait, name and role in
+  scales with its stage, 22px to 40px, beside the portrait, name and role in
   `context` and `small`, and under them on a phone
 - `title` 500 34px, -0.02em; `heading` 500 22px
 - `context` 500 17px: a page's context name, such as the landing's name
@@ -314,11 +314,11 @@ its own serif as the fallback.
 Content is one column, `width: min(1080px, 100%)`, with a gutter of
 `max(16px, env(safe-area-inset-*))`; the header's inner row has the same
 width, on every page. Only the server's room on `/architecture/` leaves it,
-edge to edge up to 1500px ("The server's room"), the landing's stage, which fills the window ("The
-opening"), and `/ha/`, whose demo window is the screen less 40px a
-side (24px below 1100px) and fills the height under its title, so the
-dashboard keeps its widest layout; below 736px the title is hidden and the
-window runs edge to edge under the header; the house on `/agents/` stands
+edge to edge up to 1500px ("The server's room"), and `/ha/`, whose demo window
+is the screen less 40px a side (24px below 1100px) and fills the height under
+the header, which names it, so the dashboard keeps its widest layout; below
+736px the window runs edge to edge. The landing's boxes and sentence start and
+end with the header's row ("The opening"); the house on `/agents/` stands
 10px outside the column a side ("The house"), and the gate's band on
 `/agents/inside/` fills the window's width with its text in the column. The header height is
 `@khelias/ui`'s own (4.25rem + 1px, 5rem + 1px from 1024px, plus the top
@@ -401,8 +401,9 @@ page's links. The order is house, workshop, stories, trips, server, the home
 room's agents, then the two games. The statement and the name sit above them
 on the ground, with no band and no card around anything.
 
-The stage keeps the film's shape: 1440 by 820 with four boxes in a row, sized
-so that all eight fit the window, and from 720px down 390 by 1040 with two in
+The stage keeps the film's shape: 1440 by 820 with four boxes in a row, as wide
+as the header's row from the first box to the last, and smaller in a window too
+low for all eight, and from 720px down 390 by 1040 with two in
 a row, which scrolls. A box is a picture, its room's name as the menu has it
 (check), and a short line on what is inside, each on one line; where the
 browser enlarges text past the room under a box, the name stands alone. The name
@@ -434,7 +435,8 @@ change as a line in the room's accent through them. The strip under the house on
 `/agents/` is the same drawing and the link here.
 
 The accent is data on this page: a change's line and the length of a bar, each
-bar with its count under it. Real files stand as excerpts on obsidian, cut with
+bar with its count under it. A section shows its point; the file excerpts and
+the tables behind it fold under one line each. Real files stand as excerpts on obsidian, cut with
 `[...]`, the lines the notes speak of underlined. The gate is the page's one
 dark band. The page says how the work is set up; the weak spots stay on
 `/agents/`.
@@ -500,8 +502,7 @@ bottom centre with its question and two equal buttons.
 ## Motion and touch
 
 Hover rules sit inside `@media (hover: hover) and (pointer: fine)`; the press
-state is `:active`. A games row's arrow moves 2px on hover and stays put under
-`prefers-reduced-motion: reduce`. Every hit area is at least 44px. The
+state is `:active`. Every hit area is at least 44px. The
 package's own press scale has no reduced-motion rule yet (a khe-ui follow-up).
 
 The landing's film is the one long movement: 6.4 seconds, silent, on every

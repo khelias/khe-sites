@@ -218,8 +218,8 @@ reaches khe.ee at the next deploy here.
   held back. So a green CI run can carry that warning; read it on a change
   that goes with a source change. A source repo that khe.ee newly reads
   joins `SOURCES` in `scripts/last-good-sources.mjs`.
-- `/ha/` (`src/landing/ha/`, its share card filled by `scripts/ha-page.mjs`) is the page's title over a window on the Home Assistant
-  demo. The demo itself, `/ha/demo/`, is khe-home-assistant's: it builds and
+- `/ha/` (`src/landing/ha/`, its share card filled by `scripts/ha-page.mjs`) is a window on the Home Assistant
+  demo under the header, which names the page; its title is for screen readers. The demo itself, `/ha/demo/`, is khe-home-assistant's: it builds and
   publishes it from its own `main` ([estate ADR-001](https://github.com/khelias/khe-architecture/blob/main/decisions/001-repo-per-product.md)),
   so a local build here shows an empty window and check fails on a built
   `ha/demo`. Opened alone, the demo goes to `/ha/`. Only `/ha/demo/` may be
@@ -415,6 +415,9 @@ reaches khe.ee at the next deploy here.
   after `.opening__stage` a `<ul class="opening__more">` whose `<li class="box">`
   holds the same link as the others, with the picture as an `<img>` in
   `.box__picture`. The film stays as it is.
+- The games hub's two boxes, `src/games/box-*.webp`, are cut from the lossless
+  render behind `end-wide.webp` (`film/out/big/wide-0190.png`), on one canvas
+  size and standing on its bottom edge. Cut them again when that picture changes.
 - The landing and games pages, and their privacy pages, keep their copy in an
   inline `COPY` (the header and footer strings come from `site-locale.js`); check fails when a `data-i18n`, `data-i18n-html` or
   `data-i18n-aria` key of the source page is missing from its `et` or `en`.

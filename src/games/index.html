@@ -81,33 +81,20 @@
     </header>
 
     <main>
-      <article class="game-item card-study">
-        <a class="project-row" href="/study/?lang=en" data-link="study">
-          <span class="project-copy">
-            <span class="project-title" data-i18n="studyTitle">Nupukas</span>
-            <span class="project-desc" data-i18n="studyDesc">Reading, math and logic for kids, as short games.</span>
-          </span>
-          <span class="row-arrow" aria-hidden="true">→</span>
+      <div class="box">
+        <a class="card-study" href="/study/?lang=en" data-link="study">
+          <span class="box__picture"><img src="/box-study.webp" width="504" height="497" alt=""></span>
+          <span class="box__name" data-i18n="studyTitle">Nupukas</span>
+          <span class="box__kind" data-i18n="studyKind">Learning games</span>
         </a>
-        <a class="game-source-link" href="https://github.com/khelias/khe-study" aria-label="Nupukas on GitHub" data-i18n-aria="studyGithubAria">
-          <svg viewBox="0 0 24 24" aria-hidden="true" class="brand-icon"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-          <span data-i18n="githubCta">GitHub</span>
+      </div>
+      <div class="box">
+        <a class="card-adventure" href="/adventure/?lang=en" data-link="adventure">
+          <span class="box__picture"><img src="/box-adventure.webp" width="504" height="497" alt=""></span>
+          <span class="box__name" data-i18n="adventureTitle">AI Adventure</span>
+          <span class="box__kind" data-i18n="adventureKind">Party game for 3-6</span>
         </a>
-      </article>
-
-      <article class="game-item card-adventure">
-        <a class="project-row" href="/adventure/?lang=en" data-link="adventure">
-          <span class="project-copy">
-            <span class="project-title" data-i18n="adventureTitle">AI Adventure</span>
-            <span class="project-desc" data-i18n="adventureDesc">Talk your way out of trouble together. For 3-6 players.</span>
-          </span>
-          <span class="row-arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="game-source-link" href="https://github.com/khelias/khe-ai-adventure" aria-label="AI Adventure on GitHub" data-i18n-aria="adventureGithubAria">
-          <svg viewBox="0 0 24 24" aria-hidden="true" class="brand-icon"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-          <span data-i18n="githubCta">GitHub</span>
-        </a>
-      </article>
+      </div>
     </main>
 
     <!-- site-footer -->
@@ -123,12 +110,9 @@
         introWho: 'Tehtud perele ja sõpradele.',
         introHow: 'Mängi kohe, ilma konto ja allalaadimiseta.',
         studyTitle: 'Nupukas',
-        studyDesc: 'Lühikesed harjutusmängud lastele: lugemine, arvutamine ja loogika.',
-        adventureDesc: 'Seltskonnamäng, kus tuleb end hädast välja rääkida, 3-6 mängijale.',
-        githubCta: 'GitHub',
-        studyGithubAria: 'Nupukas GitHubis',
+        studyKind: 'Õppemängud',
         adventureTitle: 'AI Seiklus',
-        adventureGithubAria: 'AI Seiklus GitHubis',
+        adventureKind: 'Mäng 3-6 mängijale',
       },
       en: {
         title: 'Games | KHE',
@@ -137,12 +121,9 @@
         introWho: 'Made for family and friends.',
         introHow: 'Play right away, no account or download needed.',
         studyTitle: 'Nupukas',
-        studyDesc: 'Reading, math and logic for kids, as short games.',
-        adventureDesc: 'Talk your way out of trouble together. For 3-6 players.',
-        githubCta: 'GitHub',
-        studyGithubAria: 'Nupukas on GitHub',
+        studyKind: 'Learning games',
         adventureTitle: 'AI Adventure',
-        adventureGithubAria: 'AI Adventure on GitHub',
+        adventureKind: 'Party game for 3-6',
       },
     };
 
