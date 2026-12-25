@@ -33,7 +33,7 @@
   <link rel="modulepreload" href="/assets/site-locale.js?v=9a3fa5ab19">
   <link rel="modulepreload" href="/assets/theme.js?v=e7b4c5a03a">
   <link rel="stylesheet" href="/assets/site-header.css?v=1ed167b6eb">
-  <link rel="stylesheet" href="/assets/site.css?v=df4918de66">
+  <link rel="stylesheet" href="/assets/site.css?v=e79c12f274">
   <script defer src="/assets/analytics-consent.js?v=a636e01dbc" data-analytics-token="58734ed4ae1e4b4e8a8f8f7d50ff74f2" data-analytics-privacy-url="/privacy/"></script>
 </head>
 <body class="architecture-page" data-page="inside">
@@ -251,6 +251,8 @@
         <p><strong data-i18n="insideSkillsAlways">Umbes 900 sõna</strong><span data-i18n="insideSkillsAlwaysWhat">kirjeldused, alati ees</span></p>
         <p><strong data-i18n="insideSkillsOnDemand">Umbes 14 500 sõna</strong><span data-i18n="insideSkillsOnDemandWhat">juhendid, vajaduse järgi</span></p>
       </div>
+      <details class="fold">
+        <summary data-i18n="foldSkillFile">Üks oskus lühendatult</summary>
       <div class="excerpt">
         <pre lang="en" tabindex="0">---
 name: agent-metrics
@@ -276,6 +278,9 @@ old.
           <li><strong data-i18n="noteGitTitle">Oskus on fail Gitis</strong><span data-i18n="noteGitBody">Iga muudatus jääb näha nagu koodiski.</span></li>
         </ul>
       </div>
+      </details>
+      <details class="fold">
+        <summary data-i18n="foldSkillsAll">Kõik oskused</summary>
       <table class="skills">
       <thead><tr><th scope="col" data-i18n="skillsName">Oskus</th><th scope="col" data-i18n="skillsDoes">Mida teeb</th><th scope="col" data-i18n="skillsSessions">Sessioone</th></tr></thead>
       <tbody>
@@ -298,11 +303,14 @@ old.
       </tbody>
     </table>
       <p class="note"><span data-i18n="insideSkillsNote">Sessioonid</span> <span class="arch-period" data-metric="skillsPeriod"><span lang="et">22.10.–24.12.2026</span><span lang="en">22 Oct – 24 Dec 2026</span></span><span data-i18n="insideSkillsNoteOwn">, sõnad 24.12.2026 seisuga. Koodi ülevaatus ja lihtsustamine on Claude Code’i enda oskused, kumbagi on kasutatud üle 200 sessioonis.</span></p>
+      </details>
     </section>
 
     <section id="reviewers">
       <h2 data-i18n="insideReviewersTitle">Ülevaatajal on värske pilk</h2>
-      <p class="arch-prose" data-i18n="insideReviewersBody">Ülevaatajaid on neli, igaüks oma lühikeses failis. Allpool on lühendatud näide plaani ülevaatajast.</p>
+      <p class="arch-prose" data-i18n="insideReviewersBody">Ülevaatajaid on neli, igaüks oma lühikeses failis.</p>
+      <details class="fold">
+        <summary data-i18n="foldReviewerFile">Plaani ülevaataja lühendatult</summary>
       <div class="excerpt">
         <pre lang="en" tabindex="0">---
 name: plan-reviewer
@@ -331,6 +339,7 @@ none, reply "no gaps".</pre>
           <li><strong data-i18n="noteOnlyTitle">Vastuses on ainult vead</strong><span data-i18n="noteOnlyBody">Kui vigu pole, vastab ta kahe sõnaga.</span></li>
         </ul>
       </div>
+      </details>
     </section>
   </div>
 
@@ -341,6 +350,8 @@ none, reply "no gaps".</pre>
       <div class="excerpt">
         <ol class="gate__asks"><li><strong data-i18n="gateBypass">Kas käsk püüab kontrollist mööda minna?</strong><span data-i18n="gateBypassHow">--no-verify, core.hooksPath</span></li><li><strong data-i18n="gateBranch">Kas muudatus läheb õigesse harusse?</strong><span data-i18n="gateBranchHow">osas repodes ainult pull request’i kaudu</span></li><li><strong data-i18n="gateSize">Kas failid on alla 10 MB?</strong><span data-i18n="gateSizeHow">suured failid ei käi Giti</span></li><li><strong data-i18n="gateReview">Kas kood on üle vaadatud?</strong><span data-i18n="gateReviewHow">kontrollib seda sessiooni logist</span></li><li><strong data-i18n="gatePlan">Kas suurel muudatusel on ülevaadatud plaan?</strong><span data-i18n="gatePlanHow">suur on üle 200 uue koodirea</span></li><li><strong data-i18n="gatePersonal">Kas uutes ridades on isikuandmeid?</strong><span data-i18n="gatePersonalHow">isikukood, telefon, e-post, koordinaadid</span></li><li><strong data-i18n="gateCheck">Kas repo enda kontroll läheb läbi?</strong><span data-i18n="gateCheckHow">testid, tüübid ja koodistiil</span></li></ol>
         <div>
+          <details class="fold">
+            <summary data-i18n="foldGateSetup">Kuidas värav on seadistatud</summary>
           <pre lang="en" tabindex="0">"PreToolUse": [{
   "matcher": "Bash",
   "hooks": [{
@@ -351,6 +362,7 @@ none, reply "no gaps".</pre>
   }]
 }]</pre>
           <p class="note" data-i18n="insideGateFails">Kui skript ise ei tööta, ei käivitu ükski käsk.</p>
+          </details>
           <p class="note"><span data-i18n="insideGateRules">Kõik reeglid:</span> <a class="file" href="https://github.com/khelias/khe-workspace/blob/main/docs/commit-gate.md">commit-gate.md</a></p>
         </div>
       </div>
@@ -361,20 +373,26 @@ none, reply "no gaps".</pre>
     <section id="knowledge">
       <h2 data-i18n="insideKnowTitle">Igal teadmisel on üks kindel koht</h2>
       <p class="arch-prose" data-i18n="insideKnowBody">Teised failid viitavad sellele, aga ei korda seda.</p>
+      <details class="fold">
+        <summary data-i18n="foldKnow">Mis kus kirjas on</summary>
       <table>
       <thead><tr><th scope="col" data-i18n="knowWhat">Mis</th><th scope="col" data-i18n="knowWhere">Kus</th><th scope="col" data-i18n="knowWhen">Millal agent loeb</th></tr></thead>
       <tbody><tr><th scope="row" data-i18n="knowRules">Kokkulepped</th><td><a class="file" href="https://github.com/khelias/khe-workspace/blob/main/AGENTS.md">AGENTS.md</a> <span data-i18n="insideAnd">ja</span> <a class="file" href="https://github.com/khelias/khe-workspace/blob/main/CLAUDE.md">CLAUDE.md</a></td><td data-i18n="knowRulesWhen">iga sessiooni alguses</td></tr><tr><th scope="row" data-i18n="knowRepo">Repo eripärad</th><td><span data-i18n="knowRepoWhere">repo enda AGENTS.md</span></td><td data-i18n="knowRepoWhen">kui töö käib selles repos</td></tr><tr><th scope="row" data-i18n="knowSkills">Töövõtted</th><td><span data-i18n="knowSkillsWhere">oskused</span></td><td data-i18n="knowSkillsWhen">kui kirjeldus sobib ülesandega</td></tr><tr><th scope="row" data-i18n="knowDecisions">Otsused</th><td><a href="/architecture/decisions/?lang=et" data-link="register"><span data-metric="decisions">23</span> <span data-i18n="knowDecisionsWhere">kehtivat arhitektuuriotsust</span></a></td><td data-i18n="knowDecisionsWhen">kui töö puudutab otsust</td></tr><tr><th scope="row" data-i18n="knowPlans">Plaanid ja teekaart</th><td><span data-i18n="knowPlansWhere">privaatne repo</span></td><td data-i18n="knowPlansWhen">töö alguses ja lõpus</td></tr><tr><th scope="row" data-i18n="knowMemory">Mälu</th><td><span data-i18n="knowMemoryWhere">märkmed minu eelistustest</span></td><td data-i18n="knowMemoryWhen">sisukord alati, märge vajaduse järgi</td></tr></tbody>
     </table>
+      </details>
     </section>
 
     <section id="places">
       <h2 data-i18n="insidePlacesTitle">Kus agent töötab</h2>
       <p class="arch-prose" data-i18n="insidePlacesBody">Piirangud sõltuvad sellest, kas tööd juhin mina.</p>
+      <details class="fold">
+        <summary data-i18n="foldPlaces">Kolm kohta kõrvuti</summary>
       <table class="places">
       <thead><tr><td></td><th scope="col" data-i18n="placeVm">Virtuaalmasin kodus</th><th scope="col" data-i18n="placeLaptop">Sülearvuti</th><th scope="col" data-i18n="placeGitHub">GitHubi masin</th></tr></thead>
       <tbody><tr><th scope="row" data-i18n="placesFor">Milleks</th><td><span class="places__name" aria-hidden="true" data-i18n="placeVm">Virtuaalmasin kodus</span><span data-i18n="placeVmFor">töö, mida juhin telefonist või arvutist</span></td><td><span class="places__name" aria-hidden="true" data-i18n="placeLaptop">Sülearvuti</span><span data-i18n="placeLaptopFor">töö, mis vajab ekraani: kujundus ja 3D</span></td><td><span class="places__name" aria-hidden="true" data-i18n="placeGitHub">GitHubi masin</span><span data-i18n="placeGitHubFor">ajastatud töö, näiteks nädalakokkuvõte</span></td></tr><tr><th scope="row" data-i18n="placesWith">Kes juhib</th><td><span class="places__name" aria-hidden="true" data-i18n="placeVm">Virtuaalmasin kodus</span><span data-i18n="placeVmWith">mina</span></td><td><span class="places__name" aria-hidden="true" data-i18n="placeLaptop">Sülearvuti</span><span data-i18n="placeLaptopWith">mina</span></td><td><span class="places__name" aria-hidden="true" data-i18n="placeGitHub">GitHubi masin</span><span data-i18n="placeGitHubWith">ajakava</span></td></tr><tr><th scope="row" data-i18n="placesLimit">Piirang</th><td><span class="places__name" aria-hidden="true" data-i18n="placeVm">Virtuaalmasin kodus</span><span data-i18n="placeVmLimit">liivakast, kust pääseb ainult lubatud aadressidele</span></td><td><span class="places__name" aria-hidden="true" data-i18n="placeLaptop">Sülearvuti</span><span data-i18n="placeLaptopLimit">värav ja minu kinnitused</span></td><td><span class="places__name" aria-hidden="true" data-i18n="placeGitHub">GitHubi masin</span><span data-i18n="placeGitHubLimit">agent saab ainult lugeda</span></td></tr><tr><th scope="row" data-i18n="placesWrites">Kes kirjutab</th><td><span class="places__name" aria-hidden="true" data-i18n="placeVm">Virtuaalmasin kodus</span><span data-i18n="placeVmWrites">agent, läbi värava</span></td><td><span class="places__name" aria-hidden="true" data-i18n="placeLaptop">Sülearvuti</span><span data-i18n="placeLaptopWrites">agent, läbi värava</span></td><td><span class="places__name" aria-hidden="true" data-i18n="placeGitHub">GitHubi masin</span><span data-i18n="placeGitHubWrites">eraldi skript, mis kontrollib enne agendi väljundi üle</span></td></tr></tbody>
     </table>
       <p class="note" data-i18n="insidePlacesNote">Koduserveris saab agent käivitada ainult lubatud käske.</p>
+      </details>
     </section>
 
     <section class="inside__onward">
@@ -397,6 +415,6 @@ none, reply "no gaps".</pre>
   </div>
 </footer>
 
-<script type="module" src="/architecture/architecture.js?v=5fb1d1a122"></script>
+<script type="module" src="/architecture/architecture.js?v=00be44a79b"></script>
 </body>
 </html>

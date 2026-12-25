@@ -33,7 +33,7 @@
   <link rel="modulepreload" href="/assets/site-locale.js?v=9a3fa5ab19">
   <link rel="modulepreload" href="/assets/theme.js?v=e7b4c5a03a">
   <link rel="stylesheet" href="/assets/site-header.css?v=1ed167b6eb">
-  <link rel="stylesheet" href="/assets/site.css?v=df4918de66">
+  <link rel="stylesheet" href="/assets/site.css?v=e79c12f274">
   <script defer src="/assets/analytics-consent.js?v=a636e01dbc" data-analytics-token="58734ed4ae1e4b4e8a8f8f7d50ff74f2" data-analytics-privacy-url="/en/privacy/"></script>
 </head>
 <body class="architecture-page" data-page="inside">
@@ -251,6 +251,8 @@
         <p><strong data-i18n="insideSkillsAlways">About 900 words</strong><span data-i18n="insideSkillsAlwaysWhat">descriptions, always in view</span></p>
         <p><strong data-i18n="insideSkillsOnDemand">About 14,500 words</strong><span data-i18n="insideSkillsOnDemandWhat">instructions, when needed</span></p>
       </div>
+      <details class="fold">
+        <summary data-i18n="foldSkillFile">One skill, shortened</summary>
       <div class="excerpt">
         <pre lang="en" tabindex="0">---
 name: agent-metrics
@@ -276,6 +278,9 @@ old.
           <li><strong data-i18n="noteGitTitle">A skill is a file in Git</strong><span data-i18n="noteGitBody">Every change to it shows, as in code.</span></li>
         </ul>
       </div>
+      </details>
+      <details class="fold">
+        <summary data-i18n="foldSkillsAll">All the skills</summary>
       <table class="skills">
       <thead><tr><th scope="col" data-i18n="skillsName">Skill</th><th scope="col" data-i18n="skillsDoes">What it does</th><th scope="col" data-i18n="skillsSessions">Sessions</th></tr></thead>
       <tbody>
@@ -298,11 +303,14 @@ old.
       </tbody>
     </table>
       <p class="note"><span data-i18n="insideSkillsNote">Sessions of</span> <span class="arch-period" data-metric="skillsPeriod"><span lang="et">22.10.–24.12.2026</span><span lang="en">22 Oct – 24 Dec 2026</span></span><span data-i18n="insideSkillsNoteOwn">, words as of 24 Dec 2026. Reviewing and simplifying code are Claude Code's own skills, each used in over 200 sessions.</span></p>
+      </details>
     </section>
 
     <section id="reviewers">
       <h2 data-i18n="insideReviewersTitle">A reviewer has fresh eyes</h2>
-      <p class="arch-prose" data-i18n="insideReviewersBody">There are four reviewers, each in a short file of its own. Here is the plan reviewer, shortened.</p>
+      <p class="arch-prose" data-i18n="insideReviewersBody">There are four reviewers, each in a short file of its own.</p>
+      <details class="fold">
+        <summary data-i18n="foldReviewerFile">The plan reviewer, shortened</summary>
       <div class="excerpt">
         <pre lang="en" tabindex="0">---
 name: plan-reviewer
@@ -331,6 +339,7 @@ none, reply "no gaps".</pre>
           <li><strong data-i18n="noteOnlyTitle">The answer holds only findings</strong><span data-i18n="noteOnlyBody">With none, it answers in two words.</span></li>
         </ul>
       </div>
+      </details>
     </section>
   </div>
 
@@ -341,6 +350,8 @@ none, reply "no gaps".</pre>
       <div class="excerpt">
         <ol class="gate__asks"><li><strong data-i18n="gateBypass">Does the command try to get around the checks?</strong><span data-i18n="gateBypassHow">--no-verify, core.hooksPath</span></li><li><strong data-i18n="gateBranch">Does the change go to the right branch?</strong><span data-i18n="gateBranchHow">in some repos only through a pull request</span></li><li><strong data-i18n="gateSize">Are the files under 10 MB?</strong><span data-i18n="gateSizeHow">large files do not belong in Git</span></li><li><strong data-i18n="gateReview">Was the code reviewed?</strong><span data-i18n="gateReviewHow">the proof comes from the session log</span></li><li><strong data-i18n="gatePlan">Does a large change have a reviewed plan?</strong><span data-i18n="gatePlanHow">large is over 200 new lines of code</span></li><li><strong data-i18n="gatePersonal">Do the new lines hold personal data?</strong><span data-i18n="gatePersonalHow">ID code, phone, e-mail, coordinates</span></li><li><strong data-i18n="gateCheck">Does the repo's own check pass?</strong><span data-i18n="gateCheckHow">tests, types and code style</span></li></ol>
         <div>
+          <details class="fold">
+            <summary data-i18n="foldGateSetup">How the gate is set up</summary>
           <pre lang="en" tabindex="0">"PreToolUse": [{
   "matcher": "Bash",
   "hooks": [{
@@ -351,6 +362,7 @@ none, reply "no gaps".</pre>
   }]
 }]</pre>
           <p class="note" data-i18n="insideGateFails">If the script itself fails, no command runs.</p>
+          </details>
           <p class="note"><span data-i18n="insideGateRules">All the rules:</span> <a class="file" href="https://github.com/khelias/khe-workspace/blob/main/docs/commit-gate.md">commit-gate.md</a></p>
         </div>
       </div>
@@ -361,20 +373,26 @@ none, reply "no gaps".</pre>
     <section id="knowledge">
       <h2 data-i18n="insideKnowTitle">Every fact has one home</h2>
       <p class="arch-prose" data-i18n="insideKnowBody">Other files link to it and do not repeat it.</p>
+      <details class="fold">
+        <summary data-i18n="foldKnow">What is kept where</summary>
       <table>
       <thead><tr><th scope="col" data-i18n="knowWhat">What</th><th scope="col" data-i18n="knowWhere">Where</th><th scope="col" data-i18n="knowWhen">When the agent reads it</th></tr></thead>
       <tbody><tr><th scope="row" data-i18n="knowRules">Agreements</th><td><a class="file" href="https://github.com/khelias/khe-workspace/blob/main/AGENTS.md">AGENTS.md</a> <span data-i18n="insideAnd">and</span> <a class="file" href="https://github.com/khelias/khe-workspace/blob/main/CLAUDE.md">CLAUDE.md</a></td><td data-i18n="knowRulesWhen">at the start of every session</td></tr><tr><th scope="row" data-i18n="knowRepo">A repo's own rules</th><td><span data-i18n="knowRepoWhere">the repo's own AGENTS.md</span></td><td data-i18n="knowRepoWhen">when working in that repo</td></tr><tr><th scope="row" data-i18n="knowSkills">Ways of working</th><td><span data-i18n="knowSkillsWhere">skills</span></td><td data-i18n="knowSkillsWhen">when the description fits the task</td></tr><tr><th scope="row" data-i18n="knowDecisions">Decisions</th><td><a href="/en/architecture/decisions/?lang=en" data-link="register"><span data-metric="decisions">23</span> <span data-i18n="knowDecisionsWhere">architecture decisions in force</span></a></td><td data-i18n="knowDecisionsWhen">when the work touches a decision</td></tr><tr><th scope="row" data-i18n="knowPlans">Plans and roadmap</th><td><span data-i18n="knowPlansWhere">a private repo</span></td><td data-i18n="knowPlansWhen">at the start and end of the work</td></tr><tr><th scope="row" data-i18n="knowMemory">Memory</th><td><span data-i18n="knowMemoryWhere">notes on my preferences</span></td><td data-i18n="knowMemoryWhen">the index always, a note when needed</td></tr></tbody>
     </table>
+      </details>
     </section>
 
     <section id="places">
       <h2 data-i18n="insidePlacesTitle">Where the agent works</h2>
       <p class="arch-prose" data-i18n="insidePlacesBody">The limits depend on whether I steer the work.</p>
+      <details class="fold">
+        <summary data-i18n="foldPlaces">The three places side by side</summary>
       <table class="places">
       <thead><tr><td></td><th scope="col" data-i18n="placeVm">VM at home</th><th scope="col" data-i18n="placeLaptop">Laptop</th><th scope="col" data-i18n="placeGitHub">GitHub's machine</th></tr></thead>
       <tbody><tr><th scope="row" data-i18n="placesFor">For</th><td><span class="places__name" aria-hidden="true" data-i18n="placeVm">VM at home</span><span data-i18n="placeVmFor">work I steer from the phone or a computer</span></td><td><span class="places__name" aria-hidden="true" data-i18n="placeLaptop">Laptop</span><span data-i18n="placeLaptopFor">work that needs a screen: design and 3D</span></td><td><span class="places__name" aria-hidden="true" data-i18n="placeGitHub">GitHub's machine</span><span data-i18n="placeGitHubFor">scheduled work, such as the weekly digest</span></td></tr><tr><th scope="row" data-i18n="placesWith">Who steers</th><td><span class="places__name" aria-hidden="true" data-i18n="placeVm">VM at home</span><span data-i18n="placeVmWith">me</span></td><td><span class="places__name" aria-hidden="true" data-i18n="placeLaptop">Laptop</span><span data-i18n="placeLaptopWith">me</span></td><td><span class="places__name" aria-hidden="true" data-i18n="placeGitHub">GitHub's machine</span><span data-i18n="placeGitHubWith">a schedule</span></td></tr><tr><th scope="row" data-i18n="placesLimit">Limit</th><td><span class="places__name" aria-hidden="true" data-i18n="placeVm">VM at home</span><span data-i18n="placeVmLimit">a sandbox that reaches only allowed addresses</span></td><td><span class="places__name" aria-hidden="true" data-i18n="placeLaptop">Laptop</span><span data-i18n="placeLaptopLimit">the gate and my approvals</span></td><td><span class="places__name" aria-hidden="true" data-i18n="placeGitHub">GitHub's machine</span><span data-i18n="placeGitHubLimit">the agent can only read</span></td></tr><tr><th scope="row" data-i18n="placesWrites">Who writes</th><td><span class="places__name" aria-hidden="true" data-i18n="placeVm">VM at home</span><span data-i18n="placeVmWrites">the agent, through the gate</span></td><td><span class="places__name" aria-hidden="true" data-i18n="placeLaptop">Laptop</span><span data-i18n="placeLaptopWrites">the agent, through the gate</span></td><td><span class="places__name" aria-hidden="true" data-i18n="placeGitHub">GitHub's machine</span><span data-i18n="placeGitHubWrites">a separate script, after checking the agent's output</span></td></tr></tbody>
     </table>
       <p class="note" data-i18n="insidePlacesNote">On the home server the agent can run only allowed commands.</p>
+      </details>
     </section>
 
     <section class="inside__onward">
@@ -397,6 +415,6 @@ none, reply "no gaps".</pre>
   </div>
 </footer>
 
-<script type="module" src="/architecture/architecture.js?v=5fb1d1a122"></script>
+<script type="module" src="/architecture/architecture.js?v=00be44a79b"></script>
 </body>
 </html>

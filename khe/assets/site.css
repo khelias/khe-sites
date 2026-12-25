@@ -30,8 +30,7 @@ summary {
   opacity: var(--press-opacity, 0.6);
 }
 
-.site-header,
-.project-row {
+.site-header {
   --press-opacity: 1;
 }
 
@@ -60,16 +59,19 @@ a { color: var(--ink-2); }
 
 /* Landing: the KHE cube opens into eight boxes, one per project (DESIGN.md "The opening"). The
    stage keeps the film's own shape, so each box's place is a share of it, from film/spots-*.json.
-   A window low enough to shrink the stage below 46rem scrolls instead. */
+   Its boxes take 81% of it, and that part is as wide as the header's row: the empty ground at its
+   sides may run out of the window. A low window shrinks the stage until all eight fit, down to
+   46rem, then scrolls. */
 .landing {
+  overflow-x: clip;
   padding-bottom: clamp(1.5rem, 4vw, 3rem);
 }
 
 .opening {
   container-type: inline-size;
-  width: min(100%, max(46rem, calc((100vh - var(--header-row) - 1px - env(safe-area-inset-top)) * 1440 / 820)));
-  width: min(100%, max(46rem, calc((100svh - var(--header-row) - 1px - env(safe-area-inset-top)) * 1440 / 820)));
-  margin-inline: auto;
+  --stage: min((min(100%, 1080px) - 2rem) / 0.81, max(46rem, (100svh - var(--header-row) - 1px - env(safe-area-inset-top)) * 1440 / 780));
+  width: var(--stage);
+  margin-inline: calc((100% - var(--stage)) / 2);
 }
 
 .opening__stage {
@@ -109,7 +111,7 @@ a { color: var(--ink-2); }
 }
 
 .opening__text .hero-statement {
-  font-size: clamp(1.375rem, 3.1cqw, 2.875rem);
+  font-size: max(1.375rem, 3.1cqw);
 }
 
 .opening__boxes {
@@ -206,6 +208,10 @@ a { color: var(--ink-2); }
 }
 
 @media (max-width: 720px) {
+  .opening {
+    --stage: 100%;
+  }
+
   .opening__stage {
     aspect-ratio: 390 / 1040;
   }
@@ -315,7 +321,7 @@ a { color: var(--ink-2); }
 
 .landing-contact {
   color: var(--ink-2);
-  font-size: clamp(1rem, 1.2cqw, 1.0625rem);
+  font-size: 1rem;
   line-height: 1.6;
 }
 
@@ -326,61 +332,6 @@ a { color: var(--ink-2); }
 
 @media (hover: hover) and (pointer: fine) {
   .landing-contact a:hover { text-decoration-color: var(--room); }
-}
-
-:root {
-  --row-gap: clamp(1rem, 3vw, 2rem);
-  --row-arrow: 2rem;
-}
-
-.project-row {
-  display: grid;
-  grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr);
-  gap: 0.35rem var(--row-gap);
-  align-items: baseline;
-  padding: 1.15rem 0;
-  border-bottom: 1px solid var(--rule);
-  color: var(--ink);
-  text-decoration: none;
-  transition: transform 0.1s ease-out;
-}
-
-.project-copy {
-  display: grid;
-  gap: 0.35rem;
-  min-width: 0;
-}
-
-.project-title {
-  color: var(--ink);
-  font-size: 1.25rem;
-  font-weight: 500;
-  line-height: 1.25;
-}
-
-.project-desc {
-  max-width: 36rem;
-  color: var(--ink-2);
-  font-size: 0.9375rem;
-  line-height: 1.55;
-}
-
-.row-arrow {
-  justify-self: end;
-  color: var(--room-text);
-  font-size: 1.25rem;
-  line-height: 1;
-  transition: transform 0.18s;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .project-row:hover .row-arrow { transform: translateX(2px); }
-  .project-row:hover .project-title { text-decoration: underline; text-decoration-color: var(--room); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
-}
-
-/* Touch has no hover: the press shows the row at once. */
-.project-row:active {
-  transform: scale(0.99);
 }
 
 .site-footer {
@@ -418,77 +369,25 @@ a { color: var(--ink-2); }
   margin-top: 0.75rem;
 }
 
+/* The landing's boxes of the two games. */
 .games-home main {
   display: grid;
-  border-top: 1px solid var(--rule-strong);
+  grid-template-columns: repeat(2, minmax(0, 18rem));
+  gap: clamp(1.25rem, 5vw, 4rem);
+  margin-bottom: clamp(2rem, 5vh, 3rem);
 }
 
-/* A game row with its source link below it: the item carries the rule. */
-.game-item {
-  padding-bottom: 1.1rem;
-  border-bottom: 1px solid var(--rule);
-}
-
-.game-item .project-row {
-  grid-template-columns: minmax(0, 1fr) var(--row-arrow);
-  align-items: center;
-  border-bottom: 0;
-  padding-bottom: 0.6rem;
+.games-home .box__name {
+  font-size: 1.125rem;
 }
 
 .card-adventure { --room: var(--adventure); --room-text: var(--adventure); }
 .card-study { --room: var(--study); --room-text: var(--study); }
 
-.game-source-link {
-  width: max-content;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.42rem;
-  color: var(--muted);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  line-height: 1;
-  text-decoration: none;
-  position: relative;
-  transition: color 0.16s;
-}
-
-/* The label is 14px tall; the hit area reaches 44px without moving the row,
-   growing mostly downward to stay clear of the card link above. */
-.game-source-link::after {
-  content: '';
-  position: absolute;
-  inset: -0.65rem -0.5rem -1.2rem;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .game-source-link:hover { color: var(--ink); }
-}
-
-.game-source-link svg {
-  width: 0.9rem;
-  height: 0.9rem;
-  fill: currentColor;
-}
-
-.games-home main {
-  margin-bottom: clamp(2rem, 5vh, 3rem);
-}
-
 .games-home .site-footer {
   margin-top: auto;
   padding-top: 1.25rem;
   padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .row-arrow {
-    transition: none;
-  }
-
-  .project-row:hover .row-arrow {
-    transform: none;
-  }
 }
 
 /* Architecture */
@@ -754,14 +653,17 @@ html[lang="et"] .arch-period [lang="en"] {
   margin-top: 2.5rem;
 }
 
-/* The decisions not in force any more, folded under one line. */
-.arch-history {
-  margin: 2.5rem 0 1.5rem;
+/* More on the matter, folded under one line. */
+.fold {
   border-top: 1px solid var(--a-rule);
   border-bottom: 1px solid var(--a-rule);
 }
 
-.arch-history summary {
+.fold + .fold {
+  border-top: 0;
+}
+
+.fold summary {
   display: flex;
   align-items: baseline;
   gap: 0.75rem;
@@ -769,6 +671,44 @@ html[lang="et"] .arch-period [lang="en"] {
   color: var(--a-text);
   font-weight: 500;
   cursor: pointer;
+}
+
+.fold summary::-webkit-details-marker {
+  display: none;
+}
+
+.fold summary::after {
+  content: '+';
+  margin-left: auto;
+  color: var(--a-accent);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.fold[open] summary::after {
+  content: '\2212';
+}
+
+.inside .fold {
+  margin-top: 2.1rem;
+}
+
+.inside .fold + .fold {
+  margin-top: 0;
+}
+
+.inside .gate .fold {
+  margin-top: 0;
+}
+
+.inside .fold > :not(summary) {
+  margin-top: 0.5rem;
+  margin-bottom: 1.75rem;
+}
+
+/* The decisions not in force any more. */
+.arch-history {
+  margin: 2.5rem 0 1.5rem;
 }
 
 .arch-history__list {
@@ -833,7 +773,11 @@ html[lang="et"] .arch-period [lang="en"] {
   font-size: 0.9rem;
 }
 
+/* The padding lifts the hit area to 44px without moving the line. */
 .arch .arch-breadcrumb a {
+  display: inline-block;
+  margin-block: -0.8rem;
+  padding-block: 0.8rem;
   color: var(--a-muted);
   text-decoration: none;
 }
@@ -1779,15 +1723,6 @@ html[lang="et"] .arch-period [lang="en"] {
   font-size: 0.8125rem;
 }
 
-.inside .arch-breadcrumb a {
-  display: inline-block;
-  padding-block: 0.4rem;
-}
-
-.inside .arch-breadcrumb {
-  margin-bottom: 1.4rem;
-}
-
 .source,
 .count {
   color: var(--a-muted);
@@ -2435,29 +2370,13 @@ body.privacy-page {
   font-weight: 600;
 }
 
-@media (max-width: 760px) {
-  :root {
-    --row-gap: 1rem;
-    --row-arrow: 1.5rem;
-  }
-
-  .project-title {
-    font-size: 1.1875rem;
-  }
-
-  .project-desc {
-    font-size: 0.875rem;
-  }
-
-}
-
 @media (max-width: 520px) {
   .privacy-page main {
     padding-top: 2.5rem;
   }
 }
 
-/* /ha/: the page's title over the Home Assistant demo, which runs in a window that fills the
+/* /ha/: the Home Assistant demo under the header, in a window that fills the
    rest of the screen (ADR-001 point 5). */
 body.ha-frame {
   display: flex;
@@ -2469,11 +2388,7 @@ body.ha-frame main {
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 32px max(40px, env(safe-area-inset-right)) 40px max(40px, env(safe-area-inset-left));
-}
-
-body.ha-frame h1 {
-  margin: 0 0 24px;
+  padding: 8px max(40px, env(safe-area-inset-right)) 40px max(40px, env(safe-area-inset-left));
 }
 
 .ha-frame__window {
@@ -2493,7 +2408,7 @@ body.ha-frame .khe-analytics-consent {
 
 @media (max-width: 1100px) {
   body.ha-frame main {
-    padding: 24px max(24px, env(safe-area-inset-right)) 24px max(24px, env(safe-area-inset-left));
+    padding: 8px max(24px, env(safe-area-inset-right)) 24px max(24px, env(safe-area-inset-left));
   }
 
   body.ha-frame .khe-analytics-consent {
@@ -2504,10 +2419,6 @@ body.ha-frame .khe-analytics-consent {
 @media (max-width: 736px) {
   body.ha-frame main {
     padding: 0;
-  }
-
-  body.ha-frame h1 {
-    display: none;
   }
 
   .ha-frame__window {
