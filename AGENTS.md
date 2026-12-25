@@ -110,8 +110,8 @@ scripts/
    `@khelias/ui/theme`, the CSS from the package, and a fix to any of them
    is made in khe-ui
    ([estate ADR-014](https://github.com/khelias/khe-architecture/blob/main/decisions/014-shared-ui-packages.md) points 6-8). A shared package holds presentation
-   only, is pinned, and is merged here by hand: a rule in
-   `renovate.json` turns automerge off for it
+   only, is pinned, and is merged here by hand: a rule in the shared preset [`guards.json`](https://github.com/khelias/khe-workspace/blob/main/renovate-presets/guards.json)
+   turns automerge off for it
    ([estate ADR-014](https://github.com/khelias/khe-architecture/blob/main/decisions/014-shared-ui-packages.md)).
 
 ## Deployment
@@ -158,10 +158,11 @@ Automated writers
 ([estate ADR-007](https://github.com/khelias/khe-architecture/blob/main/decisions/007-automated-writers.md)): Renovate
 automerges npm patch and minor updates of stable packages, 0.x patches of
 devDependencies, GitHub Actions minor and patch updates, digests and pins
-(`renovate.json`); every merge to `main` deploys, and the weekly schedule
+(`renovate.json` and the shared
+presets it extends); every merge to `main` deploys, and the weekly schedule
 redeploys from the current sources. An npm or Actions update is raised only
 once its release is three days old. Lock file maintenance is not held by
-that, so its weekly PR waits for a merge by hand. The way back from a
+that, so its monthly PR waits for a merge by hand. The way back from a
 bad merge here is a branch that reverts it (`git revert -m 1` for a merge
 commit), taken through a PR like any change, whose merge redeploys the
 previous state; a bad page from a source repo is reverted there and
