@@ -154,7 +154,7 @@
         },
       };
       const NAMES_AT = 2.45; // seconds: the boxes have landed (T1 in film/film.py)
-      const PATIENCE = 4000; // ms without a moving picture
+      let patience = 1500; // ms the film may wait for the network, all its waits together
       const SEEN_KEY = 'khe-opening';
       // Storage throws where the browser blocks it: the film then plays each time.
       const storage = (use) => { try { return use(localStorage); } catch { return null; } };
@@ -164,6 +164,7 @@
       const root = document.documentElement;
       const stage = document.querySelector('.opening__stage');
       const film = stage.querySelector('.opening__film');
+      const still = stage.querySelector('.opening__still');
       const narrow = matchMedia('(max-width: 720px)');
       const shape = narrow.matches ? 'tall' : 'wide';
       const themeNow = () => root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -172,6 +173,8 @@
       // The toggle's script writes a stored choice again as it loads, which changes nothing.
       const themeWatch = new MutationObserver(() => themeNow() !== theme && rest());
       let stall;
+      let waitingSince;
+      let gaveUp = false;
 
       function rest() {
         if (!stage.classList.contains('is-playing')) return;
@@ -184,9 +187,25 @@
         film.load();
         stage.classList.remove('is-playing', 'is-nameless');
       }
+      // A slow network drops the film; its first picture stays until the still can take its place.
+      function giveUp() {
+        gaveUp = true;
+        film.removeAttribute('src');
+        film.load();
+        Promise.race([still.decode().catch(() => {}), new Promise((done) => setTimeout(done, 2000))]).then(rest);
+      }
+      const remember = () => storage((s) => s.setItem(SEEN_KEY, 'seen'));
       function wait() {
+        if (waitingSince) return;
+        waitingSince = performance.now();
+        stall = setTimeout(giveUp, patience);
+      }
+      function move() {
+        remember();
+        if (!waitingSince) return;
         clearTimeout(stall);
-        stall = setTimeout(rest, PATIENCE);
+        patience -= performance.now() - waitingSince;
+        waitingSince = undefined;
       }
       // Before the names show, a tap is spent on ending the film: the click it turns into must not
       // open the link that lies unseen under it.
@@ -202,6 +221,7 @@
           addEventListener('pointercancel', letGo, { once: true });
           setTimeout(() => addEventListener('pointerdown', letGo, { capture: true, once: true }));
         }
+        remember();
         rest();
       }
 
@@ -211,15 +231,14 @@
         if (film.currentTime >= NAMES_AT) stage.classList.remove('is-nameless');
       });
       film.addEventListener('waiting', wait);
-      film.addEventListener('playing', () => clearTimeout(stall));
+      film.addEventListener('playing', move);
       narrow.addEventListener('change', rest);
       film.addEventListener('pause', rest); // its end, or the browser's own when the page is left
       film.addEventListener('error', rest);
       [film.src, film.poster] = FILMS[shape][theme];
       stage.classList.add('is-playing', 'is-nameless');
-      storage((s) => s.setItem(SEEN_KEY, 'seen'));
       wait();
-      film.play().catch(rest);
+      film.play().catch(() => gaveUp || rest());
     })();
   </script>
 </main>
