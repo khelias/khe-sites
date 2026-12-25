@@ -92,6 +92,8 @@ jobs:
         with:
           name: site
           path: ${{ runner.temp }}/site/
+          # .well-known/ (security.txt); the folder holds only what the build wrote
+          include-hidden-files: true
           retention-days: 1
           if-no-files-found: error
 
