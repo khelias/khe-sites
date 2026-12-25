@@ -7,6 +7,7 @@ import { fillHaPage } from './ha-page.mjs';
 import { renderLanguagePages } from './language-pages.mjs';
 import { fillSiteChrome } from './site-header.mjs';
 import { builtPages, createAssetStamper } from './asset-versions.mjs';
+import { ADDRESSES, securityTxt } from './security-txt.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const dist = join(root, 'dist');
@@ -51,6 +52,8 @@ await runReportingSourceErrors(async () => {
     await copyFile(join(root, 'src', 'shared', 'analytics-consent.js'), join(outputDir, 'assets', 'analytics-consent.js'));
     await writeFile(join(outputDir, 'assets', 'site-header.css'), siteHeaderCss);
     await copyFile(join(root, 'src', 'shared', 'site.css'), join(outputDir, 'assets', 'site.css'));
+    await mkdir(join(outputDir, '.well-known'));
+    await writeFile(join(outputDir, '.well-known', 'security.txt'), securityTxt(ADDRESSES[app]));
     for (const folder of ['fonts', 'menu']) await copyDirectory(join(dirname(packageFile('font.css')), folder), join(outputDir, 'assets', folder));
   }
 

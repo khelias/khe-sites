@@ -63,6 +63,7 @@ scripts/
   check.mjs                static checks
   last-good-sources.mjs    the check step of CI and deploy: the newest sources,
                            else the last good ones (ADR-002)
+  security-txt.mjs         /.well-known/security.txt of both sites
   architecture-sources.mjs reads khe-architecture and khe-homelab
   ha-page.mjs              fills the share card of /ha/
   architecture-model.mjs   the house's parts, what of khe-homelab they and

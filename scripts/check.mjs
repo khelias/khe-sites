@@ -12,6 +12,7 @@ import { LANGUAGE_PAGES, pageFile, pageUrl, REDIRECT } from './language-pages.mj
 import { ASSET_REFERENCE, assetVersion, builtPages as listBuiltPages } from './asset-versions.mjs';
 import { ROOM_IDS } from '@khelias/ui/rooms';
 import { themeInitScript } from '@khelias/ui/theme';
+import { ADDRESSES } from './security-txt.mjs';
 import { readPageCopy } from './site-header.mjs';
 import { COPY } from '../src/landing/architecture/copy.js';
 import { LOCALES, SITE_FOOTER_COPY, SITE_HEADER_COPY, THEME_STORAGE_KEY } from '../src/shared/site-locale.js';
@@ -722,6 +723,14 @@ await runReportingSourceErrors(async () => {
         }
       }
     }
+  }
+
+  // Each site's security.txt is there, names its own address and has not run out.
+  for (const [site, address] of Object.entries(ADDRESSES)) {
+    const txt = await readFile(join(root, 'dist', site, '.well-known', 'security.txt'), 'utf8');
+    if (!txt.includes(`Canonical: ${address}/.well-known/security.txt\n`)) throw new Error(`dist/${site}'s security.txt does not name ${address}`);
+    const left = new Date(txt.match(/^Expires: (.+)$/m)?.[1]) - Date.now();
+    if (!(left > 0 && left < 365 * 86400e3)) throw new Error(`dist/${site}'s security.txt expires at a date that is not within a year`);
   }
 
   // Each link on the landing's stage lies where the film's render put its box.
