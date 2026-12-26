@@ -11,7 +11,7 @@ export const ROOMS = [
     },
     {
         id: 'workshop',
-        name: { et: 'Töökoda', en: 'Workshop' },
+        name: { et: 'Riiul', en: 'Shelf' },
         note: { et: 'Detailid, mida ise kavandame ja prindime', en: 'Parts we design and print' },
         href: 'https://khe.ee/workshop/',
     },

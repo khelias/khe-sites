@@ -163,7 +163,7 @@ export function createLocaleController({
     const activeCopy = copy[activeLocale] || copy[fallbackLocale];
 
     if (hasRooms && (rooms || activeLocale !== builtLocale)) {
-      rooms ??= import('/assets/rooms.js?v=9199b48b7a');
+      rooms ??= import('/assets/rooms.js?v=30b8d36e5c');
       rooms.then(({ setRoomsLocale }) => setRoomsLocale(document, activeLocale));
     }
     document.documentElement.lang = activeLocale;
