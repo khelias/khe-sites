@@ -59,7 +59,7 @@ export const keyDecisions = [
 
 // The public repos that keep their own decisions; the page links the directories.
 export const repoDecisionDirs = [
-  'khe-study', 'khe-ai-adventure', 'khe-stories', 'khe-deals', 'khe-ui', 'khe-sites', 'khe-home-assistant', 'khe-house3d', 'khe-workshop',
+  'khe-study', 'khe-ai-adventure', 'khe-stories', 'khe-deals', 'khe-ui', 'khe-sites', 'khe-home-assistant', 'khe-house3d', 'khe-workshop', 'khe-retk',
 ].map((repo) => ({ repo, url: `https://github.com/khelias/${repo}/tree/main/docs/decisions` }));
 
 // The decisions in force by topic, in the order the page asks them; the five largest are listed here
