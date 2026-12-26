@@ -29,7 +29,7 @@ export const ROOMS = [
     },
     {
         id: 'study',
-        name: { et: 'Nupukas', en: 'Nupukas' },
+        name: { et: 'Lallipall', en: 'Lallipall' },
         note: { et: 'Õppemängud lastele', en: 'Learning games for children' },
         href: 'https://games.khe.ee/study/',
     },
