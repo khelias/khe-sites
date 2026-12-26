@@ -147,9 +147,9 @@ colour of the package differs from the Colors table below.
 | House | khe.ee/ha | `house` | `house` |
 | Games | the games.khe.ee hub and its privacy page | `games` | `games` |
 
-AI Seiklus (`adventure`) and Nupukas (`study`) live inside the Games room:
+AI Seiklus (`adventure`) and Lallipall (`study`) live inside the Games room:
 their colours underline their boxes on the hub, and `adventure` the `.ee` of its own
-header. Nupukas has no KHE header (estate ADR-035 point 17).
+header. Lallipall has no KHE header (estate ADR-035 point 17).
 
 `data-room` on `<html>` maps the room to two properties: `--room` for fills, `--room-text` for text, the `.ee` and the focus ring. Trips is the
 one room whose two differ: `trips` passes AA as text only just (4.6:1 on
@@ -192,7 +192,7 @@ the four it uses in both themes, so it renders on the game pages too. The
 | house-ground | #e4eaee | #070d1d | the house drawing's ground only |
 | games | #8a5b12 | #e2b253 | Games hub accent and text |
 | adventure | #9a6420 | #e5ad5e | AI Seiklus (dark only in the game) |
-| study | #2f6b3a | #7cc28a | Nupukas on the hub |
+| study | #2f6b3a | #7cc28a | Lallipall on the hub |
 
 `primary` in the frontmatter is `ink`: the family's one filled button is ink
 on paper, so no tool invents a primary hue.
