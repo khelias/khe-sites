@@ -98,10 +98,10 @@ scripts/
    (`scripts/architecture-sources.mjs`) and keeps no copy of an ADR or of
    `ESTATE.md`; only a decision's question and answer are written here
    ([estate ADR-012](https://github.com/khelias/khe-architecture/blob/main/decisions/012-estate-architecture-is-public.md)).
-6. **The landing links the khe-trips demo at `/trips/`, built and deployed
-   by khe-trips and served by khe-homelab's landing container.** Its trips
+6. **The landing links the trip atlas's demo at `/trips/`, built and published
+   by khe-retk and served by khe-homelab's landing container.** Its trips
    are invented, to real places, with a family that does not exist; nothing
-   of the family's is in it (a decision in khe-trips' own records).
+   of the family's is in it (khe-retk ADR-018).
    It is not in the sitemap and `robots.txt` does not disallow it, so a
    crawler reads its `noindex`.
 7. **Shared UI comes from versioned packages, never automerged.** The KHE
@@ -429,7 +429,7 @@ reaches khe.ee at the next deploy here.
   one per box of the landing (`film/README.md`). `/ha/`,
   `/architecture/` and `/agents/` use theirs here; `workshop`, `stories`,
   `adventure` and `trips` are linked by the pages of khe-workshop, khe-stories,
-  khe-ai-adventure and khe-trips. khe-study serves its own, and `study` stays for links sent before
+  khe-ai-adventure and khe-retk. khe-study serves its own, and `study` stays for links sent before
   2026-12-26. Chat apps keep a picture by its URL, so a
   changed one gets a new file name, there too; check wants all eight.
 - The favicon is `@khelias/ui`'s `mark.svg`, which the build copies to the
@@ -444,13 +444,13 @@ reaches khe.ee at the next deploy here.
   from the games root and keep no copy
   ([estate ADR-019](https://github.com/khelias/khe-architecture/blob/main/decisions/019-consent-banner-from-the-origin-root.md)),
   as do khe.ee/stories/ (khe-stories), khe.ee/workshop/ (khe-workshop) and
-  khe.ee/trips/ and khe.ee/r/ (khe-trips) from the khe.ee root, where a change reaches them within the
+  khe.ee/trips/ and khe.ee/r/ (khe-retk) from the khe.ee root, where a change reaches them within the
   30-day browser cache
   ([estate ADR-019](https://github.com/khelias/khe-architecture/blob/main/decisions/019-consent-banner-from-the-origin-root.md) point 5),
   so renaming or moving it, or changing its `data-analytics-token` and
   `data-analytics-privacy-url` attributes, the `khe.analyticsConsent.v1`
   storage key, `window.kheAnalyticsConsent`, `[data-analytics-preferences]`
-  or the pill's `.khe-analytics-consent` class, which khe-trips lifts above
+  or the pill's `.khe-analytics-consent` class, which khe-retk lifts above
   its phone tab bar and khe-study hangs at the top, breaks them; a breaking change goes to a new path. Its colours are its own
   `--khe-consent-*` values in both themes, which check holds equal to
   `site-header.css`, and it reads no page token, since the games define none.

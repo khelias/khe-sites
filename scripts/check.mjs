@@ -631,7 +631,7 @@ await runReportingSourceErrors(async () => {
   }
   if (!framePage.includes(`<meta property="og:image" content="${SITE}/share/house.jpg">`)) throw new Error("dist/landing/ha/index.html is not shared with the house's picture");
   if (existsSync(join(landing, 'ha', 'demo'))) throw new Error('dist/landing/ha/demo was built; khe-home-assistant publishes it');
-  // khe-stories, khe-study, khe-ai-adventure and khe-trips link these from their own pages.
+  // khe-stories, khe-study, khe-ai-adventure and khe-retk link these from their own pages.
   for (const name of ['adventure', 'agents', 'house', 'server', 'stories', 'study', 'trips', 'workshop']) {
     if (!existsSync(join(landing, 'share', `${name}.jpg`))) throw new Error(`dist/landing/share/${name}.jpg was not built`);
   }
