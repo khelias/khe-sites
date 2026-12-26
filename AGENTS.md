@@ -202,7 +202,7 @@ reaches khe.ee at the next deploy here.
   keeps the page's `?lang` so an asked language holds over a stored one, and
   swaps the `?lang` of any other `data-link` (the ADR links) to the page's
   language with `withLang`, as the build does. On games.khe.ee the key is shared with
-  Nupukas and AI Seiklus; its pages and `/ha/`, translating in place,
+  Lallipall and AI Seiklus; its pages and `/ha/`, translating in place,
   start in Estonian (ADR-001 point 8), and every room link carries a
   `?lang` whether or not one was.
 - Build and check read their sources at build time: `ARCHITECTURE_ROOT`
@@ -427,9 +427,10 @@ reaches khe.ee at the next deploy here.
   `data-i18n-aria` key of the source page is missing from its `et` or `en`.
 - `src/landing/share/` holds the pictures that chats show for a shared link,
   one per box of the landing (`film/README.md`). `/ha/`,
-  `/architecture/` and `/agents/` use theirs here; `workshop`, `stories`, `study`,
-  `adventure` and `trips` are linked by the pages of khe-workshop, khe-stories, khe-study,
-  khe-ai-adventure and khe-trips. Chat apps keep a picture by its URL, so a
+  `/architecture/` and `/agents/` use theirs here; `workshop`, `stories`,
+  `adventure` and `trips` are linked by the pages of khe-workshop, khe-stories,
+  khe-ai-adventure and khe-trips. khe-study serves its own, and `study` stays for links sent before
+  2026-12-26. Chat apps keep a picture by its URL, so a
   changed one gets a new file name, there too; check wants all eight.
 - The favicon is `@khelias/ui`'s `mark.svg`, which the build copies to the
   landing's `/logo.svg` (a bump of the package changes it); the share images
