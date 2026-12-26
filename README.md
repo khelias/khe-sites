@@ -23,7 +23,7 @@ anyone curious how one family's sites and homelab fit together.
 - [khe.ee/ha](https://khe.ee/ha/) - the Home Assistant 3D house view on a
   made-up house, which
   [khe-home-assistant](https://github.com/khelias/khe-home-assistant) publishes
-- [khe.ee/workshop](https://khe.ee/workshop/) - Töökoda, the household's
+- [khe.ee/workshop](https://khe.ee/workshop/) - Riiul (Shelf), the household's
   printable parts, which
   [khe-workshop](https://github.com/khelias/khe-workshop) publishes
 - [games.khe.ee](https://games.khe.ee) - the launcher that links into the
