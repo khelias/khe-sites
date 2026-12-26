@@ -95,7 +95,7 @@ export const COPY = {
     agentsPlans: 'plans,',
     agentsSource: 'Source: the plan files and GitHub.',
     agentsRunTitle: 'Where the agents run',
-    agentsRunSteered: '<strong>When I steer:</strong> in a VM on the home server, in a sandbox that reaches only a few allowed services. Every ssh connection and Home Assistant command waits for my tap on the phone.',
+    agentsRunSteered: '<strong>When I steer:</strong> in a VM on the home server, or on my laptop when the work needs a screen. In the VM a sandbox reaches only a few allowed services, and every ssh connection and Home Assistant command waits for my tap on the phone.',
     agentsRunAway: '<strong>When I am away:</strong> on GitHub\'s machines. The agent\'s token can only read; steps with no model do the writing.',
     agentsWeakTitle: 'Where it is weak',
     agentsWeak1: '<strong>The same model checks itself.</strong> A separate agent is a fresh look, but the same model.',
