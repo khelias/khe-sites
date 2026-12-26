@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="/assets/site-header.css?v=bdab5ce565">
   <link rel="stylesheet" href="/assets/site.css?v=e79c12f274">
   <script defer src="/assets/analytics-consent.js?v=a636e01dbc" data-analytics-token="58734ed4ae1e4b4e8a8f8f7d50ff74f2" data-analytics-privacy-url="/en/privacy/"></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://khe.ee/architecture/decisions/001/#article","url":"https://khe.ee/architecture/decisions/001/","headline":"ADR-001: Repo-per-product, not monorepo","datePublished":"2026-12-24","inLanguage":"en","isPartOf":{"@id":"https://khe.ee/#website"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://khe.ee/architecture/decisions/001/#article","url":"https://khe.ee/architecture/decisions/001/","headline":"ADR-001: Repo-per-product, not monorepo","datePublished":"2026-12-26","inLanguage":"en","isPartOf":{"@id":"https://khe.ee/#website"}}</script>
 </head>
 <body class="architecture-page" data-page="decision">
 
@@ -70,7 +70,7 @@
   <h1><span class="choice__q"><span data-i18n="q001">All the code in one repository, or one for each app?</span></span> <span class="choice__a"><span data-i18n="a001">One for each.</span></span></h1>
     <div class="choice__pair"><div><img src="/architecture/decisions/pairs/repos-a.webp?v=7a42a59180" width="1040" height="758" alt=""><p><strong data-i18n="whyLabel">Why</strong> <span data-i18n="why001">Changing one app does not touch the others, and each is updated at its own pace.</span></p><p><strong data-i18n="priceLabel">At what price</strong> <span data-i18n="price001">Every repository has to take in a shared change separately, such as a new page header.</span></p></div><div><img src="/architecture/decisions/pairs/repos-b.webp?v=b9841dd819" width="1040" height="758" alt=""><p><strong data-i18n="otherLabel">The other way</strong> <span data-i18n="other001">One big repository. Then the public and the private code would sit together.</span></p></div></div>
   <div class="arch-decision__text">
-    <p class="arch-full" data-i18n="decisionFull">The decision in full</p><h2 class="arch-decision__title"><span lang="en">Repo-per-product, not monorepo</span></h2><p class="arch-facts">ADR-001, <span data-i18n="statusAccepted">Accepted</span>, <time datetime="2026-12-24">2026-12-24</time>, <a href="https://github.com/khelias/khe-architecture/blob/main/decisions/001-repo-per-product.md" data-i18n="sourceOnGithub">On GitHub</a></p>
+    <p class="arch-full" data-i18n="decisionFull">The decision in full</p><h2 class="arch-decision__title"><span lang="en">Repo-per-product, not monorepo</span></h2><p class="arch-facts">ADR-001, <span data-i18n="statusAccepted">Accepted</span>, <time datetime="2026-12-26">2026-12-26</time>, <a href="https://github.com/khelias/khe-architecture/blob/main/decisions/001-repo-per-product.md" data-i18n="sourceOnGithub">On GitHub</a></p>
 
     <article class="arch-adr" lang="en">
 <h2 id="context">Context</h2>
@@ -83,7 +83,7 @@
 <p>A public product with static pages has no homelab runner: its CI commits the built pages to a branch and a ready-made container in the homelab fetches it every two minutes, so neither side can start work on the other. The committing job is one reusable workflow in <code>khe-homelab</code>, pinned by commit and moved by hand (amended 2026-12-25). <code>khe-home-assistant</code> needs its runner for the house's config and publishes its demo with it.</p>
 <p>A new repo, and each part of one, is public unless family data, a licence or a business keeps it private, and then only that part is private (amended 2026-12-24).</p>
 <p>Deliberate exceptions:</p>
-<ul><li><code>khe-sites</code> holds two sites, <code>khe.ee</code> and the <code>games.khe.ee</code> launcher, in one repo. They share a build and assets, and are deployed as two independent sites.</li><li>A product whose code is public and whose data is private has a repo for each, as the stories (<a href="/architecture/decisions/031/?lang=en" data-link="decision">ADR-031</a>) and the workshop (<a href="/architecture/decisions/056/?lang=en" data-link="decision">ADR-056</a>) do.</li><li><code>khe-meta</code> holds no product; it is the cross-repo layer.</li><li>The <a href="https://github.com/khelias/khe-workspace"><code>khe-workspace</code></a> repo gives an AI coding agent one root over all repos, with the repos cloned into it. It holds no product code: git, CI, deploys and visibility stay per repo.</li></ul>
+<ul><li><code>khe-sites</code> holds two sites, <code>khe.ee</code> and the <code>games.khe.ee</code> launcher, in one repo. They share a build and assets, and are deployed as two independent sites.</li><li>A product whose code is public and whose data is private has a repo for each: the stories (<a href="/architecture/decisions/031/?lang=en" data-link="decision">ADR-031</a>), the workshop (<a href="/architecture/decisions/056/?lang=en" data-link="decision">ADR-056</a>) and the trip atlas (<a href="/architecture/decisions/054/?lang=en" data-link="decision">ADR-054</a>).</li><li><code>khe-meta</code> holds no product; it is the cross-repo layer.</li><li>The <a href="https://github.com/khelias/khe-workspace"><code>khe-workspace</code></a> repo gives an AI coding agent one root over all repos, with the repos cloned into it. It holds no product code: git, CI, deploys and visibility stay per repo.</li></ul>
 <h2 id="alternatives-considered">Alternatives considered</h2>
 <ul><li><strong>A homelab runner per public product.</strong> Faster by minutes, but installed by hand for each, and a stranger's pull request could reach for it.</li><li><strong>Static pages as images (<a href="/architecture/decisions/008/?lang=en" data-link="decision">ADR-008</a>).</strong> No runner, but a base image to patch, a scan, a GitHub App and a pin commit for every push.</li><li><strong>One monorepo.</strong> One visibility for private and public products, one CI for unrelated deploys, and public reference projects that could not be cloned on their own.</li></ul>
 <h2 id="consequences">Consequences</h2>
@@ -107,6 +107,6 @@
   </div>
 </footer>
 
-<script type="module" src="/architecture/architecture.js?v=25abcfe4e3"></script>
+<script type="module" src="/architecture/architecture.js?v=b921da2621"></script>
 </body>
 </html>
