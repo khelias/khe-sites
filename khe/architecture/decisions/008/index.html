@@ -68,7 +68,7 @@
 <main class="arch arch-decision">
   <p class="arch-breadcrumb"><a href="/en/architecture/decisions/?lang=en" data-link="register">&larr; <span data-i18n="backToRegister">All the choices</span></a></p>
   <h1><span class="choice__q"><span data-i18n="q008">Where are our own programs for the server put together?</span></span> <span class="choice__a"><span data-i18n="a008">On GitHub, not on the home server.</span></span></h1>
-    <div class="choice__pair"><div><img src="/architecture/decisions/pairs/build-a.webp?v=695aa99984" width="1040" height="758" alt=""><p><strong data-i18n="whyLabel">Why</strong> <span data-i18n="why008">Each version is checked first. If it still turns out wrong, one change brings the previous one back.</span></p><p><strong data-i18n="priceLabel">At what price</strong> <span data-i18n="price008">Each new version passes through two code repositories before it runs.</span></p></div><div><img src="/architecture/decisions/pairs/build-b.webp?v=a1e87f4475" width="1040" height="758" alt=""><p><strong data-i18n="otherLabel">The other way</strong> <span data-i18n="other008">Put them together on the server itself. That is how it began, but then there was no earlier version to go back to.</span></p></div></div>
+    <div class="choice__pair"><div><img src="/architecture/decisions/pairs/build-a.webp?v=695aa99984" width="1040" height="758" alt=""><p><strong data-i18n="whyLabel">Why</strong> <span data-i18n="why008">Each version is checked first. If it still turns out wrong, one change brings the previous one back.</span></p><p><strong data-i18n="priceLabel">The cost</strong> <span data-i18n="price008">Each new version passes through two code repositories before it runs.</span></p></div><div><img src="/architecture/decisions/pairs/build-b.webp?v=a1e87f4475" width="1040" height="758" alt=""><p><strong data-i18n="otherLabel">The alternative</strong> <span data-i18n="other008">Put them together on the server itself. That is how it began, but then there was no earlier version to go back to.</span></p></div></div>
   <div class="arch-decision__text">
     <p class="arch-full" data-i18n="decisionFull">The decision in full</p><h2 class="arch-decision__title"><span lang="en">Container images are built in CI, published to GHCR and pinned in khe-homelab</span></h2><p class="arch-facts">ADR-008, <span data-i18n="statusAccepted">Accepted</span>, <time datetime="2026-12-26">2026-12-26</time>, <a href="https://github.com/khelias/khe-architecture/blob/main/decisions/008-container-images.md" data-i18n="sourceOnGithub">On GitHub</a></p>
 
@@ -101,6 +101,6 @@
   </div>
 </footer>
 
-<script type="module" src="/architecture/architecture.js?v=ef9b6a7600"></script>
+<script type="module" src="/architecture/architecture.js?v=809c5a9e71"></script>
 </body>
 </html>
