@@ -354,13 +354,20 @@ await runReportingSourceErrors(async () => {
     }
   }
 
-  // A box on the landing has the name its room has in the menu and on its own page.
-  const landingCopy = readPageCopy(await readFile(join(root, 'src/landing/index.html'), 'utf8'), 'src/landing/index.html');
+  // A box on the landing has the name and the logo its room has in the menu and on its own page.
+  // The logo is an empty span that the header's CSS fills, so a wrong id would only show as a gap.
+  const landingHtml = await readFile(join(root, 'src/landing/index.html'), 'utf8');
+  const headerCss = await readFile(join(root, 'dist/landing/assets/site-header.css'), 'utf8');
+  const landingCopy = readPageCopy(landingHtml, 'src/landing/index.html');
   for (const { id, name } of BOXES) {
     for (const locale of LOCALES) {
       const box = landingCopy[locale][`${id}Title`];
       if (box !== name[locale]) throw new Error(`src/landing/index.html calls the ${id} box "${box}" in ${locale}, the menu "${name[locale]}"`);
     }
+    if (!landingHtml.includes(`<span class="site-header__logo" data-khe-logo="${id}" aria-hidden="true"></span><span data-i18n="${id}Title">`)) {
+      throw new Error(`src/landing/index.html lacks the ${id} logo before its name`);
+    }
+    if (!headerCss.includes(`.site-header__logo[data-khe-logo="${id}"]`)) throw new Error(`site-header.css draws no ${id} logo`);
   }
 
   await import(pathToFileURL(join(root, 'src/shared/site-locale.js')).href);
