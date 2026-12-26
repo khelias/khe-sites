@@ -232,7 +232,7 @@ reaches khe.ee at the next deploy here.
   (khe-home-assistant ADR-003), so `/ha/` translates in place (ADR-001 point
   5). The old `/house3d/` answers 301 to the same path under `/ha/`
   (khe-homelab's landing nginx).
-- `/workshop/` is Töökoda, the household's printed parts, which khe-workshop builds and
+- `/workshop/` is Riiul (Shelf in English), the household's printed parts, which khe-workshop builds and
   publishes from its own `main` with its own copy of `@khelias/ui` ([estate
   ADR-056](https://github.com/khelias/khe-architecture/blob/main/decisions/056-the-workshop-publishes-its-own-rooms.md)),
   so check fails on a built `workshop/`. It links two files from here, `/assets/analytics-consent.js`

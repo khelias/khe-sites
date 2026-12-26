@@ -244,7 +244,7 @@ the header, the menu's button, the names and the switcher, is ink and muted.
 
 The KHE.ee mark leads to the khe.ee front page from every page that has it. After it,
 on every page but the khe.ee landing, a chevron opens the menu, and then come
-the page's logo and its name ("⌄ [logo] Töökoda"), the same on every page and at
+the page's logo and its name ("⌄ [logo] Riiul"), the same on every page and at
 every width; a room's inner pages keep the room's name, and their own is their
 heading. The privacy and 404 pages of khe.ee belong to no app and show the chevron
 alone. The menu is the landing's eight boxes, three to a row, each with its app's
