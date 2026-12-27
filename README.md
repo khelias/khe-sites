@@ -60,10 +60,9 @@ homelab does not.
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE), except the parts shown in the landing's opening
-(`src/landing/opening/`), which keep the licences they have in
-[khe-workshop](https://github.com/khelias/khe-workshop/blob/main/LICENSE-MODELS):
-the Estonia puzzle and the relief egg are CC BY-NC 4.0, the Soma egg and the
-yarn bowl CC BY 4.0. The puzzle's shape is from the open data of the
+The code is MIT, see [LICENSE](LICENSE). The words, pictures and films of the
+two sites are not: all rights to them are reserved, except the parts with a
+licence of their own, both listed in [LICENSE-CONTENT](LICENSE-CONTENT). The
+Estonia puzzle's shape in the landing's opening is from the open data of the
 [Republic of Estonia Land and Spatial Development Board](https://geoportaal.maaruum.ee/opendata-licence)
 and [Natural Earth](https://www.naturalearthdata.com).

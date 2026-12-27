@@ -98,13 +98,16 @@ scripts/
    (`scripts/architecture-sources.mjs`) and keeps no copy of an ADR or of
    `ESTATE.md`; only a decision's question and answer are written here
    ([estate ADR-012](https://github.com/khelias/khe-architecture/blob/main/decisions/012-estate-architecture-is-public.md)).
-6. **The landing links the trip atlas's demo at `/trips/`, built and published
+6. **The code is MIT, the words, pictures and films are not**
+   (`LICENSE-CONTENT`): content that joins with a licence of its own is named
+   there.
+7. **The landing links the trip atlas's demo at `/trips/`, built and published
    by khe-retk and served by khe-homelab's landing container.** Its trips
    are invented, to real places, with a family that does not exist; nothing
    of the family's is in it (khe-retk ADR-018).
    It is not in the sitemap and `robots.txt` does not disallow it, so a
    crawler reads its `noindex`.
-7. **Shared UI comes from versioned packages, never automerged.** The KHE
+8. **Shared UI comes from versioned packages, never automerged.** The KHE
    site header, its theme toggle and the site footer are `@khelias/ui` from
    khe-ui, a devDependency pinned exactly: their markup comes from
    `renderSiteHeader` and `renderSiteFooter`, the theme rules from
