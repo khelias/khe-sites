@@ -103,7 +103,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: khelias/khe-workspace
-          ref: e975e7aeb0d11ac4a818fc9c4eb10b91df52c105
+          ref: fba8c66dbab0817ba8e404e2d66ee44290c724dd
           path: .sources/khe-workspace
           persist-credentials: false
 
