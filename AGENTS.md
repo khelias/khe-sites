@@ -444,7 +444,7 @@ reaches khe.ee at the next deploy here.
   not secrets. The beacon loads only after the visitor consents in the
   banner, `src/shared/analytics-consent.js`, served on both origins at
   `/assets/analytics-consent.js`. /study and /adventure load it unstamped
-  from the games root and keep no copy
+  from the games root and keep no copy; lallipall.ee (khe-study) serves it from its own root
   ([estate ADR-019](https://github.com/khelias/khe-architecture/blob/main/decisions/019-consent-banner-from-the-origin-root.md)),
   as do khe.ee/stories/ (khe-stories), khe.ee/workshop/ (khe-workshop) and
   khe.ee/trips/ and khe.ee/r/ (khe-retk) from the khe.ee root, where a change reaches them within the
