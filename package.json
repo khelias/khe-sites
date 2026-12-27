@@ -10,7 +10,7 @@
     "check:sources": "node scripts/build.mjs && node scripts/check.mjs"
   },
   "engines": {
-    "node": ">=24"
+    "node": ">=26"
   },
   "devDependencies": {
     "@khelias/ui": "0.18.1"

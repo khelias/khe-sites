@@ -9,7 +9,7 @@ Static source for two independently deployed sites: `khe.ee` from
 game apps (`khe-study`, `khe-ai-adventure`) live and deploy in their own
 repos.
 
-Plain HTML, CSS and vanilla JS, built by Node 24 scripts. No framework, no
+Plain HTML, CSS and vanilla JS, built by Node 26 scripts. No framework, no
 bundler. One devDependency, `@khelias/ui` (the KHE site header with its
 rooms menu and theme toggle, the site footer and the design check), pinned
 exactly; run `npm ci` before building.
