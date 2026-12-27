@@ -1,0 +1,36 @@
+Rights to the words and pictures of khe.ee and games.khe.ee
+
+Copyright (c) 2026 Kaido Henrik Elias. All rights reserved.
+
+The MIT licence in LICENSE covers this repository's code. It does not cover the
+content of the two sites:
+
+- the words the pages show, in both languages, wherever they are kept in src/
+  and scripts/
+- the pictures and films in src/ and docs/
+
+The content may be read and linked to. Beyond what the law and GitHub's Terms of
+Service allow, it may not be copied, changed, published, distributed or sold
+without written permission from the copyright holder.
+
+The scenes in film/ that the films are rendered with are code, under MIT.
+
+Some of the content has a licence of its own, which holds instead:
+
+- The printed parts that some pictures and films show, those in the landing's
+  opening among them, keep as models the licences they have in khe-workshop,
+  https://github.com/khelias/khe-workshop/blob/main/LICENSE-MODELS: the Estonia
+  puzzle and the relief egg are CC BY-NC 4.0, the Soma egg and the yarn bowl
+  CC BY 4.0. The pictures and films of them are reserved.
+- The KHE mark, the rooms' logos and the menu's small pictures are under the
+  licence of @khelias/ui, which holds them. The menu's are cut from a picture
+  here, and that picture is reserved.
+- The excerpts of khe-workspace's files on /agents/inside/ are under that
+  repository's MIT licence.
+- The text of the decisions and the estate index, which the build reads from
+  khe-architecture and khe-homelab, is under those repositories' licences.
+- The portrait (src/landing/portrait.*) belongs to whoever holds the rights to
+  the photo. It is not under MIT either.
+
+Versions published before this file was added (27 December 2026) stay under the
+licence they came with.
