@@ -21,7 +21,8 @@
     try {
       const url = new URL(privacyUrl, window.location.origin);
       url.searchParams.set('lang', locale);
-      return `${url.pathname}${url.search}${url.hash}`;
+      // lallipall.ee links to the notice on games.khe.ee, so another origin has to stay in the link.
+      return url.origin === window.location.origin ? `${url.pathname}${url.search}${url.hash}` : url.href;
     } catch {
       return `/privacy?lang=${locale}`;
     }
