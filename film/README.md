@@ -2,9 +2,11 @@
 
 The Blender scenes behind khe.ee's first six seconds, the pictures of its
 shared links, the rooms on `/agents/`, the server's room on
-`/architecture/` and the stages on `/architecture/decisions/`. Nothing here is deployed; the results are in
+`/architecture/`, the stages on `/architecture/decisions/` and the shelf on
+`/architecture/services/`. Nothing here is deployed; the results are in
 `src/landing/opening/`, `src/landing/share/`, `src/landing/agents/rooms/`,
-`src/landing/architecture/server/` and `src/landing/architecture/decisions/pairs/`. `kit.py` holds the helpers they share.
+`src/landing/architecture/server/`, `src/landing/architecture/decisions/pairs/`
+and `src/landing/architecture/services/`. `kit.py` holds the helpers they share.
 
 It runs on a Mac with Blender 5.3 (another place: `BLENDER`) and an Apple font,
 beside checkouts of khe-house3d (the demo house) and khe-workshop (the printed
@@ -100,4 +102,16 @@ parts' names go on the page.
 seconds each at this size.
 
     film/render.sh pair:door-a pair/door-a 1040 758 96
-    python film/enc_pairs.py                                    # every render to its picture
+    python film/enc_stills.py                                   # every render to its picture
+
+## The shelf on /architecture/services/
+
+`shelf.py` models a thing for each program: six stand on the shelf, `wide` and
+`tall`, and all twelve alone, by the program's id in
+`scripts/architecture-model.mjs`. A few seconds each. The names' places under the
+things are `.shelf` in `site.css`.
+
+    film/render.sh shelf:wide shelf/shelf-wide 2160 780 96
+    film/render.sh shelf:tall shelf/shelf-tall 1170 1100 96
+    film/render.sh shelf:immich shelf/immich 416 416 96
+    python film/enc_stills.py                                   # every render to its picture

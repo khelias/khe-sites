@@ -31,6 +31,25 @@ Some of the content has a licence of its own, which holds instead:
   khe-architecture and khe-homelab, is under those repositories' licences.
 - The portrait (src/landing/portrait.*) belongs to whoever holds the rights to
   the photo. It is not under MIT either.
+- The logos in src/landing/architecture/services/logos/ belong to the programs'
+  owners and stand there unaltered, to name each program:
+  - Immich, https://github.com/immich-app/immich (design/, AGPL-3.0)
+  - Vaultwarden, https://github.com/dani-garcia/vaultwarden (resources/, AGPL-3.0)
+  - Paperless-ngx, https://github.com/paperless-ngx/paperless-ngx (docs/assets/, GPL-3.0)
+  - Home Assistant, a trademark of the Open Home Foundation, for uses that sell
+    nothing: https://contributors.home-assistant.io/brand/name-and-logo/
+  - Proxmox, a registered trademark of Proxmox Server Solutions GmbH, in texts
+    about its products: https://www.proxmox.com/en/about/company-details/media-kit
+  - Nginx Proxy Manager, https://github.com/NginxProxyManager/nginx-proxy-manager
+    (frontend/, MIT, Copyright (c) 2017)
+  - Uptime Kuma, https://github.com/louislam/uptime-kuma (public/, MIT,
+    Copyright (c) 2021 Louis Lam)
+  Five programs stand without theirs: Cloudflare allows only its name
+  (https://www.cloudflare.com/trademark/), Grafana asks for a licence
+  (https://grafana.com/trademark-policy/), TREK keeps its logo out of its open
+  licence (TRADEMARKS.md in its repository), AdGuard wants to be told first
+  (https://adguard.com/kb/miscellaneous/contribute/writing-about-adguard/), and
+  Tailscale states no terms that we found.
 
 Versions published before this file was added (27 December 2026) stay under the
 licence they came with.

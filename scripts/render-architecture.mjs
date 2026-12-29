@@ -1,8 +1,9 @@
+import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { agentsMarkers, agentsMetrics, both, insideMarkers } from './agents-pages.mjs';
-import { decisionClusters, houseParts, keyDecisions, repoDecisionDirs, reposOffPage, resilienceAnswers, serviceGroupParts } from './architecture-model.mjs';
+import { allPrograms, decisionClusters, houseParts, keyDecisions, programs, repoDecisionDirs, reposOffPage, resilienceAnswers, serviceGroupParts } from './architecture-model.mjs';
 import { replaceMarker, SITE, SourceError } from './architecture-sources.mjs';
 import { adrLinkRewriter, escapeHtml, renderInlineMarkdown, renderMarkdown } from './markdown.mjs';
 import { MENU_ROOMS, roomHref } from '@khelias/ui/rooms';
@@ -53,6 +54,10 @@ export function modelMismatches(sources) {
     if (!parts.length || parts.some((part) => !houseParts[part])) problems.push(`The service group ${group} has no part in the house on /architecture/`);
   }
   const publicRepos = sources.repos.filter((repo) => repo.visibility === 'public').map((repo) => repo.name);
+  for (const { id, repo, setup } of allPrograms) {
+    if (repo ? !publicRepos.includes(repo) : !existsSync(join(sources.homelabRoot, setup))) problems.push(`The page /architecture/services/ links ${repo ?? `khe-homelab's ${setup}`} for ${id}, which is not there`);
+    if (!COPY.en[`${id}Other1`]) problems.push(`The program ${id} on /architecture/services/ has no other choice: add ${id}Other1 to copy.js, in both languages`);
+  }
   for (const [locale, copy] of Object.entries(COPY)) {
     compare([...linkedRepos(copy), ...reposOffPage], publicRepos, 'public repo', 'ESTATE.md', `The table on /architecture/ (copy.js COPY.${locale}) with reposOffPage`);
   }
@@ -236,6 +241,33 @@ function renderSplit() {
   return `<table><thead><tr><td></td>${i18n('splitPublic', 'th', ' scope="col"')}${i18n('splitPrivate', 'th', ' scope="col"')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
 }
 
+const PROGRAM_FILES = '/architecture/services/';
+const setupUrl = ({ setup, repo }) => (repo ? `https://github.com/khelias/${repo}` : `https://github.com/khelias/khe-homelab/${/\.\w+$/.test(setup) ? 'blob' : 'tree'}/main/${setup}`);
+
+// One program: its thing with its owner's logo, its name, what it is, then why this one, what else there
+// is and what to reckon with. The six on the shelf stand under the need each one meets.
+function renderProgram(program, under) {
+  const { id, name, logo, site } = program;
+  // The link beside the name says it in words.
+  const badge = logo ? `<a class="program__logo program__logo--${logo}" href="${site}" tabindex="-1" aria-hidden="true"><img src="${PROGRAM_FILES}logos/${id}.svg" width="42" height="42" alt="" loading="lazy"></a>` : '';
+  const thing = `<div class="program__thing"><img src="${PROGRAM_FILES}${id}.webp" width="416" height="416" alt="" loading="lazy">${badge}</div>`;
+  const words = typeof name === 'string' ? escapeHtml(name) : both(name.et, name.en);
+  const title = under ? `<h3 class="program__name">${words}</h3>` : `<h2 class="program__name">${i18n(`${id}Need`, 'span', ' class="program__need"')} ${words}</h2>`;
+  const others = Object.keys(COPY.en).filter((key) => key.startsWith(`${id}Other`)).map((key) => `<dd data-i18n-html="${key}"></dd>`);
+  const facts = [['servicesWhy', i18n(`${id}Why`, 'dd')], [under ? 'servicesOthersUnder' : 'servicesOthers', others.join('')], ['servicesMind', i18n(`${id}Mind`, 'dd')]]
+    .map(([label, body]) => `<div>${i18n(label, 'dt')}${body}</div>`);
+  const links = `<p class="program__links"><a href="${setupUrl(program)}"><svg class="github-mark" aria-hidden="true" focusable="false"><use href="#github"/></svg>${i18n('servicesSetup')}</a><a href="${site}">${i18n('servicesSite')}</a></p>`;
+  return `<li class="program" id="${id}">${thing}${title}${i18n(`${id}What`, 'p', ' class="program__what"')}<dl>${facts.join('')}</dl>${links}</li>`;
+}
+
+const renderPrograms = (list, under) => `<ul class="programs${under ? ' programs--under' : ''}">${list.map((program) => renderProgram(program, under)).join('')}</ul>`;
+
+// The shelf, each thing's name a link to its program below.
+function renderShelf() {
+  const names = programs.shelf.map(({ id }) => `<li class="shelf__name--${id}"><a href="#${id}">${i18n(`${id}Need`)}</a></li>`);
+  return `<nav class="shelf" aria-label="Programmid riiulil" data-i18n-aria="servicesShelf"><picture><source media="(max-width: 720px)" srcset="${PROGRAM_FILES}shelf-tall.webp" width="1170" height="1100"><img src="${PROGRAM_FILES}shelf-wide.webp" width="2160" height="780" alt="" fetchpriority="high"></picture><ul>${names.join('')}</ul></nav>`;
+}
+
 // Fills every empty data-metric element; a name the values lack fails the build.
 function fillMetrics(html, values, file) {
   return fillEmpty(html, 'data-metric', (attribute, name) => {
@@ -256,6 +288,7 @@ export const ARCHITECTURE_PAGES = [
       'product-decisions': renderProductDecisions(),
     }),
   },
+  { path: 'architecture/services/index.html', page: 'services', markers: () => ({ shelf: renderShelf() + renderPrograms(programs.shelf, false), under: renderPrograms(programs.under, true) }) },
   {
     path: 'agents/index.html',
     page: 'agents',

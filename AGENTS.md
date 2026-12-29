@@ -5,7 +5,7 @@ Workspace-wide rules (push, review, docs, estate ADRs) are in [khe-workspace
 
 Static source for two independently deployed sites: `khe.ee` from
 `src/landing/` (with the estate architecture pages at `/architecture/`,
-`/architecture/decisions/`, `/agents/` and `/agents/inside/`) and `games.khe.ee` from `src/games/`, the launcher shell. The
+`/architecture/decisions/`, `/architecture/services/`, `/agents/` and `/agents/inside/`) and `games.khe.ee` from `src/games/`, the launcher shell. The
 game apps (`khe-study`, `khe-ai-adventure`) live and deploy in their own
 repos.
 
@@ -44,11 +44,13 @@ stricter and stays.
 src/
   landing/   khe.ee
     architecture/  the home server page: copy.js (en/et strings of all
-             four architecture pages), architecture.js; server/ has its
+             five architecture pages), architecture.js; server/ has its
              pictures and films
       decisions/   the decisions as questions and answers, rendered at
              build time; pairs/ has the five largest ones' stages; the ADR
              pages are built beside it
+      services/    what to run on a home server: a thing for each program,
+             logos/ has their owners' logos
     ha/      the page around khe-home-assistant's demo
     agents/  agentic development (home room): how a change is made, as
              five rooms, where the agents run; rooms/ has the films
@@ -56,8 +58,8 @@ src/
   games/     games.khe.ee launcher shell
   shared/    cross-site assets, copied into each site's /assets/ at build
 film/        the Blender scenes of the landing's opening, the rooms on
-             /agents/, the server's room and the decisions' stages; never
-             deployed
+             /agents/, the server's room, the decisions' stages and the shelf of
+             programs; never deployed
 scripts/
   build.mjs                build dist/
   check.mjs                static checks
@@ -67,8 +69,8 @@ scripts/
   architecture-sources.mjs reads khe-architecture and khe-homelab
   ha-page.mjs              fills the share card of /ha/
   architecture-model.mjs   the house's parts, what of khe-homelab they and
-                           the answers stand for, the decisions' topics
-  render-architecture.mjs  fills the four architecture pages, renders the ADR
+                           the answers stand for, the decisions' topics, the programs
+  render-architecture.mjs  fills the five architecture pages, renders the ADR
                            pages and their sitemap entries
   agents-pages.mjs         what the two agents pages are filled with
   language-pages.mjs       the khe.ee pages built once per language: head,
@@ -210,7 +212,7 @@ reaches khe.ee at the next deploy here.
   `?lang` whether or not one was.
 - Build and check read their sources at build time: `ARCHITECTURE_ROOT`
   (khe-architecture: `ESTATE.md`, `decisions/`, `metrics/agent-loop.json`) and `HOMELAB_ROOT`
-  (khe-homelab: compose files, the `## Resilience` list in its `ARCHITECTURE.md`), else the sibling
+  (khe-homelab: compose files, the `## Resilience` list in its `ARCHITECTURE.md`, the paths the services page links), else the sibling
   checkouts next to the main checkout (found through the git common dir, so
   a worktree works). A missing source fails the build naming the variable;
   there is no committed snapshot. CI and deploy check both out into
@@ -313,14 +315,14 @@ reaches khe.ee at the next deploy here.
   private, fails the build here. The private side is
   words by hand (`<room>Private` in `copy.js`), which nothing checks: reread
   them when a repo joins or changes sides.
-- The four pages share `copy.js`, `architecture.js` and the
+- The five pages share `copy.js`, `architecture.js` and the
   `architecture-page` body class; `body[data-page]` picks each one's title
   and description (`title` for the server page, `<page>PageTitle` for the
   others). `/architecture/` (server room; `DESIGN.md` "The server's room"): the
   room with its four answers, the house taken apart (`#estate`), what is public
   and what is private (`#public`), the weak spots
   (`#uptime`) and a line to the decisions and agents pages (`#shipping`); the
-  ids are older links' addresses.
+  ids are older links' addresses. A picture under the house links the programs.
   `/architecture/decisions/` (server room; `DESIGN.md` "The decisions"): every
   decision in force (Proposed, Accepted) once, as a question and its answer,
   `q<id>` and `a<id>` in `copy.js`. The five in `keyDecisions` in the model
@@ -345,6 +347,12 @@ reaches khe.ee at the next deploy here.
   that is not whole (`parseAgentLoop`; `parseAgentCost` for `metrics/agent-cost.json`, whose months and shares `/agents/inside/` shows) and fills each `data-metric` element;
   check fails on an empty one. A sentence with a number is split around it in
   `copy.js`, since the page's script writes its strings again.
+- `/architecture/services/` (server room; `DESIGN.md` "The shelf"): the programs we run, from
+  `programs` in the model, with their words in `copy.js` (`<id>What`, `<id>Why`, `<id>Other1` and on,
+  `<id>Mind`). The build fails when a khe-homelab path it links is gone; nothing notices when a comparison
+  goes stale, so reread a program's words when its entry in khe-homelab's `docs/service-choices.md` changes.
+  A logo joins only where its owner's terms allow it; `LICENSE-CONTENT` has them, for the five left out too. A new program is a thing in `film/shelf.py`, an entry in
+  `programs` and its words.
 - `scripts/agents-pages.mjs` renders `/agents/` and, behind its strip,
   `/agents/inside/` (home room; `DESIGN.md` "The layers"). The checks' counts
   are the snapshot's; the skills' sessions and the "before" counts are counted

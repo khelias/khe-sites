@@ -57,6 +57,32 @@ export const keyDecisions = [
   { id: '023', pair: 'press' },
 ];
 
+// The programs on /architecture/services/: the six on the shelf, then those that keep them running.
+// `setup` is what of khe-homelab the page links, and the build fails when it is gone; `repo` is a repo of
+// its own, linked instead. Each has its thing, services/<id>.webp, and its words in copy.js: <id>Need for
+// the six, <id>What, <id>Why, <id>Other1 and on, <id>Mind. `logo` says that its owner's file,
+// services/logos/<id>.svg, stands on it, and how: only where LICENSE-CONTENT names why it may.
+export const programs = {
+  shelf: [
+    { id: 'immich', name: 'Immich', logo: 'tile', site: 'https://immich.app', setup: 'services/media/immich' },
+    { id: 'vaultwarden', name: 'Vaultwarden', logo: 'tile', site: 'https://github.com/dani-garcia/vaultwarden', setup: 'services/core/vaultwarden' },
+    { id: 'paperless', name: 'Paperless-ngx', logo: 'tile', site: 'https://docs.paperless-ngx.com', setup: 'services/apps/paperless' },
+    { id: 'trek', name: 'TREK', site: 'https://github.com/liketrek/TREK', setup: 'services/apps/trek' },
+    { id: 'homeassistant', name: 'Home Assistant', logo: 'bare', site: 'https://www.home-assistant.io', repo: 'khe-home-assistant' },
+    { id: 'adguard', name: 'AdGuard Home', site: 'https://github.com/AdguardTeam/AdGuardHome', setup: 'services/core/adguard' },
+  ],
+  under: [
+    { id: 'proxmox', name: 'Proxmox® VE', logo: 'tile', site: 'https://www.proxmox.com/en/products/proxmox-virtual-environment/overview', setup: 'infrastructure/proxmox' },
+    { id: 'npm', name: 'Nginx Proxy Manager', logo: 'tile', site: 'https://nginxproxymanager.com', setup: 'services/core/nginx-proxy-manager' },
+    { id: 'tunnel', name: 'Cloudflare Tunnel', site: 'https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/', setup: 'services/core/cloudflare-tunnel' },
+    { id: 'tailscale', name: 'Tailscale', site: 'https://tailscale.com', setup: 'infrastructure/tailscale.md' },
+    { id: 'kuma', name: 'Uptime Kuma', logo: 'tile', site: 'https://github.com/louislam/uptime-kuma', setup: 'services/core/uptime-kuma' },
+    { id: 'grafana', name: { et: 'Grafana ja Loki', en: 'Grafana and Loki' }, site: 'https://grafana.com/oss/', setup: 'services/observability/grafana' },
+  ],
+};
+
+export const allPrograms = [...programs.shelf, ...programs.under];
+
 // The public repos that keep their own decisions; the page links the directories.
 export const repoDecisionDirs = [
   'khe-study', 'khe-ai-adventure', 'khe-stories', 'khe-deals', 'khe-ui', 'khe-sites', 'khe-home-assistant', 'khe-house3d', 'khe-workshop', 'khe-retk',

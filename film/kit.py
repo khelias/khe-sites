@@ -135,6 +135,12 @@ def empty(par=None, loc=(0, 0, 0), rot=(0, 0, 0)):
     return link(bpy.data.objects.new("e", None), par, loc, rot)
 
 
+def group(loc, turn=0, par=None, size=1):
+    e = empty(par, loc, turn if isinstance(turn, tuple) else (0, 0, turn))
+    e.scale = size if isinstance(size, tuple) else (size,) * 3
+    return e
+
+
 def fin(bm, m, name, par, loc, rot, smooth=False, bevel=0, seg=3):
     me = bpy.data.meshes.new(name)
     bm.to_mesh(me)

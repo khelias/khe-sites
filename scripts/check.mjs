@@ -5,7 +5,7 @@ import { dirname, join, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { AGENT_LOOP_SHAPE, checkDecisions, COST_PARTS, loadSources, parseAgentCost, parseAgentLoop, parseDecision, runReportingSourceErrors, SITE, SourceError } from './architecture-sources.mjs';
 import { adrLinkRewriter, MarkdownError, renderInlineMarkdown, renderMarkdown } from './markdown.mjs';
-import { keyDecisions, resilienceAnswers } from './architecture-model.mjs';
+import { allPrograms, keyDecisions, resilienceAnswers } from './architecture-model.mjs';
 import { changeCost, publishedSentence } from './agents-pages.mjs';
 import { ARCHITECTURE_PAGES, BOXES, modelMismatches } from './render-architecture.mjs';
 import { LANGUAGE_PAGES, pageFile, pageUrl, REDIRECT } from './language-pages.mjs';
@@ -610,6 +610,21 @@ await runReportingSourceErrors(async () => {
     }
     for (const file of await readdir(join(landing, 'architecture', 'server'))) {
       if (!serverFiles.has(file)) throw new Error(`dist/landing/architecture/server/${file} is on no page`);
+    }
+    // /architecture/services/: the model's programs, each with a picture, its words and two links, the
+    // button to our setup, and no picture or logo that the page does not show.
+    const servicesPage = `dist/landing/${prefix}architecture/services/index.html`;
+    const cards = [...filled.services.matchAll(/<li class="program" id="(\w+)">([\s\S]*?)<\/li>/g)];
+    if (cards.map(([, id]) => id).join() !== allPrograms.map(({ id }) => id).join()) throw new Error(`${servicesPage} has the programs ${cards.map(([, id]) => id).join()}, not the architecture model's`);
+    for (const [, id, program] of cards) {
+      const links = (program.match(/<p class="program__links">.*<\/p>/)?.[0].match(/<a href="https:/g) ?? []).length;
+      const words = ['What', 'Why', 'Other1', 'Mind'].every((text) => new RegExp(`data-i18n(?:-html)?="${id}${text}">[^<]*\\S|data-i18n-html="${id}${text}"><`).test(program));
+      if (!program.includes(`"/architecture/services/${id}.webp?`) || links !== 2 || !words) throw new Error(`${servicesPage} shows ${id} without its picture, its words or its two links`);
+    }
+    for (const [, id] of filled.services.matchAll(/<a href="#(\w+)">/g)) if (!cards.some((program) => program[1] === id)) throw new Error(`${servicesPage} has a name on the shelf for ${id}, which it does not show`);
+    if (!/<a class="services__github" href="https:\/\/github\.com\/khelias\/khe-homelab">/.test(filled.services)) throw new Error(`${servicesPage} has no button to our setup on GitHub`);
+    for (const file of await readdir(join(landing, 'architecture', 'services'), { recursive: true })) {
+      if (/\.\w+$/.test(file) && file !== 'index.html' && !filled.services.includes(`"/architecture/services/${file.replaceAll(sep, '/')}?`)) throw new Error(`dist/landing/architecture/services/${file} is not on its page`);
     }
     // /architecture/decisions/ asks every decision in force once: the five largest under
     // id="key-decisions", each with its two stages, the rest under id="decisions".
