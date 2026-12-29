@@ -1451,6 +1451,400 @@ html[lang="et"] .arch-period [lang="en"] {
   }
 }
 
+/* The way from the server page to the programs on it; its words are as .strip's. */
+.onto-shelf {
+  margin: clamp(2.5rem, 5vw, 3.5rem) 0 clamp(3.5rem, 7vw, 5rem);
+}
+
+.onto-shelf img {
+  margin-bottom: 0.6rem;
+}
+
+:is(.onto-shelf, .shelf, .program__thing) img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+/* /architecture/services/: a shelf with a thing for each program, then each program (DESIGN.md "The shelf"). */
+.services.arch {
+  padding-top: clamp(1.25rem, 3vw, 2.25rem);
+  padding-bottom: 4rem;
+}
+
+.services.arch h1 {
+  max-width: none;
+  margin: 0.5rem 0 1rem;
+  font-size: clamp(2.0625rem, 5vw, 3.375rem);
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.github-symbol {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.github-mark {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: currentcolor;
+}
+
+.arch .services__github {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 48px;
+  margin: 1.25rem 0 2rem;
+  padding: 0 1.25rem 0 1rem;
+  border-radius: 8px;
+  background: var(--a-text);
+  color: var(--a-bg);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.services__github .github-mark {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .services__github:hover {
+    background: var(--a-text-2);
+  }
+}
+
+.shelf {
+  position: relative;
+}
+
+.shelf ul,
+.programs {
+  list-style: none;
+}
+
+.programs {
+  --tile: 64px;
+  --logo: 42px;
+  --hang: -10px;
+}
+
+/* Under its thing, on the picture's wall, which keeps its blue in both themes. */
+.shelf li {
+  position: absolute;
+  top: 65.5%;
+  left: var(--left);
+  transform: translateX(-50%);
+}
+
+.arch .shelf a {
+  display: block;
+  padding: 0.625rem 0.375rem;
+  color: #f6f6f2;
+  font-size: clamp(1rem, 1.8vw, 1.1875rem);
+  font-weight: 500;
+  line-height: 1.5rem;
+  white-space: nowrap;
+  text-decoration-color: transparent;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .arch .shelf a:hover {
+    text-decoration-color: currentcolor;
+  }
+}
+
+.arch .shelf a:focus-visible {
+  outline-color: #f6f6f2;
+}
+
+.shelf__name--immich { --left: 10.6%; }
+.shelf__name--vaultwarden { --left: 27.1%; }
+.shelf__name--paperless { --left: 43.5%; }
+.shelf__name--trek { --left: 57.5%; }
+.shelf__name--homeassistant { --left: 72.9%; }
+.shelf__name--adguard { --left: 87.6%; }
+
+.program {
+  display: grid;
+  grid-template-areas:
+    "thing name facts"
+    "thing what facts"
+    "thing links facts";
+  grid-template-columns: 13rem repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto auto 1fr;
+  column-gap: 2.5rem;
+  padding: 2.75rem 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.program + .program {
+  border-top: 1px solid var(--a-rule);
+}
+
+.program__thing {
+  position: relative;
+  grid-area: thing;
+  align-self: start;
+}
+
+/* The owner's logo as it is, on a white tile in both themes, cut out of the picture; a bare
+   one, whose owner wants no container around it, on the page's own ground. */
+.program__logo {
+  position: absolute;
+  right: var(--hang);
+  bottom: var(--hang);
+  display: grid;
+  place-items: center;
+  width: var(--tile);
+  height: var(--tile);
+  border: 3px solid var(--a-bg);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.program__logo--bare {
+  background: var(--a-bg);
+}
+
+.program__thing .program__logo img {
+  width: var(--logo);
+  height: var(--logo);
+  border-radius: 0;
+  object-fit: contain;
+}
+
+.arch .program__name {
+  grid-area: name;
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2.125rem);
+  line-height: 1.15;
+}
+
+.program__need {
+  display: block;
+  color: var(--a-muted);
+}
+
+.program__what {
+  grid-area: what;
+  margin-top: 0.875rem;
+  color: var(--a-text);
+  font-size: 1.1875rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.program dl {
+  display: grid;
+  grid-area: facts;
+  align-content: start;
+  gap: 1.125rem;
+  padding-top: 0.375rem;
+}
+
+.program dt {
+  margin-bottom: 0.3rem;
+  color: var(--a-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.program dd + dd {
+  margin-top: 0.375rem;
+}
+
+.program dd strong {
+  font-weight: 500;
+}
+
+.program__links {
+  display: flex;
+  flex-wrap: wrap;
+  grid-area: links;
+  align-self: start;
+  column-gap: 1.5rem;
+  margin-top: 0.875rem;
+}
+
+.program__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  font-weight: 500;
+}
+
+.services__under {
+  padding-top: 3.5rem;
+  border-top: 1px solid var(--a-rule-strong);
+}
+
+.programs--under {
+  --tile: 44px;
+  --logo: 28px;
+  --hang: -8px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 3.5rem;
+  margin-top: 1.5rem;
+  border-bottom: 1px solid var(--a-rule);
+}
+
+.programs--under .program {
+  grid-template-areas:
+    "thing name"
+    "thing what"
+    "facts facts"
+    "links links";
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  grid-template-rows: auto auto auto 1fr;
+  column-gap: 1.375rem;
+  padding: 2.25rem 0 1.75rem;
+  border-top: 1px solid var(--a-rule);
+}
+
+.programs--under .program__name {
+  align-self: end;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.programs--under .program__what {
+  margin-top: 0.375rem;
+  font-size: 1.0625rem;
+}
+
+.programs--under dl {
+  gap: 1rem;
+  padding-top: 1rem;
+}
+
+.programs--under .program__links {
+  align-self: end;
+}
+
+.services__foot {
+  margin-top: 1.75rem;
+  font-size: 1rem;
+}
+
+.services__owners {
+  margin-top: 0.25rem;
+  color: var(--a-muted);
+  font-size: 0.875rem;
+}
+
+/* The picture's column stays; what is beside it goes into one. */
+@media (max-width: 900px) {
+  .program {
+    grid-template-areas:
+      "thing name"
+      "thing what"
+      "thing facts"
+      "thing links";
+    grid-template-columns: 13rem minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr;
+  }
+
+  .program dl {
+    padding-top: 1.125rem;
+  }
+
+  .programs--under {
+    column-gap: 2rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .shelf li {
+    top: 38.5%;
+  }
+
+  .shelf li:nth-child(n + 4) {
+    top: 84%;
+  }
+
+  .programs {
+    --tile: 36px;
+    --logo: 24px;
+    --hang: -8px;
+  }
+
+  .shelf__name--immich,
+  .shelf__name--trek { --left: 17.8%; }
+
+  .shelf__name--vaultwarden,
+  .shelf__name--homeassistant { --left: 50%; }
+
+  .shelf__name--paperless,
+  .shelf__name--adguard { --left: 81.5%; }
+
+  .program {
+    grid-template-areas:
+      "thing name"
+      "what what"
+      "facts facts"
+      "links links";
+    grid-template-columns: 6rem minmax(0, 1fr);
+    column-gap: 1.25rem;
+    padding: 1.75rem 0 1.25rem;
+  }
+
+  .arch .program__name {
+    align-self: center;
+  }
+
+  .program__what {
+    margin-top: 1rem;
+    font-size: 1.0625rem;
+  }
+
+  .program dl {
+    gap: 1rem;
+    padding-top: 1rem;
+  }
+
+  .program__links {
+    margin-top: 0.5rem;
+  }
+
+  .services__under {
+    padding-top: 2.25rem;
+  }
+
+  .programs--under {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 1rem;
+  }
+
+  .programs--under .program {
+    grid-template-columns: 6rem minmax(0, 1fr);
+    padding: 1.75rem 0 1rem;
+  }
+
+  .programs--under .program__name {
+    align-self: end;
+    font-size: 1.375rem;
+  }
+}
+
+/* The longest name, "Reklaamiblokk", would reach the picture's edge. */
+@media (max-width: 370px) {
+  .arch .shelf a {
+    padding-inline: 0;
+    font-size: 0.875rem;
+  }
+}
+
 /* /agents/: a red house of five rooms (DESIGN.md "The house"). A room keeps its picture's shape and
    grows when its text needs more, which stays in the empty part of the wall: the left of a wide
    room, the upper half of a tall one. */
@@ -1636,10 +2030,13 @@ html[lang="et"] .arch-period [lang="en"] {
   stroke-width: 11;
 }
 
-.arch .strip {
+.strip {
+  margin-top: clamp(2rem, 4vw, 2.75rem);
+}
+
+.arch :is(.strip, .onto-shelf) {
   display: grid;
   gap: 0.4rem;
-  margin-top: clamp(2rem, 4vw, 2.75rem);
   color: var(--a-text-2);
   text-decoration: none;
 }
@@ -1657,7 +2054,7 @@ html[lang="et"] .arch-period [lang="en"] {
   border-left: 1.5px solid var(--ink);
 }
 
-.strip strong {
+:is(.strip, .onto-shelf) strong {
   justify-self: start;
   font-size: clamp(1.5rem, 3vw, 2.125rem);
   font-weight: 500;
@@ -1670,7 +2067,7 @@ html[lang="et"] .arch-period [lang="en"] {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .strip:hover strong {
+  :is(.strip, .onto-shelf):hover strong {
     text-decoration-color: var(--a-accent);
   }
 }

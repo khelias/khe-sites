@@ -47,6 +47,7 @@ export const PAGE_LINKS = {
   privacy: '/privacy/',
   architecture: '/architecture/',
   register: '/architecture/decisions/',
+  services: '/architecture/services/',
   agents: '/agents/',
   inside: '/agents/inside/',
   workshop: '/workshop/',

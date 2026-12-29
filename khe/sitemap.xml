@@ -38,6 +38,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://khe.ee/architecture/decisions/"/>
   </url>
   <url>
+    <loc>https://khe.ee/architecture/services/</loc>
+    <xhtml:link rel="alternate" hreflang="et" href="https://khe.ee/architecture/services/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://khe.ee/en/architecture/services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://khe.ee/architecture/services/"/>
+  </url>
+  <url>
+    <loc>https://khe.ee/en/architecture/services/</loc>
+    <xhtml:link rel="alternate" hreflang="et" href="https://khe.ee/architecture/services/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://khe.ee/en/architecture/services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://khe.ee/architecture/services/"/>
+  </url>
+  <url>
     <loc>https://khe.ee/agents/</loc>
     <xhtml:link rel="alternate" hreflang="et" href="https://khe.ee/agents/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://khe.ee/en/agents/"/>
