@@ -1,5 +1,5 @@
 import { createLocaleController } from '/assets/site-locale.js?v=cb289df29c';
-import { COPY } from '/architecture/copy.js?v=aa5acc0a07';
+import { COPY } from '/architecture/copy.js?v=585f5a01f3';
 
 // A page with its own `<page>PageTitle` in COPY uses it, the server page
 // COPY's `title`. An ADR page keeps its English title in both languages.
