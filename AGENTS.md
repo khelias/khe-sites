@@ -449,10 +449,11 @@ reaches khe.ee at the next deploy here.
   2026-12-26. Chat apps keep a picture by its URL, so a
   changed one gets a new file name, there too; check wants all eight.
 - The favicon is `@khelias/ui`'s `mark.svg`, which the build copies to the
-  landing's `/logo.svg` (a bump of the package changes it); the share images
-  (`og-image.svg`) hold a hand copy of the block, redrawn when the package's
-  mark changes, and draw their text as paths, so `rsvg-convert
-  -w 1200 -h 630` renders the PNGs without installed fonts.
+  landing's `/logo.svg` (a bump of the package changes it); the share images'
+  drawings (`og-image*.svg`, left out of `dist/`) hold a hand copy of the
+  block, redrawn when the package's mark changes, and draw their text as
+  paths, so `rsvg-convert -w 1200 -h 630` renders the PNGs without installed
+  fonts.
 - The Cloudflare Web Analytics tokens in the HTML are public beacon tokens,
   not secrets. The beacon loads only after the visitor consents in the
   banner, `src/shared/analytics-consent.js`, served on both origins at
