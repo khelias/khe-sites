@@ -227,11 +227,12 @@ site. Each page carries two `theme-color` metas, `paper` light and dark.
 
 ## Footer
 
-Every room with a footer uses `@khelias/ui`'s: GitHub and LinkedIn with
-their marks, Privacy as text, then the room's lines, ending with "Töötab
+Every room with a footer uses `@khelias/ui`'s: the page's own code on GitHub, or the
+profile on a page without it, and LinkedIn with their marks, Privacy as text, then the room's lines, ending with "Töötab
 koduserveris Eestis" / "Runs on a home server in Estonia" in the page's language. Its
 text is `muted`, `ink` on hover, the focus ring the room's text accent;
-each room places it on its own page. Trips has none for now.
+each room places it on its own page. Below 768px the code link is a `chip` pill on a row of
+its own, since the header has no room for it there. Trips has the pill alone, on the demo's shelf.
 
 ## The accent rule
 
@@ -257,6 +258,12 @@ A demo says what is made up in two or three muted words under its name, and its
 menu ends in the family's link to the real site
 ([estate ADR-035](https://github.com/khelias/khe-architecture/blob/main/decisions/035-family-shell-and-design-check-with-its-exceptions.md) point 11).
 Unejänku has neither: its note is under its list of stories (point 12).
+
+A page links its own code on GitHub in one place of the header: from 768px a `chip`
+pill with GitHub's mark before the theme toggle, below that the menu's last row but the
+family's link. The services page has a button of its own under the header instead. On
+the landing the pill stands by the portrait and leads to the profile; it is the mark
+alone where the words do not fit.
 
 ## Application shell and state colour
 

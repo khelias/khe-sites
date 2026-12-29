@@ -229,12 +229,17 @@ a { color: var(--ink-2); }
     inset: 1.5% 4.1% auto;
     height: auto;
     display: grid;
-    justify-content: start;
+    justify-content: stretch;
     gap: 0.45rem;
   }
 
   .opening__text .hero-who {
     order: 0;
+  }
+
+  .opening__text .hero-github {
+    order: 0;
+    margin: 0 0 0 auto;
   }
 
   .opening__text .hero-portrait img {
@@ -289,10 +294,12 @@ a { color: var(--ink-2); }
   }
 }
 
-/* In rem, so only where the visitor's browser enlarges text: the name alone fits there. */
+/* In rem, so only where the visitor's browser enlarges text: the name alone fits there,
+   and the button by the portrait gives way to the footer's link. */
 @media (max-width: 19.5rem), (min-width: 721px) and (max-width: 44rem) {
   .box__kind,
-  .box__name .site-header__logo { display: none; }
+  .box__name .site-header__logo,
+  .hero-who .hero-github { display: none; }
 }
 
 .hero-who {
@@ -324,6 +331,49 @@ a { color: var(--ink-2); }
   color: var(--muted);
   font-size: 0.875rem;
   line-height: 1.35;
+}
+
+/* The header's pill, by the name it belongs to. */
+.hero-github {
+  order: -1;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  margin-right: 0.6rem;
+  padding: 0 1rem 0 0.75rem;
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.hero-github .github-mark {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* The mark alone where the words would run into the name, or push the statement into the boxes;
+   in rem, since larger browser text needs the room sooner. */
+@media (max-width: 21.875rem), (min-width: 721px) and (max-width: 56.25rem) {
+  .hero-github {
+    padding: 0;
+  }
+
+  .hero-github span {
+    display: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-github:hover span {
+    text-decoration: underline;
+  }
 }
 
 .hero-statement,
