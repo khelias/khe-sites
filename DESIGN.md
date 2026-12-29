@@ -335,7 +335,8 @@ server page's table of what is public, whose first column is the narrower.
 ### The lit world
 
 The rendered pictures of khe.ee, the landing's boxes, the rooms on `/agents/`,
-the home server's page and the decisions' stages, are one world: a toy theatre, modelled in Blender
+the home server's page, the shelf of its programs and the decisions' stages,
+are one world: a toy theatre, modelled in Blender
 with the helpers in `film/kit.py`. A new picture starts from the nearest scene
 in `film/`. An app with a look of its own keeps that ([estate
 ADR-035](https://github.com/khelias/khe-architecture/blob/main/decisions/035-family-shell-and-design-check-with-its-exceptions.md)).
@@ -462,6 +463,22 @@ everything else said there. Then a table says what is public and what is
 private, a row for each of the landing's boxes with its picture beside its
 name; from 720px down a row's words stack beside the picture. The weak spots
 follow, in words.
+
+### The shelf
+
+`/architecture/services/` helps a visitor choose what to run at home: a shelf
+with a thing for each of six needs, its name under it a link down the page,
+then six programs that keep those running. A program is its thing alone on the
+same wall, the need in the muted ink over the name in the ink, what it is, why
+this one, what else there is and what to reckon with, and two links: our setup,
+with GitHub's mark, and the program's site. The second six are smaller, two
+side by side. The one filled button leads to our setup on GitHub.
+
+The programs' own logos are not in the pictures ("The lit world"): each is
+HTML in the thing's lower right corner, as its owner drew it, on a white tile
+in both themes and smaller than the thing. A tile is left out where the owner
+wants no container (Home Assistant), and the logo where its owner's terms do
+not clearly allow it; `LICENSE-CONTENT` says which and why.
 
 ### The decisions
 

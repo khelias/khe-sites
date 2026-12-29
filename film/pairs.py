@@ -37,12 +37,6 @@ WHITE = mat("f3f1ea", 0.35, coat=0.4)
 YELLOW, TEAL, ORANGE = "f2b632", "2aa6a0", "e58a2e"
 
 
-def group(loc, turn=0, par=None, size=1):
-    e = empty(par, loc, turn if isinstance(turn, tuple) else (0, 0, turn))
-    e.scale = size if isinstance(size, tuple) else (size,) * 3
-    return e
-
-
 def tower(loc, turn, size, on=1):
     e = the_server(None, loc, turn, lambda t: on, lambda t: 0)
     e.scale = size

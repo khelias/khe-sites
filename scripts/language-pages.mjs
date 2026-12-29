@@ -97,6 +97,13 @@ export const LANGUAGE_PAGES = [
     jsonLd: webPage(['Software architecture', 'Architecture decision records', 'Self-hosting']),
   },
   {
+    id: 'services',
+    path: PAGE_LINKS.services,
+    picture: 'server',
+    copy: architectureCopy('services'),
+    jsonLd: webPage(['Self-hosting', 'Home server', 'Open-source software']),
+  },
+  {
     id: 'agents',
     path: PAGE_LINKS.agents,
     picture: 'agents',
