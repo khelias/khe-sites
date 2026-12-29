@@ -163,7 +163,7 @@ async function checkLanguagePages(landing, sitemap, sources) {
 
   // The sitemap lists exactly the indexed pages: the language pages, the ADR pages
   // and /ha/, plus /stories/, which khe-stories serves from its own mount, never from dist. The
-  // workshop, another mount, has a sitemap of its own.
+  // workshop and the stories, each on its own mount, have sitemaps of their own.
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
   if (sitemap.includes('?lang')) throw new Error('sitemap.xml carries a ?lang address');
   const expected = new Set([
@@ -675,7 +675,11 @@ await runReportingSourceErrors(async () => {
 
   // khe-workshop publishes /workshop/ itself (estate ADR-056).
   if (existsSync(join(landing, 'workshop'))) throw new Error('dist/landing/workshop was built; khe-workshop publishes it');
-  if (!(await readFile(join(landing, 'robots.txt'), 'utf8')).includes(`Sitemap: ${SITE}/workshop/sitemap.xml`)) throw new Error("robots.txt does not name the workshop's sitemap");
+  // robots.txt names the sitemaps of khe-workshop and khe-stories (estate ADR-056, ADR-031).
+  const robots = await readFile(join(landing, 'robots.txt'), 'utf8');
+  for (const app of ['workshop', 'stories']) {
+    if (!robots.includes(`Sitemap: ${SITE}/${app}/sitemap.xml`)) throw new Error(`robots.txt does not name the ${app} sitemap`);
+  }
 
   // Every built page carries the filled site header, and every asset it links
   // carries the hash of the built file. Every page but /ha/ has the theme toggle, the

@@ -483,5 +483,6 @@ reaches khe.ee at the next deploy here.
 - `khe.ee/stories/` is Unejänku, built by khe-stories with the stories from
   khe-bunny-tales, which deploys it; khe-homelab's landing serves it from
   its own mount ([estate ADR-031](https://github.com/khelias/khe-architecture/blob/main/decisions/031-stories-public-app-private-stories-audio-outside-git.md)). This repo keeps the landing's row and
-  link to it, its sitemap entry, the `stories` room tokens in `DESIGN.md`,
-  and the privacy page's lines on its storage, offline cache and AI voice.
+  link to it, its sitemap entry, the `robots.txt` line naming its own
+  sitemap, the `stories` room tokens in `DESIGN.md`, and the privacy
+  page's lines on its storage, offline cache and AI voice.
