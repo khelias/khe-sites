@@ -29,11 +29,13 @@ export const SITE_FOOTER_COPY = {
   et: {
     footerLinksLabel: 'Lehe lingid',
     footer: 'Töötab koduserveris Eestis',
+    codeLink: 'Kood GitHubis',
     privacyLink: 'Privaatsus',
   },
   en: {
     footerLinksLabel: 'Page links',
     footer: 'Runs on a home server in Estonia',
+    codeLink: 'Code on GitHub',
     privacyLink: 'Privacy',
   },
 };
@@ -164,7 +166,7 @@ export function createLocaleController({
     const activeCopy = copy[activeLocale] || copy[fallbackLocale];
 
     if (hasRooms && (rooms || activeLocale !== builtLocale)) {
-      rooms ??= import('/assets/rooms.js?v=30b8d36e5c');
+      rooms ??= import('/assets/rooms.js?v=621a694f00');
       rooms.then(({ setRoomsLocale }) => setRoomsLocale(document, activeLocale));
     }
     document.documentElement.lang = activeLocale;
