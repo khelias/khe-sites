@@ -182,12 +182,14 @@ a { color: var(--ink-2); }
 }
 
 .opening__text,
+.opening__more,
 .box__name,
 .box__kind {
   transition: opacity 0.6s ease;
 }
 
-.is-nameless :is(.opening__text, .box__name, .box__kind) {
+.is-nameless :is(.opening__text, .box__name, .box__kind),
+.is-nameless ~ .opening__more {
   opacity: 0;
   transition: none;
 }
@@ -202,6 +204,23 @@ a { color: var(--ink-2); }
   list-style: none;
 }
 
+.opening__more .box__picture {
+  position: relative;
+  container-type: inline-size;
+}
+
+/* The word on the board that hangs in the picture (film/more.py). */
+.box__sign {
+  position: absolute;
+  inset: 24.8% 23.2% 60.6%;
+  display: grid;
+  place-content: center;
+  color: #2b2e33;
+  font-size: 13cqw;
+  font-weight: 600;
+  line-height: 1;
+}
+
 /* The room under a smaller box holds two close lines: a name and its kind, which may use the gap beside it. */
 @container (max-width: 1100px) {
   .box__name {
@@ -213,6 +232,12 @@ a { color: var(--ink-2); }
     font-size: 0.8125rem;
     line-height: 1.25;
     white-space: nowrap;
+  }
+  /* Nothing stands under this row, so a long line may take two. */
+  .opening__more .box__kind {
+    margin-right: -0.5rem;
+    white-space: normal;
+    text-wrap: balance;
   }
 }
 
@@ -272,6 +297,8 @@ a { color: var(--ink-2); }
 
   .opening__more {
     grid-template-columns: repeat(2, 38.1cqw);
+    row-gap: 1.25rem;
+    margin-top: -1.25rem;
     padding: 0 8.5%;
   }
 
