@@ -19,6 +19,19 @@ import { LOCALES, SITE_FOOTER_COPY, SITE_HEADER_COPY, THEME_STORAGE_KEY } from '
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 
+// The repo a built page's code links lead to; undefined on a page of no room's own.
+function codeRepo(site, page) {
+  if (site !== 'landing') return undefined;
+  return [
+    [/^(?:en\/)?architecture\/decisions\//, 'khe-architecture'],
+    // Its own button to the same address stands under the header.
+    [/^(?:en\/)?architecture\/services\//, undefined],
+    [/^(?:en\/)?architecture\//, 'khe-homelab'],
+    [/^(?:en\/)?agents\//, 'khe-workspace'],
+    [/^ha\//, 'khe-home-assistant'],
+  ].find(([path]) => path.test(page))?.[1];
+}
+
 // An attribute of a page's <html> tag, or undefined.
 function htmlAttribute(html, name) {
   return html.match(/<html\b[^>]*>/)?.[0].match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
@@ -294,7 +307,7 @@ await runReportingSourceErrors(async () => {
       bg: 'paper', text: 'ink', 'text-muted': 'muted', suffix: 'home', 'menu-bg': 'surface', 'menu-border': 'rule-strong',
       'menu-current-bg': 'sunken', 'menu-divider': 'rule', 'switcher-bg': 'chip', 'button-pressed-text': 'paper',
     },
-    'site-footer': { border: 'rule', text: 'muted', 'text-hover': 'ink', focus: 'home' },
+    'site-footer': { border: 'rule', text: 'muted', 'text-hover': 'ink', 'code-bg': 'chip', focus: 'home' },
   };
   const lone = '.language-switcher:not(.site-header *)';
   const packageThemes = {
@@ -729,6 +742,21 @@ await runReportingSourceErrors(async () => {
       const expectedDemoLinks = expectedDemoNotes ? ['https://home.khe.ee/'] : [];
       if (JSON.stringify(demoLinks) !== JSON.stringify(expectedDemoLinks)) {
         throw new Error(`dist/${site}/${page} has demo links ${JSON.stringify(demoLinks)}, expected ${JSON.stringify(expectedDemoLinks)}`);
+      }
+      // The page's own code (estate ADR-035 point 6): the header's two links and, but for the house, the footer's.
+      const repo = codeRepo(site, page);
+      const codeLinks = [...html.matchAll(/<a class="site-(?:header__(?:menu-)?|footer__)code" href="([^"]*)"/g)].map((match) => match[1]);
+      const expectedCodeLinks = repo ? Array(house ? 2 : 3).fill(`https://github.com/khelias/${repo}`) : [];
+      if (JSON.stringify(codeLinks) !== JSON.stringify(expectedCodeLinks)) {
+        throw new Error(`dist/${site}/${page} has code links ${JSON.stringify(codeLinks)}, expected ${JSON.stringify(expectedCodeLinks)}`);
+      }
+      // The profile stands in the footer of a page without a code link, and beside the name on the landing, each with
+      // GitHub's mark; an ADR's own text may link it too.
+      const profileLinks = (html.match(/<a (?:class="hero-github" )?href="https:\/\/github\.com\/khelias"[^>]*><svg/g) || []).length;
+      const expectedProfileLinks = repo ? 0 : expectedButtons.length ? 1 : 2;
+      if (profileLinks !== expectedProfileLinks) throw new Error(`dist/${site}/${page} has ${profileLinks} links to the GitHub profile, expected ${expectedProfileLinks}`);
+      if (repo && !sources.repos.some(({ name, visibility }) => name === repo && visibility === 'public')) {
+        throw new Error(`dist/${site}/${page} links ${repo}, which ESTATE.md does not name as public`);
       }
       if (house && theme !== 'dark') {
         throw new Error(`dist/landing/${page} is not data-theme="dark"; the house view has no light theme`);

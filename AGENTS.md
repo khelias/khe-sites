@@ -253,7 +253,7 @@ reaches khe.ee at the next deploy here.
   `:root` never reaches the header.
 - The site header markup comes from `@khelias/ui`'s `renderSiteHeader`, called
   only by `scripts/site-header.mjs`. A page
-  carries `<!-- site-header home=… [rooms[=<room>]] [theme] [demo] -->` on a line
+  carries `<!-- site-header home=… [rooms[=<room>]] [theme] [demo] [code=<repo>] -->` on a line
   of its own, and the build replaces it with the header in the page's
   `<html lang>`, at the marker's indent. `home` names where the mark leads,
   always the khe.ee front page (`landing` is `/`, `khe.ee` its full address
@@ -272,6 +272,10 @@ reaches khe.ee at the next deploy here.
   language other than the one it was built in, and calls `setRoomsLocale`
   from `applyLocale`, so a first locale of `et` and every switch after it
   rewrite the names and `?lang` of every room link.
+- The page's own code (estate ADR-035 point 6): `code=<repo>` on the header's marker links the
+  repo from the header (from 768px), the rooms menu (below that) and the page's footer. `codeRepo` in
+  `check.mjs` says which page has which; `/architecture/services/` has a button of its own under the header
+  instead, and the landing links the profile beside the name.
 - Theme (estate ADR-014 points 6-7): every page but `/ha/` follows the system setting
   until the visitor presses the header's toggle (`theme` on the marker,
   label `headerTheme`). The choice is stored under `THEME_STORAGE_KEY`
@@ -290,7 +294,8 @@ reaches khe.ee at the next deploy here.
   `/ha/` has neither the toggle nor the script: it stays dark. The favicon
   is the block mark, one drawing for both themes.
 - The footer is a `<!-- site-footer -->` marker filled at build by
-  `renderSiteFooter` in the page's language: GitHub and LinkedIn with their
+  `renderSiteFooter` in the page's language: the page's own code, or GitHub's profile on a
+  page without it, and LinkedIn with their
   marks, Privacy (`data-link="privacy"`), and the hosting line. Its strings
   are `SITE_FOOTER_COPY` in `site-locale.js`, merged like the header's;
   its look is the package's, and `site.css` sets only its focus colour and

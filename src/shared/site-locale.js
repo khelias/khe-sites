@@ -29,11 +29,13 @@ export const SITE_FOOTER_COPY = {
   et: {
     footerLinksLabel: 'Lehe lingid',
     footer: 'Töötab koduserveris Eestis',
+    codeLink: 'Kood GitHubis',
     privacyLink: 'Privaatsus',
   },
   en: {
     footerLinksLabel: 'Page links',
     footer: 'Runs on a home server in Estonia',
+    codeLink: 'Code on GitHub',
     privacyLink: 'Privacy',
   },
 };
