@@ -1,4 +1,5 @@
-"""The renders of the decisions' stages (film/out/pair/) and of the shelf (film/out/shelf/) to their pages' pictures:
+"""The renders of the decisions' stages (film/out/pair/), of the shelf (film/out/shelf/) and of the landing's boxes past the
+eighth (film/out/more/) to their pages' pictures:
 python film/enc_stills.py"""
 
 from pathlib import Path
@@ -6,9 +7,13 @@ from pathlib import Path
 from PIL import Image
 
 HERE = Path(__file__).resolve().parent
-PAGES = HERE.parent / "src/landing/architecture"
-for renders, to, mode in (("pair/*-[ab].png", "decisions/pairs", "RGBA"), ("shelf/*.png", "services", "RGB")):
+PAGES = HERE.parent / "src/landing"
+for renders, to, mode in (
+    ("pair/*-[ab].png", "architecture/decisions/pairs/", "RGBA"),
+    ("shelf/*.png", "architecture/services/", "RGB"),
+    ("more/*.png", "opening/box-", "RGBA"),
+):
     for path in sorted((HERE / "out").glob(renders)):
-        picture = PAGES / to / f"{path.stem}.webp"
+        picture = PAGES / f"{to}{path.stem}.webp"
         Image.open(path).convert(mode).save(picture, quality=84, method=6)
         print(picture.name, picture.stat().st_size // 1000, "kB")

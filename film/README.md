@@ -41,6 +41,15 @@ the flight are rendered as four moments each, which `enc.py` averages into
 motion blur. Each run writes `spots-wide.json` or `spots-tall.json`: where the
 boxes land, for the links' `style` in `src/landing/index.html`.
 
+### The boxes past the eighth
+
+`more.py` models a box for each, alone and with its top showing: `globe`, the snow
+globe of kuul.khe.ee, and `makett`, whose house comes from the parts that khe-makett,
+a private repo, builds beside this one.
+
+    film/render.sh more:globe more/globe 760 840 160
+    python film/enc_stills.py                                   # every render to its picture
+
 ### The pictures of shared links
 
 The inside of a box, without its red edge, for the pages the box leads to:
