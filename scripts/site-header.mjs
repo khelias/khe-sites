@@ -22,13 +22,15 @@ const DEMO_LINKS = {
   house: 'https://home.khe.ee/',
 };
 
-// <!-- site-header home=<HOMES key> [rooms[=<room>]] [theme] [demo] -->
+// <!-- site-header home=<HOMES key> [rooms[=<room>]] [theme] [demo] [code=<repo>] -->
 // on a line of its own; the header keeps the marker's indent and renders in the page's
 // <html lang>. rooms shows the rooms menu, the page's name and its logo (estate ADR-035
 // point 6), from <html data-room> or from its own value on a page whose accent is another
 // room's; every page but the landing has it. demo adds the note under the name and the menu's family link.
+// code names the page's own repo, which the header and the page's footer link.
 const MARKER = /^([ \t]*)<!-- site-header ([^>]*?) -->$/gm;
-const OPTIONS = ['home', 'rooms', 'theme', 'demo'];
+const OPTIONS = ['home', 'rooms', 'theme', 'demo', 'code'];
+const PROFILE = 'https://github.com/khelias';
 // <!-- site-theme --> in <head>, before the first stylesheet: the stored theme before first paint.
 const THEME_MARKER = /^([ \t]*)<!-- site-theme -->$/gm;
 // <!-- site-footer --> where the page's footer goes.
@@ -63,7 +65,7 @@ export function readPageCopy(html, file) {
   return new Function(`return ${literal}`)();
 }
 
-function renderHeader({ home, rooms, theme, demo }, locale, room, indent, file) {
+function renderHeader({ home, rooms, theme, demo, code }, locale, room, indent, file) {
   const copyText = copyFor(SITE_HEADER_COPY, 'site-header', locale, file);
   const target = HOMES[home];
   if (!target) throw new Error(`${file}: site-header home=${home} is not one of ${Object.keys(HOMES).join(', ')}`);
@@ -76,6 +78,7 @@ function renderHeader({ home, rooms, theme, demo }, locale, room, indent, file) 
     brand: { href: target.href(locale), label: copyText(target.label) },
     rooms: rooms ? { current: rooms === true ? room : rooms, locale } : undefined,
     demo: demo ? { note: copyText(noteKey), href: demoLink } : undefined,
+    code: code ? { href: `${PROFILE}/${code}` } : undefined,
     themeToggle: theme ? { label: copyText('headerTheme') } : undefined,
     locales: [{ code: 'et', label: 'ET' }, { code: 'en', label: 'EN' }],
     activeLocale: locale,
@@ -90,12 +93,14 @@ function renderHeader({ home, rooms, theme, demo }, locale, room, indent, file) 
   });
 }
 
-function renderFooter(locale, site, indent, file) {
+function renderFooter(locale, site, code, indent, file) {
   const copyText = copyFor(SITE_FOOTER_COPY, 'site-footer', locale, file);
   return renderSiteFooter({
     label: copyText('footerLinksLabel'),
+    // One GitHub link a page: its own code, or the profile where it has none.
+    code: code ? { label: copyText('codeLink'), href: `${PROFILE}/${code}`, attrs: { 'data-i18n': 'codeLink' } } : undefined,
     links: [
-      { label: 'GitHub', href: 'https://github.com/khelias', icon: 'github' },
+      ...(code ? [] : [{ label: 'GitHub', href: PROFILE, icon: 'github' }]),
       { label: 'LinkedIn', href: 'https://www.linkedin.com/in/kaido-henrik-elias/', icon: 'linkedin' },
       {
         label: copyText('privacyLink'),
@@ -125,5 +130,5 @@ export function fillSiteChrome(html, file, site) {
   return html
     .replace(MARKER, (match, indent) => renderHeader(headers[header++], needLocale('site-header'), room, indent, file))
     .replace(THEME_MARKER, (match, indent) => `${indent}<script>${themeInitScript(THEME_STORAGE_KEY)}</script>`)
-    .replace(FOOTER_MARKER, (match, indent) => renderFooter(needLocale('site-footer'), site, indent, file));
+    .replace(FOOTER_MARKER, (match, indent) => renderFooter(needLocale('site-footer'), site, headers[0]?.code, indent, file));
 }
