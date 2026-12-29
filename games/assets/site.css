@@ -1887,7 +1887,7 @@ html[lang="et"] .arch-period [lang="en"] {
   }
 }
 
-/* The longest name, "Reklaamiblokk", would reach the picture's edge. */
+/* The longest name, "Reklaamitõrje", would reach the picture's edge. */
 @media (max-width: 370px) {
   .arch .shelf a {
     padding-inline: 0;

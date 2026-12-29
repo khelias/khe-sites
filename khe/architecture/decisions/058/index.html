@@ -26,7 +26,7 @@
   <link rel="modulepreload" href="/assets/site-locale.js?v=d8b0381882">
   <link rel="modulepreload" href="/assets/theme.js?v=e7b4c5a03a">
   <link rel="stylesheet" href="/assets/site-header.css?v=c12224edb6">
-  <link rel="stylesheet" href="/assets/site.css?v=91281581cb">
+  <link rel="stylesheet" href="/assets/site.css?v=312f3743b1">
   <script defer src="/assets/analytics-consent.js?v=d4d5c995c6" data-analytics-token="58734ed4ae1e4b4e8a8f8f7d50ff74f2" data-analytics-privacy-url="/en/privacy/"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://khe.ee/architecture/decisions/058/#article","url":"https://khe.ee/architecture/decisions/058/","headline":"ADR-058: The night agent opens pull requests for the cards we label, and merges none","datePublished":"2026-12-29","inLanguage":"en","isPartOf":{"@id":"https://khe.ee/#website"}}</script>
 </head>
@@ -69,26 +69,14 @@
 
 <main class="arch arch-decision">
   <p class="arch-breadcrumb"><a href="/en/architecture/decisions/?lang=en" data-link="register">&larr; <span data-i18n="backToRegister">All the choices</span></a></p>
-  <h1><span class="choice__q"><span data-i18n="q058">Does an agent work while we sleep?</span></span> <span class="choice__a"><span data-i18n="a058">On small tasks we have marked. We decide in the morning what goes live.</span></span></h1>
+  <h1><span lang="en">The night agent opens pull requests for the cards we label, and merges none</span></h1>
 
   <div class="arch-decision__text">
-    <p class="arch-full" data-i18n="decisionFull">The decision in full</p><h2 class="arch-decision__title"><span lang="en">The night agent opens pull requests for the cards we label, and merges none</span></h2><p class="arch-facts">ADR-058, <span data-i18n="statusAccepted">Accepted</span>, <time datetime="2026-12-29">2026-12-29</time>, <a href="https://github.com/khelias/khe-architecture/blob/main/decisions/058-the-night-agent-opens-pull-requests-for-labelled-cards.md" data-i18n="sourceOnGithub">On GitHub</a></p>
+    <p class="arch-facts">ADR-058, <span data-i18n="statusSuperseded">Superseded</span>, <time datetime="2026-12-29">2026-12-29</time>, <a href="https://github.com/khelias/khe-architecture/blob/main/decisions/058-the-night-agent-opens-pull-requests-for-labelled-cards.md" data-i18n="sourceOnGithub">On GitHub</a></p>
+    <p class="arch-notice"><span data-i18n="supersededNotice">This decision is superseded by</span> <a href="/architecture/decisions/059/?lang=en" data-link="decision" lang="en">ADR-059: The factory finishes ready cards on agent-vm and publishes them</a>.</p>
 
-    <article class="arch-adr" lang="en">
-<h2 id="context">Context</h2>
-<p>Small, well described work waits for an evening when somebody has time to start a session. The night has hours when no session competes for the subscription. ADR-027 names the next stage of its unattended tier: a builder that opens a pull request for work we label, behind required checks and our merge.</p>
-<p>Through 2026, instructions hidden in issue titles, bodies and comments have turned coding agents in CI against their owners at every vendor. What held was a model that can only read, holds no secret worth taking, and whose every write another job checks.</p>
-<p>The cards are private and the repos that run and receive the work are public, so a card's text can leak as well as mislead.</p>
-<h2 id="decision">Decision</h2>
-<ol start="1"><li><strong>An unattended job may push a branch and open a pull request, never merge.</strong> It runs once a night for at most a few cards. The merge is ours, after the repo's required checks.</li><li><strong>It lives in khe-workspace, and what enforces its rules lies in that repo's workflow folder.</strong> The identity that opens the pull requests has no right to change workflows, and a person pushes every change to the job, so neither the job nor a session can loosen its own limits.</li><li><strong>The jobs with a model hold only the subscription token.</strong> One makes the change, a second on a machine of its own reviews it. Three environments, each usable from <code>main</code> alone, keep the keys apart: the model's, those of the identity that writes code, and those of the one that writes cards. No job holds two of them. The model leaves a patch and a text; a job with no model checks both (size, file kinds, protected files, secrets, personal data) and makes the commit without running anything the model wrote.</li><li><strong>Two identities, so that no key both writes code and opens the private repo.</strong> One writes contents and pull requests in public repos whose <code>main</code> has required checks, never in this repo or khe-workspace, nor in a private one before outbound traffic is held to a list. The other writes issues in khe-meta and can read no file there.</li><li><strong>A card is work when we gave it the night label and nobody has changed it since.</strong> A job with no model reads that from GitHub's own event history, and again before it writes. Only the card's section marked public leaves the private repo; its number and the rule that refused it are public too, which we accept, and a pull request does not name it. No agent gives the label.</li><li><strong>No change merges itself, whatever its class.</strong> Should that be asked again: nothing that a self-hosted runner deploys, no source of the public site, no instruction or runbook file, and a named way back come first.</li></ol>
-<p>Which repos, cards and checks, and how to switch it off, are in its <a href="https://github.com/khelias/khe-workspace/blob/main/docs/night-agent.md">guide</a>.</p>
-<h2 id="alternatives-considered">Alternatives considered</h2>
-<ul><li><strong>Cloud scheduled tasks.</strong> They push as the account's owner, past the branch rules that would hold a separate identity.</li><li><strong>The vendor's own GitHub App.</strong> It may change workflows, so it could rewrite the job that limits it.</li><li><strong>A caller workflow in each repo.</strong> The keys and the rules would be copied to every repo the job writes to.</li><li><strong>The plan's API credits</strong> (ADR-027 point 8). They do not cover Claude Code, and a client of our own would have to edit and test code as well as it does.</li><li><strong>GitHub Agentic Workflows.</strong> The same split into a reading job and a writing one, maintained by GitHub and with a firewall on outbound traffic, but it runs Claude Code on a paid API key only. The firewall is the reason to look again if a job reads less trusted text (ADR-027 point 5).</li></ul>
-<h2 id="consequences">Consequences</h2>
-<ul><li>A pull request can be wrong and pass its checks: they see no look, sound or touch, so such cards do not get the label.</li><li>The scan finds patterns, not names or street addresses. What the public section says rests on our reading it before we label the card.</li><li>Agents and we share one account, so a session that gave a card the label could not be told from us; only a rule forbids it.</li><li>The model's outbound traffic is open but for its shell, so an injected run could send the subscription token out; accepted as in ADR-027 point 5.</li><li>The commits carry the App's name and no agent trailer, and the nights spend from the subscription's limits.</li><li>Whoever got the code identity's key could merge a change whose checks are green, the residual risk ADR-008 accepts for its own such identities.</li><li>A taken card shows as running with no machine named, and the job commits outside the workspace's gate; its own checks stand in for it.</li><li>Revisit if the pull requests are mostly closed unmerged.</li></ul>
-    </article>
-    <section class="arch-linked"><h2 data-i18n="metaRelated">Related</h2><ul><li><a href="/architecture/decisions/007/?lang=en" data-link="decision"><span data-i18n="q007">What may automation change on its own?</span></a></li><li><a href="/architecture/decisions/023/?lang=en" data-link="decision"><span data-i18n="q023">Who makes a change public?</span></a></li><li><a href="/architecture/decisions/027/?lang=en" data-link="decision"><span data-i18n="q027">Where does an agent work when it starts by itself?</span></a></li><li><a href="/architecture/decisions/057/?lang=en" data-link="decision"><span data-i18n="q057">Where does it say what is still open?</span></a></li></ul></section>
-    <nav class="arch-neighbours" aria-label="Neighbouring decisions" data-i18n-aria="railNeighbours"><a class="arch-neighbour" href="/architecture/decisions/057/?lang=en" data-link="decision"><span class="arch-neighbour__dir" data-i18n="railPrevious">Previous</span><span class="arch-neighbour__title"><span data-i18n="q057">Where does it say what is still open?</span></span></a></nav>
+
+    <nav class="arch-neighbours" aria-label="Neighbouring decisions" data-i18n-aria="railNeighbours"><a class="arch-neighbour" href="/architecture/decisions/052/?lang=en" data-link="decision"><span class="arch-neighbour__dir" data-i18n="railPrevious">Previous</span><span class="arch-neighbour__title"><span lang="en">The 3D house engine has a repo of its own, and its consumers vendor a pinned copy</span></span></a></nav>
   </div>
 </main>
 
@@ -105,6 +93,6 @@
   </div>
 </footer>
 
-<script type="module" src="/architecture/architecture.js?v=238de4d03e"></script>
+<script type="module" src="/architecture/architecture.js?v=e9e2a04436"></script>
 </body>
 </html>
