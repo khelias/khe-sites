@@ -1,5 +1,5 @@
 import { copyFile, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { dirname, join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadSources, runReportingSourceErrors } from './architecture-sources.mjs';
 import { renderArchitecture } from './render-architecture.mjs';
@@ -12,8 +12,10 @@ import { ADDRESSES, securityTxt } from './security-txt.mjs';
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const dist = join(root, 'dist');
 const apps = ['landing', 'games'];
+// The share images' drawings at an app's root: the pages name only the PNGs rendered from them.
+const isShareImageSource = (app) => (file) => dirname(file) === join(root, 'src', app) && /^og-image.*\.svg$/.test(basename(file));
 
-async function copyDirectory(from, to) {
+async function copyDirectory(from, to, skip = () => false) {
   await mkdir(to, { recursive: true });
 
   const entries = await readdir(from, { withFileTypes: true });
@@ -21,8 +23,8 @@ async function copyDirectory(from, to) {
     const source = join(from, entry.name);
     const target = join(to, entry.name);
     if (entry.isDirectory()) {
-      await copyDirectory(source, target);
-    } else if (entry.isFile()) {
+      await copyDirectory(source, target, skip);
+    } else if (entry.isFile() && !skip(source)) {
       await copyFile(source, target);
     }
   }
@@ -44,7 +46,7 @@ await runReportingSourceErrors(async () => {
   for (const app of apps) {
     const outputDir = join(dist, app);
     await mkdir(join(outputDir, 'assets'), { recursive: true });
-    await copyDirectory(join(root, 'src', app), outputDir);
+    await copyDirectory(join(root, 'src', app), outputDir, isShareImageSource(app));
     await copyFile(join(root, 'src', 'shared', 'site-locale.js'), join(outputDir, 'assets', 'site-locale.js'));
     await copyFile(packageFile('theme'), join(outputDir, 'assets', 'theme.js'));
     await copyFile(packageFile('rooms'), join(outputDir, 'assets', 'rooms.js'));

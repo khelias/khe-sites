@@ -670,6 +670,13 @@ await runReportingSourceErrors(async () => {
   for (const name of ['adventure', 'agents', 'house', 'server', 'stories', 'study', 'trips', 'workshop']) {
     if (!existsSync(join(landing, 'share', `${name}.jpg`))) throw new Error(`dist/landing/share/${name}.jpg was not built`);
   }
+  // The share images go out as PNGs; the drawings they are rendered from stay in src/.
+  for (const [site, names] of [['landing', ['og-image.png', 'og-image-et.png']], ['games', ['og-image.png']]]) {
+    const siteDist = join(root, 'dist', site);
+    for (const name of names) if (!existsSync(join(siteDist, name))) throw new Error(`dist/${site}/${name} was not built`);
+    const drawing = (await readdir(siteDist)).find((name) => /^og-image.*\.svg$/.test(name));
+    if (drawing) throw new Error(`dist/${site}/${drawing} was built; only the share image's PNG is served`);
+  }
   if ((framePage.match(/<iframe\b/g) || []).length !== 1 || !framePage.includes('frame.src = `demo/?')) throw new Error('dist/landing/ha/index.html does not have one window on demo/');
   if (framePage.includes('name="robots"')) throw new Error('dist/landing/ha/index.html is noindex; /ha/ is the page the sitemap lists');
 
