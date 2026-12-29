@@ -420,7 +420,10 @@ underlines in the room's accent on hover. The boxes look the same in both themes
 ground behind them changes.
 
 A project past the eighth gets its own still in a row under the stage and is
-not in the film; from about twelve, group them.
+not in the film; its box shows its top, as the row above does. From twelve on
+the film is made again with all of them, or they are grouped. One that is not
+open yet shows the thing itself, with a board that says "Varsti" hanging before
+it, and is no link.
 
 ### The house
 

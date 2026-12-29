@@ -430,11 +430,12 @@ reaches khe.ee at the next deploy here.
   server without Range (the edge fallback, Python's `http.server`) may leave
   Safari with the still. The scenes and the render commands are in
   [`film/`](film/README.md), which the build ignores.
-- A new project on the landing past the eighth: render its box alone
-  (`film/README.md`), save it as `src/landing/opening/box-<name>.webp`, and add
-  after `.opening__stage` a `<ul class="opening__more">` whose `<li class="box">`
-  holds the same link as the others, with the picture as an `<img>` in
-  `.box__picture`. The film stays as it is.
+- A new project on the landing past the eighth: a scene of its own in `film/more.py`
+  (`film/README.md`), which gives `src/landing/opening/box-<name>.webp`, and a
+  `<li class="box">` in `.opening__more` with the same link as the others, the
+  picture as an `<img>` in `.box__picture` and its logo as one before the name. The film stays as it is.
+  Taskukodu is not open: its box is a `<div>`, and `.box__sign` writes the word on the board in its picture. When it opens, the
+  board goes from the render and the `<div>` becomes a link.
 - The games hub's two boxes, `src/games/box-*.webp`, are cut from the lossless
   render behind `end-wide.webp` (`film/out/big/wide-0190.png`), on one canvas
   size and standing on its bottom edge. Cut them again when that picture changes.
