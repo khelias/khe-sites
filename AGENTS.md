@@ -433,7 +433,8 @@ reaches khe.ee at the next deploy here.
 - A new project on the landing past the eighth: a scene of its own in `film/more.py`
   (`film/README.md`), which gives `src/landing/opening/box-<name>.webp`, and a
   `<li class="box">` in `.opening__more` with the same link as the others, the
-  picture as an `<img>` in `.box__picture` and its logo as one before the name. The film stays as it is.
+  picture as an `<img>` in `.box__picture`. The film stays as it is. The box is `@khelias/ui`'s room too, so
+  the package gets it first: its logo, its name and its box in the menu come from there (check).
   Taskukodu is not open: its box is a `<div>`, and `.box__sign` writes the word on the board in its picture. When it opens, the
   board goes from the render and the `<div>` becomes a link.
 - The games hub's two boxes, `src/games/box-*.webp`, are cut from the lossless

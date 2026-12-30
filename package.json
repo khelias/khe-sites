@@ -13,6 +13,6 @@
     "node": ">=26"
   },
   "devDependencies": {
-    "@khelias/ui": "0.20.0"
+    "@khelias/ui": "0.21.0"
   }
 }
