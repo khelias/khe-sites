@@ -233,8 +233,7 @@ async function renderParts() {
 // ?lang=et is a seed, like decisionLink's.
 function renderSplit() {
   const cell = (label, words) => `<td>${i18n(label, 'span', ' class="split__label"')}${words}</td>`;
-  // a room that is not open yet has nothing to show on either side
-  const rows = BOXES.filter(({ href }) => href).map(({ id, name }) => {
+  const rows = BOXES.map(({ id, name }) => {
     const room = `<img src="/assets/menu/${id}.webp" width="264" height="264" alt="" loading="lazy">${both(name.et, name.en)}`;
     const heading = id === 'server' ? `<span class="split__room">${room}</span>` : `<a class="split__room" href="${roomHref(id, 'et').replace(SITE, '')}" data-link="${id}">${room}</a>`;
     return `<tr><th scope="row">${heading}</th>${cell('splitPublic', `<span data-i18n-html="${id}Public"></span>`)}${cell('splitPrivate', i18n(`${id}Private`))}</tr>`;
