@@ -248,10 +248,10 @@ on every page but the khe.ee landing, a chevron opens the menu, and then come
 the page's logo and its name ("⌄ [logo] Riiul"), the same on every page and at
 every width; a room's inner pages keep the room's name, and their own is their
 heading. The privacy and 404 pages of khe.ee belong to no app and show the chevron
-alone. The menu is the landing's eight boxes, three to a row, each with its app's
+alone. The menu is the landing's boxes, three to a row, each with its app's
 logo in the corner, and the KHE cube to the landing; the current one is outlined in
 ink. The boxes are pictures cut from the landing's opening, so they are made again
-when the landing's boxes change. The menu, its names, addresses, pictures and logos
+when the landing's boxes change; one that is not open yet hangs the same board as there. The menu, its names, addresses, pictures and logos
 come from `@khelias/ui`, so every page has the same one
 ([estate ADR-035](https://github.com/khelias/khe-architecture/blob/main/decisions/035-family-shell-and-design-check-with-its-exceptions.md)).
 A demo says what is made up in two or three muted words under its name, and its
