@@ -75,6 +75,8 @@ export const COPY = {
     agentsPrivate: "Plans and the house's documents",
     globePublic: 'The page itself',
     globePrivate: 'The code',
+    makettPublic: 'The page itself',
+    makettPrivate: 'The code',
     weakTitle: 'Weak spots',
     onward: 'Why it is built this way: <a href="/architecture/decisions/?lang=en" data-link="register">the decisions</a>. How a change is made: <a href="/agents/?lang=en" data-link="agents">the agents page</a>.',
 
@@ -561,6 +563,8 @@ export const COPY = {
     agentsPrivate: 'Plaanid ja maja dokumendid',
     globePublic: 'Leht ise',
     globePrivate: 'Kood',
+    makettPublic: 'Leht ise',
+    makettPrivate: 'Kood',
     weakTitle: 'Nõrgad kohad',
     onward: 'Miks just nii: <a href="/architecture/decisions/?lang=et" data-link="register">otsused</a>. Kuidas muudatus valmib: <a href="/agents/?lang=et" data-link="agents">agentide leht</a>.',
 

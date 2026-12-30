@@ -57,7 +57,13 @@ export const ROOMS = [
         note: { et: 'Vaata oma kodu klaaskuulis', en: 'See your home in a globe' },
         href: 'https://kuul.khe.ee/',
     },
-    { id: 'makett', name: { et: 'Taskukodu', en: 'Taskukodu' }, note: { et: 'Sinu maja makett', en: 'Your house, to scale' } },
+    {
+        id: 'makett',
+        name: { et: 'Taskukodu', en: 'Taskukodu' },
+        note: { et: 'Sinu maja makett', en: 'Your house, to scale' },
+        href: 'https://taskukodu.ee/',
+        soon: true,
+    },
     { id: 'home', name: { et: 'Avaleht', en: 'Front page' }, note: { et: 'khe.ee', en: 'khe.ee' }, href: 'https://khe.ee/' },
     {
         id: 'games',
@@ -70,7 +76,7 @@ export const ROOMS = [
 export const MENU_ROOMS = ROOMS.filter((room) => room.id !== 'games');
 /** The list's accessible name, also the end of the button's, after the room name. */
 export const ROOMS_LABEL = { et: 'Toad', en: 'Rooms' };
-/** @internal On the board in the box of a room that is not open yet. */
+/** @internal On the board in the box of a `soon` room. */
 export const SOON_LABEL = { et: 'Varsti', en: 'Soon' };
 /** @internal A demo's link to the real site, at the end of its menu (docs/decisions/006). */
 export const FAMILY_LINK_LABEL = { et: 'Pere sisselogimine →', en: 'Family sign-in →' };
@@ -95,14 +101,12 @@ export function roomById(id) {
 export function roomsButtonName(room, locale) {
     return `${room.name[locale]}, ${ROOMS_LABEL[locale]}`;
 }
-/** @internal A room link's accessible name, e.g. "Front page, khe.ee"; one not open yet ends in "Soon". */
-export function roomItemName(room, locale, open = room.href !== undefined) {
-    return [room.name[locale], room.note[locale], ...(open ? [] : [SOON_LABEL[locale]])].join(', ');
+/** @internal A room link's accessible name, e.g. "Front page, khe.ee"; a `soon` one ends in "Soon". */
+export function roomItemName(room, locale) {
+    return [room.name[locale], room.note[locale], ...(room.soon ? [SOON_LABEL[locale]] : [])].join(', ');
 }
 /** @internal `room.href` with `lang`, for a room and locale already checked. */
 export function hrefWithLang(room, locale) {
-    if (!room.href)
-        throw new TypeError(`rooms: ${room.id} is not open yet`);
     return `${room.href}?lang=${locale}`;
 }
 /** The room's public address with `?lang=<locale>`, which khe-sites, khe-trips and khe-study read. */
@@ -127,7 +131,7 @@ export function setRoomsLocale(root, locale) {
     for (const menu of root.querySelectorAll('.site-header__rooms-menu'))
         menu.setAttribute('aria-label', ROOMS_LABEL[lang]);
     for (const { element, room } of items)
-        element.setAttribute('aria-label', roomItemName(room, lang, element.hasAttribute('href')));
+        element.setAttribute('aria-label', roomItemName(room, lang));
     for (const sign of root.querySelectorAll('.site-header__room-soon'))
         sign.textContent = SOON_LABEL[lang];
     for (const link of root.querySelectorAll('.site-header__demo-link'))
@@ -138,7 +142,7 @@ export function setRoomsLocale(root, locale) {
         const name = element.querySelector('.site-header__room-name, .site-header__title-text');
         if (name)
             name.textContent = room.name[lang];
-        if (room.href && !element.hasAttribute('data-khe-room-own'))
+        if (!element.hasAttribute('data-khe-room-own'))
             element.setAttribute('href', hrefWithLang(room, lang));
     }
 }
