@@ -430,16 +430,17 @@ reaches khe.ee at the next deploy here.
   server without Range (the edge fallback, Python's `http.server`) may leave
   Safari with the still. The scenes and the render commands are in
   [`film/`](film/README.md), which the build ignores.
-- A new project on the landing past the eighth: a scene of its own in `film/more.py`
+- A new project on the landing past the eighth: a world of its own in `film/later.py`, rendered by `film/more.py`
   (`film/README.md`), which gives `src/landing/opening/box-<name>.webp`, and a
   `<li class="box">` in `.opening__more` with the same link as the others, the
   picture as an `<img>` in `.box__picture`. The film stays as it is. The box is `@khelias/ui`'s room too, so
   the package gets it first: its logo, its name and its box in the menu come from there (check).
   Taskukodu's page is up, but nothing can be ordered there yet: `.box__sign` writes the word on the board
-  in its picture (`soon` in the package's menu). When it sells, the board goes from the render.
-- The games hub's two boxes, `src/games/box-*.webp`, are cut from the lossless
-  render behind `end-wide.webp` (`film/out/big/wide-0190.png`), on one canvas
-  size and standing on its bottom edge. Cut them again when that picture changes.
+  in its picture (`soon` in the package's menu). When it sells, the board goes from the film.
+- The games hub's two boxes, `src/games/box-*.webp`, are renders of their own
+  (`film/README.md`, "The boxes on the games hub").
+- Lallipall himself stands in his box here and on the games hub, the only places outside his app
+  (khe-study ADR 0009 point 8); his model is made in khe-study and is not kept here.
 - The landing and games pages, and their privacy pages, keep their copy in an
   inline `COPY` (the header and footer strings come from `site-locale.js`); check fails when a `data-i18n`, `data-i18n-html` or
   `data-i18n-aria` key of the source page is missing from its `et` or `en`.

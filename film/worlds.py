@@ -1,4 +1,4 @@
-"""The eight worlds, one per project on the landing, in the page's order."""
+"""The first eight worlds, one per project; those that joined the landing after them are in later.py."""
 
 import json
 import math
@@ -987,4 +987,5 @@ def adventure(par, t0):
     light_on(lamp("AREA", par, (-0.44, 0.2, 0.75), 0.8, (0.35, 0.55, 1), 0.2, at=(0, 0, 0.15)), 0.8, t0 - 0.2)
 
 
+# the first eight; the server's room (server.py) still shows them so, the landing has its own order (film.py)
 WORLDS = [house, workshop, stories, trips, server, agents, study, adventure]

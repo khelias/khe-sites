@@ -350,10 +350,11 @@ ADR-035](https://github.com/khelias/khe-architecture/blob/main/decisions/035-fam
 
 **What stands in it.** A small stage with walls, floor and an open front. On
 it one idea, read at a glance at 180px: a subject with a companion or two, or
-a few things that say it together, as the study's clock, abacus and sum do.
+a few things that say it together, as the printer, the egg and the puzzle do.
 Things are toys and models of real ones: simple solid shapes, true in their
 parts, a little too thick. The KHE cube, its red box or, in a room without
-either, one red thing ties each scene to the family. No people; a hand is a
+either, one red thing ties each scene to the family. No people, but Lallipall
+in his own box; a hand is a
 robot arm. Never the real house, server or family, never a screenshot, no logo
 of others: the house is the demo house, the parts in the workshop are
 published ones.
@@ -405,8 +406,10 @@ names beside its parts.
 
 The landing is one stage: the KHE cube, eight small cubes, comes apart into
 eight open boxes, a small rendered world per project, and the boxes are the
-page's links. The order is house, workshop, stories, trips, server, the home
-room's agents, then the two games. The statement and the name sit above them
+page's links. The order starts with what a stranger can use at once: Lallipall,
+the workshop, the stories and the snow globe, then Taskukodu, AI Seiklus and the
+two demos, house and trips. The server and the agents, how it is all made, stand
+in the row under the stage. The statement and the name sit above them
 on the ground, with no band and no card around anything.
 
 The stage keeps the film's shape: 1440 by 820 with four boxes in a row, as wide
@@ -419,11 +422,11 @@ browser enlarges text past the room under a box, the name stands alone. The name
 underlines in the room's accent on hover. The boxes look the same in both themes; only the
 ground behind them changes.
 
-A project past the eighth gets its own still in a row under the stage and is
-not in the film; its box shows its top, as the row above does. From twelve on
-the film is made again with all of them, or they are grouped. One that is not
-open yet shows the thing itself, with a board that says "Varsti" hanging before
-it, and is no link.
+A box past the eighth has its own still in a row under the stage and is
+not in the film; it shows its top, as the row above does. From twelve on
+the film is made again with all of them, or they are grouped. One whose
+thing is still to come, though its page is up, shows the thing itself behind a
+hanging board that says "Varsti".
 
 ### The house
 

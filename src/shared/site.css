@@ -57,7 +57,7 @@ a { color: var(--ink-2); }
   a:hover { color: var(--ink); }
 }
 
-/* Landing: the KHE cube opens into eight boxes, one per project (DESIGN.md "The opening"). The
+/* Landing: the KHE cube opens into eight boxes, a project each (DESIGN.md "The opening"). The
    stage keeps the film's own shape, so each box's place is a share of it, from film/spots-*.json.
    Its boxes take 81% of it, and that part is as wide as the header's row: the empty ground at its
    sides may run out of the window. A low window shrinks the stage until all eight fit, down to
@@ -137,7 +137,9 @@ a { color: var(--ink-2); }
 }
 
 .box__picture {
+  position: relative;
   display: block;
+  container-type: inline-size;
 }
 
 .box__picture img {
@@ -184,11 +186,12 @@ a { color: var(--ink-2); }
 .opening__text,
 .opening__more,
 .box__name,
-.box__kind {
+.box__kind,
+.box__sign {
   transition: opacity 0.6s ease;
 }
 
-.is-nameless :is(.opening__text, .box__name, .box__kind),
+.is-nameless :is(.opening__text, .box__name, .box__kind, .box__sign),
 .is-nameless ~ .opening__more {
   opacity: 0;
   transition: none;
@@ -204,15 +207,10 @@ a { color: var(--ink-2); }
   list-style: none;
 }
 
-.opening__more .box__picture {
-  position: relative;
-  container-type: inline-size;
-}
-
-/* The word on the board that hangs in the picture (film/more.py). */
+/* The word on the board that hangs in the picture; film/film.py prints where. */
 .box__sign {
   position: absolute;
-  inset: 24.8% 23.2% 60.6%;
+  inset: 16.2% 22.3% 66.9% 22.7%;
   display: grid;
   place-content: center;
   color: #2b2e33;
