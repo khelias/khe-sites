@@ -1,4 +1,4 @@
-import { createLocaleController } from '/assets/site-locale.js?v=58e4a2c494';
+import { createLocaleController } from '/assets/site-locale.js?v=86a084c8ff';
 import { COPY } from '/architecture/copy.js?v=1bcd5557b4';
 
 // A page with its own `<page>PageTitle` in COPY uses it, the server page

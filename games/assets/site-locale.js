@@ -85,6 +85,24 @@ function browserLocale(supported, fallback) {
   return supported.find((locale) => language.startsWith(locale)) || fallback;
 }
 
+// A browser that forbids storage throws on the access itself; the page then works without
+// remembering the choice.
+function readStoredLocale() {
+  try {
+    return window.localStorage.getItem(LOCALE_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function writeStoredLocale(locale) {
+  try {
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, locale);
+  } catch {
+    // Nothing to do: the choice holds for this page.
+  }
+}
+
 function queryLocale() {
   const params = new URLSearchParams(window.location.search);
   return params.get('lang') || params.get('locale');
@@ -150,7 +168,7 @@ export function createLocaleController({
   function initialLocale() {
     if (alternatePages) return builtLocale;
     return normalizeLocale(queryLocale(), supported)
-      || normalizeLocale(window.localStorage.getItem(LOCALE_STORAGE_KEY), supported)
+      || normalizeLocale(readStoredLocale(), supported)
       || (useBrowserDefault ? browserLocale(supported, fallbackLocale) : fallbackLocale);
   }
 
@@ -211,12 +229,12 @@ export function createLocaleController({
       const page = alternatePages && option !== builtLocale
         && document.querySelector(`link[rel="alternate"][hreflang="${option}"]`)?.getAttribute('href');
       if (page) {
-        window.localStorage.setItem(LOCALE_STORAGE_KEY, option);
+        writeStoredLocale(option);
         window.location.assign(`${new URL(page, window.location.href).pathname}?lang=${option}${window.location.hash}`);
         return;
       }
       const locale = normalizeLocale(option, supported);
-      if (locale) window.localStorage.setItem(LOCALE_STORAGE_KEY, locale);
+      if (locale) writeStoredLocale(locale);
       applyLocale(locale);
     });
   });
