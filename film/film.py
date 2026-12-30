@@ -13,6 +13,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import later
 import worlds
 from kit import *
 
@@ -63,11 +64,22 @@ C0 = D2(45)
 T0, T1 = 0.75, 2.55
 wake = [2.35, 2.6, 2.8, 3.0, 2.7, 2.9, 3.1, 3.3]
 root = empty()
-cast = list(zip(PL, worlds.WORLDS))
-if solo:  # a project past the eighth has no place in the cube and borrows one
-    cast = [(PL[i % 8], fn) for i, fn in enumerate(worlds.WORLDS) if fn.__name__ == solo]
+# the page's order: what a stranger can use first, then the demos; server and agents follow under the stage (more.py)
+LANDING = [
+    later.lallipall,
+    worlds.workshop,
+    worlds.stories,
+    later.globe,
+    later.makett,
+    worlds.adventure,
+    worlds.house,
+    worlds.trips,
+]
+cast = list(zip(PL, LANDING))
+if solo:  # one alone borrows a place in the cube
+    cast = [(PL[0], fn) for fn in dict.fromkeys([*LANDING, *worlds.WORLDS]) if fn.__name__ == solo]
     if not cast:
-        raise SystemExit(f"Error: no world named {solo} in worlds.py")
+        raise SystemExit(f"Error: no world named {solo} in worlds.py or later.py")
 for i, ((p, th), fn) in enumerate(cast):
     p = Vector(p)
     th = D2(th)
@@ -177,11 +189,29 @@ if not solo:  # where each box lands, as shares of the frame, for the page's lin
                 )
             ]
         )
+    # where the board of Taskukodu's sign lies in its box, in shares of it: site.css's .box__sign
+    board = [
+        pv(sc, co, bpy.data.objects["board"].matrix_world @ Vector(v)) for v in bpy.data.objects["board"].bound_box[:]
+    ]
+    x, y, wd, hg = R_[LANDING.index(later.makett)]
+    print(
+        "FRAME sign: inset",
+        *(
+            f"{v:.1f}%"
+            for v in (
+                (100 * (1 - max(p.y for p in board)) - y) / hg * 100,
+                (x + wd - 100 * max(p.x for p in board)) / wd * 100,
+                (y + hg - 100 * (1 - min(p.y for p in board))) / hg * 100,
+                (100 * min(p.x for p in board) - x) / wd * 100,
+            )
+        ),
+    )
     (HERE / f"spots-{SHAPE}.json").write_text(json.dumps(R_) + "\n")
 frames = list(range(F0, F1 + 1, ST))
 bake(range(max(0, F0 - 1), F1 + 2) if ST == 1 else sorted({x for f in frames for x in (f - 1, f, f + 1)}))
 cycles(SPP, WX, HY)
 sc.render.film_transparent = True
+sc.cycles.transparent_max_bounces = 32  # the snow globe's glass and flakes
 
 
 for f in frames:

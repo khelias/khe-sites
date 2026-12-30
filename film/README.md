@@ -16,8 +16,14 @@ scripts run with `python` need numpy, Pillow and imageio-ffmpeg:
 
 ## The opening
 
-`worlds.py` models the eight boxes, `film.py` closes them into the KHE cube
+`worlds.py` models the first eight worlds and `later.py` those that came after them.
+`film.py` takes the page's eight, in its order (`LANDING`), closes them into the KHE cube
 and flies them to the page's grid.
+
+Two of them need a model from another repo beside this one: Lallipall, whose face stays out of
+this one's git, and Taskukodu's house, from the parts that khe-makett, a private repo, builds.
+
+    (cd ../khe-study && node art/him.mjs "$OLDPWD/film/out/him" none)
 
 ### A look at one box
 
@@ -39,16 +45,22 @@ These are long runs. A frame that exists is skipped, so a stopped render goes on
 changed scene needs its frames in `film/out/` deleted first. The frames of
 the flight are rendered as four moments each, which `enc.py` averages into
 motion blur. Each run writes `spots-wide.json` or `spots-tall.json`: where the
-boxes land, for the links' `style` in `src/landing/index.html`.
+boxes land, for the links' `style` in `src/landing/index.html`, and prints where the
+board of Taskukodu's sign lies, for `.box__sign` in `site.css`.
 
 ### The boxes past the eighth
 
-`more.py` models a box for each, alone and with its top showing: `globe`, the snow
-globe of kuul.khe.ee, and `makett`, whose house comes from the parts that khe-makett,
-a private repo, builds beside this one.
+`more.py` renders any world alone and with its top showing.
 
-    film/render.sh more:globe more/globe 760 840 160
+    film/render.sh more:server more/server 760 840 160
+    film/render.sh more:agents more/agents 760 840 160
     python film/enc_stills.py                                   # every render to its picture
+
+### The boxes on the games hub
+
+    film/render.sh more:lallipall games/study 760 840 160
+    film/render.sh more:adventure games/adventure 760 840 160
+    python film/enc_stills.py
 
 ### The pictures of shared links
 
