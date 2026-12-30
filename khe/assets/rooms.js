@@ -1,7 +1,7 @@
 // The KHE rooms the header's menu lists (estate ADR-035 points 6 and 7), in order: the boxes of
 // khe.ee's front page and the front page itself. Imports nothing and touches no DOM at load, so
 // khe-sites can serve dist/rooms.js as it is.
-export const ROOM_IDS = ['house', 'workshop', 'stories', 'trips', 'study', 'adventure', 'server', 'agents', 'home', 'games'];
+export const ROOM_IDS = ['house', 'workshop', 'stories', 'trips', 'study', 'adventure', 'server', 'agents', 'globe', 'makett', 'home', 'games'];
 export const ROOMS = [
     {
         id: 'house',
@@ -18,7 +18,7 @@ export const ROOMS = [
     {
         id: 'stories',
         name: { et: 'Unejänku', en: 'Sleepy Bunny' },
-        note: { et: 'Unejutud, ette loetud', en: 'Bedtime stories, read aloud' },
+        note: { et: 'Etteloetud unejutud', en: 'Bedtime stories, read aloud' },
         href: 'https://khe.ee/stories/',
     },
     {
@@ -51,6 +51,13 @@ export const ROOMS = [
         note: { et: 'Kuidas seda kõike ehitatakse', en: 'How all of this is built' },
         href: 'https://khe.ee/agents/',
     },
+    {
+        id: 'globe',
+        name: { et: 'Lumekuul', en: 'Snow globe' },
+        note: { et: 'Vaata oma kodu klaaskuulis', en: 'See your home in a globe' },
+        href: 'https://kuul.khe.ee/',
+    },
+    { id: 'makett', name: { et: 'Taskukodu', en: 'Taskukodu' }, note: { et: 'Sinu maja makett', en: 'Your house, to scale' } },
     { id: 'home', name: { et: 'Avaleht', en: 'Front page' }, note: { et: 'khe.ee', en: 'khe.ee' }, href: 'https://khe.ee/' },
     {
         id: 'games',
@@ -63,6 +70,8 @@ export const ROOMS = [
 export const MENU_ROOMS = ROOMS.filter((room) => room.id !== 'games');
 /** The list's accessible name, also the end of the button's, after the room name. */
 export const ROOMS_LABEL = { et: 'Toad', en: 'Rooms' };
+/** @internal On the board in the box of a room that is not open yet. */
+export const SOON_LABEL = { et: 'Varsti', en: 'Soon' };
 /** @internal A demo's link to the real site, at the end of its menu (docs/decisions/006). */
 export const FAMILY_LINK_LABEL = { et: 'Pere sisselogimine →', en: 'Family sign-in →' };
 /** @internal The link to the page's own code, in the header and in its menu. */
@@ -86,12 +95,14 @@ export function roomById(id) {
 export function roomsButtonName(room, locale) {
     return `${room.name[locale]}, ${ROOMS_LABEL[locale]}`;
 }
-/** @internal A room link's accessible name, e.g. "Front page, khe.ee". */
-export function roomItemName(room, locale) {
-    return `${room.name[locale]}, ${room.note[locale]}`;
+/** @internal A room link's accessible name, e.g. "Front page, khe.ee"; one not open yet ends in "Soon". */
+export function roomItemName(room, locale, open = room.href !== undefined) {
+    return [room.name[locale], room.note[locale], ...(open ? [] : [SOON_LABEL[locale]])].join(', ');
 }
 /** @internal `room.href` with `lang`, for a room and locale already checked. */
 export function hrefWithLang(room, locale) {
+    if (!room.href)
+        throw new TypeError(`rooms: ${room.id} is not open yet`);
     return `${room.href}?lang=${locale}`;
 }
 /** The room's public address with `?lang=<locale>`, which khe-sites, khe-trips and khe-study read. */
@@ -116,7 +127,9 @@ export function setRoomsLocale(root, locale) {
     for (const menu of root.querySelectorAll('.site-header__rooms-menu'))
         menu.setAttribute('aria-label', ROOMS_LABEL[lang]);
     for (const { element, room } of items)
-        element.setAttribute('aria-label', roomItemName(room, lang));
+        element.setAttribute('aria-label', roomItemName(room, lang, element.hasAttribute('href')));
+    for (const sign of root.querySelectorAll('.site-header__room-soon'))
+        sign.textContent = SOON_LABEL[lang];
     for (const link of root.querySelectorAll('.site-header__demo-link'))
         link.textContent = FAMILY_LINK_LABEL[lang];
     for (const text of root.querySelectorAll('.site-header__code-text'))
@@ -125,7 +138,7 @@ export function setRoomsLocale(root, locale) {
         const name = element.querySelector('.site-header__room-name, .site-header__title-text');
         if (name)
             name.textContent = room.name[lang];
-        if (!element.hasAttribute('data-khe-room-own'))
+        if (room.href && !element.hasAttribute('data-khe-room-own'))
             element.setAttribute('href', hrefWithLang(room, lang));
     }
 }

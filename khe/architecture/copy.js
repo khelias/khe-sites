@@ -73,6 +73,8 @@ export const COPY = {
     serverPrivate: 'Passwords, keys and photos',
     agentsPublic: '<a href="https://github.com/khelias/khe-workspace">The rules</a> and <a href="https://github.com/khelias/khe-architecture">the decisions</a>',
     agentsPrivate: "Plans and the house's documents",
+    globePublic: 'The page itself',
+    globePrivate: 'The code',
     weakTitle: 'Weak spots',
     onward: 'Why it is built this way: <a href="/architecture/decisions/?lang=en" data-link="register">the decisions</a>. How a change is made: <a href="/agents/?lang=en" data-link="agents">the agents page</a>.',
 
@@ -557,6 +559,8 @@ export const COPY = {
     serverPrivate: 'Paroolid, võtmed ja fotod',
     agentsPublic: '<a href="https://github.com/khelias/khe-workspace">Reeglid</a> ja <a href="https://github.com/khelias/khe-architecture">otsused</a>',
     agentsPrivate: 'Plaanid ja maja dokumendid',
+    globePublic: 'Leht ise',
+    globePrivate: 'Kood',
     weakTitle: 'Nõrgad kohad',
     onward: 'Miks just nii: <a href="/architecture/decisions/?lang=et" data-link="register">otsused</a>. Kuidas muudatus valmib: <a href="/agents/?lang=et" data-link="agents">agentide leht</a>.',
 
