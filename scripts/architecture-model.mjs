@@ -85,14 +85,14 @@ export const allPrograms = [...programs.shelf, ...programs.under];
 
 // The public repos that keep their own decisions; the page links the directories.
 export const repoDecisionDirs = [
-  'khe-study', 'khe-ai-adventure', 'khe-stories', 'khe-deals', 'khe-ui', 'khe-sites', 'khe-home-assistant', 'khe-house3d', 'khe-workshop', 'khe-retk',
+  'khe-study', 'khe-ai-adventure', 'khe-stories', 'khe-deals', 'khe-ui', 'khe-sites', 'khe-home-assistant', 'khe-house3d', 'khe-kuul', 'khe-workshop', 'khe-retk',
 ].map((repo) => ({ repo, url: `https://github.com/khelias/${repo}/tree/main/docs/decisions` }));
 
 // The decisions in force by topic, in the order the page asks them; the five largest are listed here
 // too. Check fails when a decision in force is in no topic or in two, so a new ADR cannot drop off the page.
 export const decisionClusters = [
   { key: 'infra', label: 'clusterInfra', ids: ['008', '010', '016', '022', '055'] },
-  { key: 'apps', label: 'clusterApps', ids: ['001', '004', '038', '003', '014', '041', '053', '031', '054', '056'] },
+  { key: 'apps', label: 'clusterApps', ids: ['001', '004', '038', '003', '014', '041', '053', '060', '031', '054', '056'] },
   { key: 'public', label: 'clusterPublic', ids: ['035', '012', '029', '019'] },
   { key: 'agents', label: 'clusterAgents', ids: ['007', '023', '027', '059', '057', '037', '044'] },
 ];
