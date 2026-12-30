@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="/assets/site-header.css?v=2528a55236">
   <link rel="stylesheet" href="/assets/site.css?v=f15ee188ca">
   <script defer src="/assets/analytics-consent.js?v=d4d5c995c6" data-analytics-token="58734ed4ae1e4b4e8a8f8f7d50ff74f2" data-analytics-privacy-url="/en/privacy/"></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://khe.ee/architecture/decisions/053/#article","url":"https://khe.ee/architecture/decisions/053/","headline":"ADR-053: The 3D house engine is published as an npm package","datePublished":"2026-12-13","inLanguage":"en","isPartOf":{"@id":"https://khe.ee/#website"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://khe.ee/architecture/decisions/053/#article","url":"https://khe.ee/architecture/decisions/053/","headline":"ADR-053: The 3D house engine is published as an npm package","datePublished":"2026-12-31","inLanguage":"en","isPartOf":{"@id":"https://khe.ee/#website"}}</script>
 </head>
 <body class="architecture-page" data-page="decision">
 
@@ -74,7 +74,7 @@
   <h1><span class="choice__q"><span data-i18n="q053">How do several projects use the same 3D house?</span></span> <span class="choice__a"><span data-i18n="a053">It is a public package, and each project takes in a new version itself.</span></span></h1>
 
   <div class="arch-decision__text">
-    <p class="arch-full" data-i18n="decisionFull">The decision in full</p><h2 class="arch-decision__title"><span lang="en">The 3D house engine is published as an npm package</span></h2><p class="arch-facts">ADR-053, <span data-i18n="statusAccepted">Accepted</span>, <time datetime="2026-12-13">2026-12-13</time>, <a href="https://github.com/khelias/khe-architecture/blob/main/decisions/053-the-3d-house-engine-is-published-as-an-npm-package.md" data-i18n="sourceOnGithub">On GitHub</a></p>
+    <p class="arch-full" data-i18n="decisionFull">The decision in full</p><h2 class="arch-decision__title"><span lang="en">The 3D house engine is published as an npm package</span></h2><p class="arch-facts">ADR-053, <span data-i18n="statusAccepted">Accepted</span>, <time datetime="2026-12-31">2026-12-31</time>, <a href="https://github.com/khelias/khe-architecture/blob/main/decisions/053-the-3d-house-engine-is-published-as-an-npm-package.md" data-i18n="sourceOnGithub">On GitHub</a></p>
 
     <article class="arch-adr" lang="en">
 <h2 id="context">Context</h2>
@@ -86,7 +86,7 @@
 <h2 id="alternatives-considered">Alternatives considered</h2>
 <ul><li><strong>Keep the vendored copy of ADR-052.</strong> A copy of a compiled library's output keeps the copy script, the hash list and the full copy on every bump, and the Python consumers still carry a second geometry.</li><li><strong>GitHub Packages:</strong> a token is needed to install even a public package, as ADR-014 found.</li><li><strong>A checkout at build time,</strong> as khe-sites then built the workshop. The consumer's build would depend on a second checkout, and a revert in the consumer would no longer undo an engine change.</li></ul>
 <h2 id="consequences">Consequences</h2>
-<ul><li>An engine change is a release and then one reviewed bump per consumer; a consumer that does not merge it stays on its pin, and reverting the bump undoes it, as with a copy.</li><li>Each consumer gains an npm build: the Home Assistant card is bundled, and khe-makett's Python calls the command-line interface through Node.</li><li>No consumer carries a copy of the engine, so there is no copy script, hash list or engine bump workflow.</li><li>ADR-014's presentation-only rule has one named exception, this package.</li></ul>
+<ul><li>An engine change is a release and then one reviewed bump per consumer; a consumer that does not merge it stays on its pin, and reverting the bump undoes it, as with a copy.</li><li>Each consumer gains an npm build: the Home Assistant card is bundled, and khe-makett's Python calls the command-line interface through Node.</li><li>No consumer carries a copy of the engine, so there is no copy script, hash list or engine bump workflow.</li><li>ADR-014's presentation-only rule has a named exception, this package; ADR-060 adds another.</li></ul>
     </article>
     <section class="arch-linked"><h2 data-i18n="metaSupersedes">Supersedes</h2><ul><li><a href="/architecture/decisions/052/?lang=en" data-link="decision"><span lang="en">The 3D house engine has a repo of its own, and its consumers vendor a pinned copy</span></a></li></ul></section><section class="arch-linked"><h2 data-i18n="metaRelated">Related</h2><ul><li><a href="/architecture/decisions/001/?lang=en" data-link="decision"><span data-i18n="q001">All the code in one repository, or one for each app?</span></a></li><li><a href="/architecture/decisions/007/?lang=en" data-link="decision"><span data-i18n="q007">What may automation change on its own?</span></a></li><li><a href="/architecture/decisions/012/?lang=en" data-link="decision"><span data-i18n="q012">Are these decisions public?</span></a></li><li><a href="/architecture/decisions/014/?lang=en" data-link="decision"><span data-i18n="q014">What do the apps share?</span></a></li><li><a href="/architecture/decisions/056/?lang=en" data-link="decision"><span data-i18n="q056">Are the files of our 3D-printed things public?</span></a></li></ul></section>
     <nav class="arch-neighbours" aria-label="Neighbouring decisions" data-i18n-aria="railNeighbours"><a class="arch-neighbour" href="/architecture/decisions/044/?lang=en" data-link="decision"><span class="arch-neighbour__dir" data-i18n="railPrevious">Previous</span><span class="arch-neighbour__title"><span data-i18n="q044">What is published about the agents' work?</span></span></a><a class="arch-neighbour arch-neighbour--next" href="/architecture/decisions/054/?lang=en" data-link="decision"><span class="arch-neighbour__dir" data-i18n="railNext">Next</span><span class="arch-neighbour__title"><span data-i18n="q054">Where are the family's trips edited?</span></span></a></nav>
@@ -106,6 +106,6 @@
   </div>
 </footer>
 
-<script type="module" src="/architecture/architecture.js?v=0a06898077"></script>
+<script type="module" src="/architecture/architecture.js?v=eb2c7a6372"></script>
 </body>
 </html>
