@@ -20,6 +20,13 @@
 
 <main class="landing">
   <section class="opening" aria-label="Projects" data-i18n-aria="projectsLabel">
+    <a class="year" href="/2026/?lang=et" data-link="year">
+      <img src="/opening/year.webp" width="480" height="350" alt="">
+      <span class="year__words"><span class="year__title" data-i18n="yearTitle"></span><span class="year__kind" data-i18n="yearKicker"></span></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+    </a>
+    <!-- Until the end of January, Estonian time. -->
+    <script>if (Date.now() >= Date.UTC(2027, 0, 31, 22)) document.querySelector('.year').remove();</script>
     <div class="opening__stage">
       <picture>
         <source media="(max-width: 720px)" srcset="/opening/end-tall.webp" width="1170" height="3120">
@@ -190,7 +197,7 @@
       // Before the names show, a tap is spent on ending the film: the click it turns into must not
       // open the link that lies unseen under it.
       function skip(event) {
-        if (event.type === 'pointerdown' && stage.contains(event.target) && stage.classList.contains('is-nameless')) {
+        if (event.type === 'pointerdown' && stage.parentElement.contains(event.target) && stage.classList.contains('is-nameless')) {
           const swallow = (click) => {
             click.preventDefault();
             click.stopPropagation();
@@ -233,6 +240,8 @@
       title: "Kaido Henrik Elias, tarkvaraarhitekt",
       description: "Tarkvaraarhitekt Tallinnas. Ehitan vabal ajal kodu ja pere jaoks tarkvara, 3D-prinditavaid detaile, koduautomaatikat, mänge ja unejutte.",
       projectsLabel: "Projektid",
+      yearTitle: "Ühest mängust sai terve maja",
+      yearKicker: "Aasta 2026 lumekuulis",
       role: "Tarkvaraarhitekt",
       lead: "Mulle lihtsalt meeldib asju ehitada.",
       contactLead: "Kui mõni asi siin huvi pakub,",
@@ -263,6 +272,8 @@
       title: "Kaido Henrik Elias, software architect",
       description: "Software architect in Tallinn. In my free time I build software, 3D-printed parts, home automation, games, and bedtime stories for my home and family.",
       projectsLabel: "Projects",
+      yearTitle: "One game grew into a whole house",
+      yearKicker: "2026 in a snow globe",
       role: "Software architect",
       lead: "I just like building things.",
       contactLead: "If anything here interests you,",
