@@ -437,6 +437,7 @@ reaches khe.ee at the next deploy here.
   server without Range (the edge fallback, Python's `http.server`) may leave
   Safari with the still. The scenes and the render commands are in
   [`film/`](film/README.md), which the build ignores.
+- Until the end of January 2027 a band above the landing's stage (`.year`) leads to `/2026/`; its own script takes it away.
 - A new project on the landing past the eighth: a world of its own in `film/later.py`, rendered by `film/more.py`
   (`film/README.md`), which gives `src/landing/opening/box-<name>.webp`, and a
   `<li class="box">` in `.opening__more` with the same link as the others, the

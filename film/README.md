@@ -148,6 +148,7 @@ It takes khe-kuul's installed dependencies. The rooms' pictures in `rooms/` are 
 `box-server.webp` and `box-agents.webp` in `src/landing/opening/`, and so are those beside the page.
 
 `waits.webp` stands on the page until the globe is drawn. It is the frame that the opening move begins with, so make it
-again when the globe or that move changes, with the built site served:
+again when the globe or that move changes, with the built site served. The house on the front page's band
+(`src/landing/opening/year.webp`) is cut from the same frame:
 
     node film/2026/still.mjs ../khe-kuul http://127.0.0.1:8000

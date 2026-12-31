@@ -1,4 +1,5 @@
 // The picture that stands on /2026/ until the globe is drawn: the frame that its opening move begins with, its edges faded out.
+// The house of the same frame is on the front page's band that leads there, opening/year.webp.
 // Usage, with the built site served: node film/2026/still.mjs ../khe-kuul http://127.0.0.1:8000
 import { createRequire } from 'node:module';
 import { writeFileSync } from 'node:fs';
@@ -31,13 +32,15 @@ await page.setViewportSize({ width: PX, height: PX });
 await page.locator('.globe canvas.drawn').waitFor();
 await page.waitForTimeout(1200);
 const shot = (await page.screenshot()).toString('base64');
-const webp = await page.evaluate(async (png) => {
+const [webp, year] = await page.evaluate(async (png) => {
   const image = Object.assign(new Image(), { src: `data:image/png;base64,${png}` });
   await image.decode();
   const { width, height } = image;
   const sheet = Object.assign(document.createElement('canvas'), { width, height });
   const ctx = sheet.getContext('2d');
   ctx.drawImage(image, 0, 0);
+  const cut = Object.assign(document.createElement('canvas'), { width: 480, height: 350 });
+  cut.getContext('2d').drawImage(image, 236, 281, 727, 530, 0, 0, 480, 350);
   ctx.globalCompositeOperation = 'destination-in';
   for (const [x, y] of [[width, 0], [0, height]]) {
     const fade = ctx.createLinearGradient(0, 0, x, y);
@@ -45,7 +48,8 @@ const webp = await page.evaluate(async (png) => {
     ctx.fillStyle = fade;
     ctx.fillRect(0, 0, width, height);
   }
-  return sheet.toDataURL('image/webp', 0.6).split(',')[1];
+  return [sheet.toDataURL('image/webp', 0.6), cut.toDataURL('image/webp', 0.75)].map((url) => url.split(',')[1]);
 }, shot);
 writeFileSync(new URL('../../src/landing/2026/waits.webp', import.meta.url), Buffer.from(webp, 'base64'));
+writeFileSync(new URL('../../src/landing/opening/year.webp', import.meta.url), Buffer.from(year, 'base64'));
 await browser.close();
