@@ -29,7 +29,7 @@ const COPY = {
     flakes: 'Every snowflake is one small step that got done.',
     november: 'November brought stories, 3D prints and a model house.',
     december: 'The year ended with a snow globe you can send to a friend.',
-    thinking: 'Things got done faster, but the thinking was still mine.',
+    thinking: 'AI makes things fast, but what and for whom is still up to me.',
     house: 'One game grew into a whole house.',
     failed: 'This browser cannot show the 3D globe, but you can read on.',
     back: 'Back',
