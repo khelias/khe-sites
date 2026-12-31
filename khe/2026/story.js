@@ -79,11 +79,17 @@ const litBefore = (beat) => BEATS.slice(0, beat).reduce((sum, { lights }) => sum
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const card = ([name, picture, link, href]) => `<li><a data-link="${link}" href="${href}"><img src="${picture}" alt=""><span data-i18n="${name}">${COPY.et[name]}</span></a></li>`;
+const card = ([name, picture, link, href]) => `<li><a data-link="${link}" href="${href}"><img data-src="${picture}" alt=""><span data-i18n="${name}">${COPY.et[name]}</span></a></li>`;
 find('things').innerHTML = find('all').innerHTML = ROOMS.map(card).join('');
 find('progress').innerHTML = BEATS.map(() => '<i></i>').join('');
 const things = [...find('things').children];
 const marks = [...find('progress').children];
+
+// The rooms' pictures leave the network to the globe until it is here or somebody goes on.
+const showPictures = () => document.querySelectorAll('[data-src]').forEach((image) => {
+  image.src = image.dataset.src;
+  image.removeAttribute('data-src');
+});
 
 let globe = null;
 let yard = BARE;
@@ -145,6 +151,7 @@ function layThings() {
 function go(index) {
   const next = Math.min(LAST, Math.max(0, index));
   if (next === now) return;
+  showPictures();
   const forward = next > now;
   now = next;
   begin(next, forward);
@@ -225,4 +232,6 @@ try {
   console.error(error);
 }
 find('failed').hidden = Boolean(globe);
+find('waits').hidden = !globe;
+showPictures();
 if (globe) begin(now, true, true);
