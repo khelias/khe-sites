@@ -52,6 +52,8 @@ src/
       services/    what to run on a home server: a thing for each program,
              logos/ has their owners' logos
     ha/      the page around khe-home-assistant's demo
+    2026/    the year 2026 as a story in a snow globe; globe.js is built by
+             film/2026/build.sh
     agents/  agentic development (home room): how a change is made, as
              five rooms, where the agents run; rooms/ has the films
       inside/      the closer look: layers, skills, gate, with real files
@@ -67,7 +69,7 @@ scripts/
                            else the last good ones (ADR-002)
   security-txt.mjs         /.well-known/security.txt of both sites
   architecture-sources.mjs reads khe-architecture and khe-homelab
-  ha-page.mjs              fills the share card of /ha/
+  ha-page.mjs              fills the share cards of /ha/ and /2026/
   architecture-model.mjs   the house's parts, what of khe-homelab they and
                            the answers stand for, the decisions' topics, the programs
   render-architecture.mjs  fills the five architecture pages, renders the ADR
@@ -237,6 +239,11 @@ reaches khe.ee at the next deploy here.
   (khe-home-assistant ADR-003), so `/ha/` translates in place (ADR-001 point
   5). The old `/house3d/` answers 301 to the same path under `/ha/`
   (khe-homelab's landing nginx).
+- `/2026/` (`src/landing/2026/`) is a story told full screen, one sentence a beat, at the viewer's pace. It
+  departs from the family frame in three things (estate ADR-035 point 5), which check holds: the header has no
+  rooms menu, since the story ends in the ten rooms, there is no footer, and it loads no analytics. It
+  translates in place like `/ha/`. Its globe is khe-kuul's engine at a fixed commit with a house made of the
+  rooms, `film/2026/`; the built `globe.js` is outside the design check. Never edit it by hand.
 - `/workshop/` is Riiul (Shelf in English), the household's printed parts, which khe-workshop builds and
   publishes from its own `main` with its own copy of `@khelias/ui` ([estate
   ADR-056](https://github.com/khelias/khe-architecture/blob/main/decisions/056-the-workshop-publishes-its-own-rooms.md)),
@@ -264,7 +271,7 @@ reaches khe.ee at the next deploy here.
 - The rooms menu (estate ADR-035): `rooms` on the marker renders the menu and,
   after its button, the page's logo and name, from the page's `<html data-room>`,
   or from `rooms=agents` on `/agents/`, whose accent stays Home red; every page
-  but the khe.ee landing has it, the landing none (check). The room names and
+  but the khe.ee landing and `/2026/` has it, those none (check). The room names and
   addresses are the package's (`@khelias/ui/rooms`), and so are the logos and the
   box pictures, which the build copies to `/assets/menu/`;
   the build copies its `dist/rooms.js` to `/assets/rooms.js`, and on a page
@@ -276,7 +283,7 @@ reaches khe.ee at the next deploy here.
   repo from the header (from 768px), the rooms menu (below that) and the page's footer. `codeRepo` in
   `check.mjs` says which page has which; `/architecture/services/` has a button of its own under the header
   instead, and the landing links the profile beside the name.
-- Theme (estate ADR-014 points 6-7): every page but `/ha/` follows the system setting
+- Theme (estate ADR-014 points 6-7): every page but `/ha/` and `/2026/` follows the system setting
   until the visitor presses the header's toggle (`theme` on the marker,
   label `headerTheme`). The choice is stored under `THEME_STORAGE_KEY`
   (`khe-theme`, in `site-locale.js`) per origin, so khe.ee and games.khe.ee
@@ -291,7 +298,7 @@ reaches khe.ee at the next deploy here.
   rule in `site-header.css` or `site.css` follows the family pattern, under
   the media query on `:root:not([data-theme="light"])` and again on
   `:root[data-theme="dark"]`, or the override misses it (check).
-  `/ha/` has neither the toggle nor the script: it stays dark. The favicon
+  `/ha/` and `/2026/` have neither the toggle nor the script: they stay dark. The favicon
   is the block mark, one drawing for both themes.
 - The footer is a `<!-- site-footer -->` marker filled at build by
   `renderSiteFooter` in the page's language: the page's own code, or GitHub's profile on a
@@ -299,7 +306,7 @@ reaches khe.ee at the next deploy here.
   marks, Privacy (`data-link="privacy"`), and the hosting line. Its strings
   are `SITE_FOOTER_COPY` in `site-locale.js`, merged like the header's;
   its look is the package's, and `site.css` sets only its focus colour and
-  places it per page. Every page but `/ha/` has exactly one (check).
+  places it per page. Every page but `/ha/` and `/2026/` has exactly one (check).
 - Nothing in the sources carries `?v=`: after the pages are built, the build
   stamps every root-relative `.css`, `.js`, `.json`, picture and film URL in
   them, and in the `.css` and `.js` files those link, with the first 10 hex
@@ -445,12 +452,12 @@ reaches khe.ee at the next deploy here.
   inline `COPY` (the header and footer strings come from `site-locale.js`); check fails when a `data-i18n`, `data-i18n-html` or
   `data-i18n-aria` key of the source page is missing from its `et` or `en`.
 - `src/landing/share/` holds the pictures that chats show for a shared link,
-  one per box of the landing (`film/README.md`). `/ha/`,
+  one per box of the landing (`film/README.md`) and `/2026/`'s own. `/ha/`,
   `/architecture/` and `/agents/` use theirs here; `workshop`, `stories`,
   `adventure` and `trips` are linked by the pages of khe-workshop, khe-stories,
   khe-ai-adventure and khe-retk. khe-study serves its own, and `study` stays for links sent before
   2026-12-26. Chat apps keep a picture by its URL, so a
-  changed one gets a new file name, there too; check wants all eight.
+  changed one gets a new file name, there too; check wants all nine.
 - The favicon is `@khelias/ui`'s `mark.svg`, which the build copies to the
   landing's `/logo.svg` (a bump of the package changes it); the share images'
   drawings (`og-image*.svg`, left out of `dist/`) hold a hand copy of the

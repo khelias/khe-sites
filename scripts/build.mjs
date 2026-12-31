@@ -3,7 +3,7 @@ import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadSources, runReportingSourceErrors } from './architecture-sources.mjs';
 import { renderArchitecture } from './render-architecture.mjs';
-import { fillHaPage } from './ha-page.mjs';
+import { fillShareCard } from './ha-page.mjs';
 import { renderLanguagePages } from './language-pages.mjs';
 import { fillSiteChrome } from './site-header.mjs';
 import { builtPages, createAssetStamper } from './asset-versions.mjs';
@@ -62,7 +62,8 @@ await runReportingSourceErrors(async () => {
   const sources = await loadSources();
   await renderArchitecture(join(dist, 'landing'), sources);
   await renderLanguagePages(join(dist, 'landing'));
-  await fillHaPage(join(dist, 'landing'));
+  await fillShareCard(join(dist, 'landing'), 'ha', 'house');
+  await fillShareCard(join(dist, 'landing'), '2026', '2026');
 
   for (const app of apps) {
     const outputDir = join(dist, app);

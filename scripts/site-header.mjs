@@ -26,7 +26,7 @@ const DEMO_LINKS = {
 // on a line of its own; the header keeps the marker's indent and renders in the page's
 // <html lang>. rooms shows the rooms menu, the page's name and its logo (estate ADR-035
 // point 6), from <html data-room> or from its own value on a page whose accent is another
-// room's; every page but the landing has it. demo adds the note under the name and the menu's family link.
+// room's; every page but the landing and /2026/ has it. demo adds the note under the name and the menu's family link.
 // code names the page's own repo, which the header and the page's footer link.
 const MARKER = /^([ \t]*)<!-- site-header ([^>]*?) -->$/gm;
 const OPTIONS = ['home', 'rooms', 'theme', 'demo', 'code'];

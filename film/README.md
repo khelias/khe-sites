@@ -136,3 +136,13 @@ things are `.shelf` in `site.css`.
     film/render.sh shelf:tall shelf/shelf-tall 1170 1100 96
     film/render.sh shelf:immich shelf/immich 416 416 96
     python film/enc_stills.py                                   # every render to its picture
+
+## The year in a globe
+
+`film/2026/` builds `src/landing/2026/globe.js` from khe-kuul's engine at the commit `build.sh` names, changed by
+`globe.patch` (the seasons, the ten rooms) and opened by `globe.ts`:
+
+    film/2026/build.sh ../khe-kuul
+
+It takes khe-kuul's installed dependencies. The rooms' pictures in `rooms/` are cut from `end-wide.webp` and the boxes
+`box-server.webp` and `box-agents.webp` in `src/landing/opening/`, and so are those beside the page.
