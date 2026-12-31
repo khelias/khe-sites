@@ -69,9 +69,79 @@ a { color: var(--ink-2); }
 
 .opening {
   container-type: inline-size;
-  --stage: min((min(100%, 1080px) - 2rem) / 0.81, max(46rem, (100svh - var(--header-row) - 1px - env(safe-area-inset-top)) * 1440 / 780));
+  --stage: min((min(100%, 1080px) - 2rem) / 0.81, max(46rem, (100svh - var(--header-row) - var(--year, 0px) - 1px - env(safe-area-inset-top)) * 1440 / 780));
   width: var(--stage);
   margin-inline: calc((100% - var(--stage)) / 2);
+}
+
+/* The way to the year's story, above the stage while it is news; the night of /2026/ in both themes. */
+.opening:has(.year) {
+  --year: 7.5rem;
+}
+
+.year {
+  display: flex;
+  align-items: center;
+  gap: 1.375rem;
+  min-height: 6rem;
+  margin: 0.75rem 9.5%;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #1a1420;
+  box-shadow: 0 0 0 1px var(--chip);
+  text-decoration: none;
+  transition: opacity 0.6s ease;
+}
+
+.opening:has(.is-nameless) .year {
+  opacity: 0;
+  transition: none;
+}
+
+.year img {
+  contain: size; /* the words alone say how high the band is */
+  flex: none;
+  align-self: stretch;
+  width: 12.5rem;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+
+.year__words {
+  padding: 0.6rem 0;
+}
+
+.year__title,
+.year__kind {
+  display: block;
+}
+
+.year__title {
+  color: #fff;
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.year__kind {
+  margin-top: 0.2rem;
+  color: #ffffffc0;
+}
+
+.year svg {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: 0 1.5rem 0 auto;
+  padding: 0.5rem;
+  border-radius: 999px;
+  background: #ffc766;
+  fill: none;
+  stroke: #221505;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .opening__stage {
@@ -244,6 +314,28 @@ a { color: var(--ink-2); }
     --stage: 100%;
   }
 
+  .year {
+    gap: 0.875rem;
+    min-height: 5.25rem;
+    margin: 0.25rem 4.1% 0.875rem;
+  }
+
+  .year img {
+    width: 6.5rem;
+  }
+
+  .year__title {
+    font-size: 1.0625rem;
+  }
+
+  .year__kind {
+    font-size: 0.875rem;
+  }
+
+  .year svg {
+    margin-right: 0.875rem;
+  }
+
   .opening__stage {
     aspect-ratio: 390 / 1040;
   }
@@ -383,11 +475,26 @@ a { color: var(--ink-2); }
   height: 1.25rem;
 }
 
+/* Much larger browser text on a phone: the band's words need all of it. */
+@media (max-width: 17.5rem) {
+  .year img {
+    display: none;
+  }
+
+  .year__words {
+    padding-left: 0.875rem;
+  }
+}
+
 /* The mark alone where the words would run into the name, or push the statement into the boxes;
    in rem, since larger browser text needs the room sooner. */
 @media (max-width: 21.875rem), (min-width: 721px) and (max-width: 56.25rem) {
   .hero-github {
     padding: 0;
+  }
+
+  .year img {
+    width: 6.5rem;
   }
 
   .hero-github span {

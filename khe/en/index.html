@@ -32,7 +32,7 @@
   <link rel="preload" href="/assets/fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="modulepreload" href="/assets/theme.js?v=e7b4c5a03a">
   <link rel="stylesheet" href="/assets/site-header.css?v=2528a55236">
-  <link rel="stylesheet" href="/assets/site.css?v=2210f298b2">
+  <link rel="stylesheet" href="/assets/site.css?v=2466b3cf6d">
   <script defer src="/assets/analytics-consent.js?v=d4d5c995c6" data-analytics-token="58734ed4ae1e4b4e8a8f8f7d50ff74f2" data-analytics-privacy-url="/en/privacy/"></script>
 </head>
 <body class="landing-home">
@@ -57,6 +57,13 @@
 
 <main class="landing">
   <section class="opening" aria-label="Projects" data-i18n-aria="projectsLabel">
+    <a class="year" href="/2026/?lang=en" data-link="year">
+      <img src="/opening/year.webp?v=a9794ed538" width="480" height="350" alt="">
+      <span class="year__words"><span class="year__title" data-i18n="yearTitle">One game grew into a whole house</span><span class="year__kind" data-i18n="yearKicker">2026 in a snow globe</span></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+    </a>
+    <!-- Until the end of January, Estonian time. -->
+    <script>if (Date.now() >= Date.UTC(2027, 0, 31, 22)) document.querySelector('.year').remove();</script>
     <div class="opening__stage">
       <picture>
         <source media="(max-width: 720px)" srcset="/opening/end-tall.webp?v=868b98822a" width="1170" height="3120">
@@ -227,7 +234,7 @@
       // Before the names show, a tap is spent on ending the film: the click it turns into must not
       // open the link that lies unseen under it.
       function skip(event) {
-        if (event.type === 'pointerdown' && stage.contains(event.target) && stage.classList.contains('is-nameless')) {
+        if (event.type === 'pointerdown' && stage.parentElement.contains(event.target) && stage.classList.contains('is-nameless')) {
           const swallow = (click) => {
             click.preventDefault();
             click.stopPropagation();
@@ -281,6 +288,8 @@
       "title": "Kaido Henrik Elias, software architect",
       "description": "Software architect in Tallinn. In my free time I build software, 3D-printed parts, home automation, games, and bedtime stories for my home and family.",
       "projectsLabel": "Projects",
+      "yearTitle": "One game grew into a whole house",
+      "yearKicker": "2026 in a snow globe",
       "role": "Software architect",
       "lead": "I just like building things.",
       "contactLead": "If anything here interests you,",
