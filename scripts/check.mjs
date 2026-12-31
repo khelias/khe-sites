@@ -162,7 +162,7 @@ async function checkLanguagePages(landing, sitemap, sources) {
   }
 
   // The sitemap lists exactly the indexed pages: the language pages, the ADR pages
-  // and /ha/, plus /stories/, which khe-stories serves from its own mount, never from dist. The
+  // /ha/ and /2026/, plus /stories/, which khe-stories serves from its own mount, never from dist. The
   // workshop and the stories, each on its own mount, have sitemaps of their own.
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
   if (sitemap.includes('?lang')) throw new Error('sitemap.xml carries a ?lang address');
@@ -170,6 +170,7 @@ async function checkLanguagePages(landing, sitemap, sources) {
     ...LANGUAGE_PAGES.filter((page) => !page.noindex).flatMap((page) => LOCALES.map((locale) => pageUrl(page, locale))),
     ...sources.decisions.map((decision) => `${SITE}/architecture/decisions/${decision.id}/`),
     `${SITE}/ha/`,
+    `${SITE}/2026/`,
     `${SITE}/stories/`,
   ]);
   const listed = new Set(locs);
@@ -222,6 +223,8 @@ await runReportingSourceErrors(async () => {
     'src/shared/site-header.css',
     'src/shared/site.css',
     'src/landing/ha/index.html',
+    'src/landing/2026/index.html',
+    'src/landing/2026/story.js',
     'scripts/ha-page.mjs',
     'src/landing/architecture/architecture.js',
     'src/landing/architecture/copy.js',
@@ -661,13 +664,19 @@ await runReportingSourceErrors(async () => {
   if (!sitemap.includes('<loc>https://khe.ee/ha/</loc>')) throw new Error('sitemap.xml does not list /ha/');
   // /ha/: the page's title over a window on the demo, which khe-home-assistant publishes at /ha/demo/ itself.
   const framePage = await readFile(join(landing, 'ha', 'index.html'), 'utf8');
-  for (const marker of ['<iframe class="ha-frame__window" data-ha-demo', '/assets/site.css', '/assets/analytics-consent.js', '<link rel="canonical" href="https://khe.ee/ha/">', '<meta property="og:url" content="https://khe.ee/ha/">']) {
+  for (const marker of ['<iframe class="ha-frame__window" data-ha-demo', '/assets/site.css']) {
     if (!framePage.includes(marker)) throw new Error(`dist/landing/ha/index.html is missing ${marker}`);
   }
-  if (!framePage.includes(`<meta property="og:image" content="${SITE}/share/house.jpg">`)) throw new Error("dist/landing/ha/index.html is not shared with the house's picture");
+  // The pages that translate in place name their own address and picture.
+  for (const [folder, picture] of [['ha', 'house'], ['2026', '2026']]) {
+    const html = await readFile(join(landing, folder, 'index.html'), 'utf8');
+    for (const tag of [`<link rel="canonical" href="${SITE}/${folder}/">`, `<meta property="og:url" content="${SITE}/${folder}/">`, `<meta property="og:image" content="${SITE}/share/${picture}.jpg">`]) {
+      if (!html.includes(tag)) throw new Error(`dist/landing/${folder}/index.html is missing ${tag}`);
+    }
+  }
   if (existsSync(join(landing, 'ha', 'demo'))) throw new Error('dist/landing/ha/demo was built; khe-home-assistant publishes it');
   // khe-stories, khe-study, khe-ai-adventure and khe-retk link these from their own pages.
-  for (const name of ['adventure', 'agents', 'house', 'server', 'stories', 'study', 'trips', 'workshop']) {
+  for (const name of ['adventure', 'agents', 'house', 'server', 'stories', 'study', 'trips', 'workshop', '2026']) {
     if (!existsSync(join(landing, 'share', `${name}.jpg`))) throw new Error(`dist/landing/share/${name}.jpg was not built`);
   }
   // The share images go out as PNGs; the drawings they are rendered from stay in src/.
@@ -693,6 +702,8 @@ await runReportingSourceErrors(async () => {
   // pre-paint theme script in <head> before the first stylesheet, and the footer; /ha/, dark
   // until the house view has a light theme, has none of them. A page committed to one theme on
   // its <html data-theme> (estate ADR-035 point 2) has the footer but neither toggle nor script.
+  // /2026/ is a story told full screen: the header without the rooms menu, since the story ends in
+  // the rooms, no footer and no analytics.
   for (const site of ['landing', 'games']) {
     const siteDist = join(root, 'dist', site);
     const versions = new Map();
@@ -710,13 +721,16 @@ await runReportingSourceErrors(async () => {
         if (html.includes(`<!-- ${marker}`)) throw new Error(`dist/${site}/${page} has an unfilled ${marker} marker`);
       }
       const house = site === 'landing' && page === 'ha/index.html';
+      const story = site === 'landing' && page === '2026/index.html';
       const theme = htmlAttribute(html, 'data-theme');
       const toggles = (html.match(/<button class="site-header__theme"/g) || []).length;
       const footers = (html.match(/<footer class="site-footer"/g) || []).length;
       const head = html.slice(0, html.indexOf('</head>'));
       const initAt = head.indexOf(`<script>${themeInitScript(THEME_STORAGE_KEY)}</script>`);
       const firstStylesheet = head.search(/<link rel="stylesheet"/);
-      const expectedFooters = house ? 0 : 1;
+      if (html.includes('/assets/analytics-consent.js') === story) throw new Error(`dist/${site}/${page} ${story ? 'loads' : 'lacks'} the analytics consent`);
+      const front = site === 'landing' && LOCALES.some((locale) => page === pageFile(LANGUAGE_PAGES[0], locale));
+      const expectedFooters = house || story ? 0 : 1;
       if (footers !== expectedFooters) throw new Error(`dist/${site}/${page} has ${footers} site footers, expected ${expectedFooters}`);
       parseInlineScripts(html);
       if (theme) {
@@ -732,10 +746,10 @@ await runReportingSourceErrors(async () => {
       }
       const room = htmlAttribute(html, 'data-room');
       if (!ROOM_IDS.includes(room)) throw new Error(`dist/${site}/${page} has no data-room on <html> from ${ROOM_IDS.join(', ')}`);
-      // The rooms menu (estate ADR-035 point 6): every page but the khe.ee landing, with its own room current;
+      // The rooms menu (estate ADR-035 point 6): every page but the khe.ee landing and /2026/, with its own room current;
       // the pages under /agents/ keep the home accent (its data-room).
       const roomButtons = [...html.matchAll(/<button class="site-header__rooms"[^>]*\sdata-khe-room="([^"]*)"/g)].map((match) => match[1]);
-      const expectedButtons = site === 'landing' && LOCALES.some((locale) => page === pageFile(LANGUAGE_PAGES[0], locale)) ? []
+      const expectedButtons = front || story ? []
         : [/^(?:en\/)?agents\//.test(page) ? 'agents' : room];
       if (JSON.stringify(roomButtons) !== JSON.stringify(expectedButtons)) {
         throw new Error(`dist/${site}/${page} has rooms buttons for ${JSON.stringify(roomButtons)}, expected ${JSON.stringify(expectedButtons)}`);
@@ -764,7 +778,7 @@ await runReportingSourceErrors(async () => {
       // The profile stands in the footer of a page without a code link, and beside the name on the landing, each with
       // GitHub's mark; an ADR's own text may link it too.
       const profileLinks = (html.match(/<a (?:class="hero-github" )?href="https:\/\/github\.com\/khelias"[^>]*><svg/g) || []).length;
-      const expectedProfileLinks = repo ? 0 : expectedButtons.length ? 1 : 2;
+      const expectedProfileLinks = repo ? 0 : expectedFooters + (front ? 1 : 0);
       if (profileLinks !== expectedProfileLinks) throw new Error(`dist/${site}/${page} has ${profileLinks} links to the GitHub profile, expected ${expectedProfileLinks}`);
       if (repo && !sources.repos.some(({ name, visibility }) => name === repo && visibility === 'public')) {
         throw new Error(`dist/${site}/${page} links ${repo}, which ESTATE.md does not name as public`);

@@ -1,0 +1,762 @@
+diff --git a/web/src/globe/building.ts b/web/src/globe/building.ts
+index 9e9e432..3a8d226 100644
+--- a/web/src/globe/building.ts
++++ b/web/src/globe/building.ts
+@@ -14,6 +14,7 @@ import { facing, type Door, type PlacedBuilding } from './place.ts';
+ import { seeded } from '@khelias/geo/house/random';
+ import { NO_FACTS, type HouseFacts } from '@khelias/geo/house/register';
+ import { buildDoor, doorWidth } from './door.ts';
++import { MADE_OF_ROOMS, rooms } from './rooms.ts';
+ import { DOORS, FRAMES, PAINTS, styleOf, WALLS, type Chosen } from './styles.ts';
+ 
+ /** Metres that one picture of a finish covers, across and up. */
+@@ -189,7 +190,9 @@ export function buildHouse(
+   const kind = { ...(WINDOWS[style.panes] ?? USUAL), step: windowKind(facts.year).step };
+   const was = b === p.building ? walls : wallsOf(p.building);
+   const storey = storeyOf(eavesOf(was), facts.floors);
+-  const usual = windowsOf(b, walls, storey, standing(doors), kind, changes, was);
++  const own10 = chosen && b.etak === MADE_OF_ROOMS;
++  if (own10) group.add(rooms.group);
++  const usual = own10 ? [] : windowsOf(b, walls, storey, standing(doors), kind, changes, was);
+   const [mine] = doors;
+   const atHome = own === 'home' && row && mine ? (w: OnWall) => homeAt(row, w) === homeAt(row, mine) : null;
+   const told = (w: OnWall) => Array.isArray(own) && own.some((o) => same(o, w, 0.6, 0.6));
+diff --git a/web/src/globe/kit.ts b/web/src/globe/kit.ts
+index 7505959..ce04227 100644
+--- a/web/src/globe/kit.ts
++++ b/web/src/globe/kit.ts
+@@ -1,5 +1,6 @@
+ // The materials, shapes and small tools that the houses and their yards are made with.
+ import * as THREE from 'three';
++import { slate, thaw } from './season.ts';
+ import { paneTexture, type Pane } from './panes.ts';
+ import type { Keep } from '@khelias/geo/house/parts';
+ import { picture } from '@khelias/geo/house/picture';
+@@ -12,6 +13,9 @@ export type Finish = Skin | 'limestone';
+ /** What every house shares for as long as the page is open, and `keep` for what goes with this one. */
+ export type Kit = ReturnType<typeof makeKit> & { keep: Keep };
+ 
++/** What glows by itself, and its colour when the house is lit. */
++export const glowing: { color: THREE.Color; full: THREE.Color; yule: boolean }[] = [];
++
+ export function makeKit(spot: THREE.Texture) {
+   const solid = (color: string, roughness = 0.9) => new THREE.MeshStandardMaterial({ color, roughness, side: THREE.DoubleSide });
+   const light = (color: string, opacity: number) =>
+@@ -24,7 +28,7 @@ export function makeKit(spot: THREE.Texture) {
+     return made;
+   };
+   const panes = new Map<Pane, THREE.Material>();
+-  return {
++  const kit = {
+     pane(kind: Pane): THREE.Material {
+       const made = panes.get(kind) ?? new THREE.MeshBasicMaterial({ map: paneTexture(kind), toneMapped: false });
+       panes.set(kind, made);
+@@ -41,7 +45,7 @@ export function makeKit(spot: THREE.Texture) {
+       finishes.set(kind, texture);
+       return texture;
+     },
+-    snow: solid('#eef4ff', 0.8),
++    snow: thaw(solid('#eef4ff', 0.8), slate, 0.9),
+     edge: solid('#4a4450'),
+     boards: solid('#b08a66'),
+     steep: solid('#6e3f38'),
+@@ -70,6 +74,9 @@ export function makeKit(spot: THREE.Texture) {
+     bead: new THREE.SphereGeometry(1, 6, 4),
+     cone: new THREE.ConeGeometry(1, 1, 6, 1),
+   };
++  glowing.length = 0;
++  for (const m of [kit.lit, kit.bulb, kit.haze]) glowing.push({ color: m.color, full: m.color.clone(), yule: m === kit.bulb });
++  return kit;
+ }
+ 
+ /** A pale drawing of boards, logs, bricks or plaster, to be multiplied by the wall's colour. */
+diff --git a/web/src/globe/place.ts b/web/src/globe/place.ts
+index 178f673..627e175 100644
+--- a/web/src/globe/place.ts
++++ b/web/src/globe/place.ts
+@@ -13,7 +13,7 @@ export const GROUND_R = Math.sqrt(1 - GROUND * GROUND);
+ export const VIEW = 0.42;
+ 
+ /** The smallest glass, in metres of the real place: a small house still fills a good part of it. */
+-const MIN_RADIUS_M = 14;
++const MIN_RADIUS_M = 12.2;
+ 
+ export interface PlacedBuilding {
+   building: TileBuilding;
+diff --git b/web/src/globe/rooms.ts b/web/src/globe/rooms.ts
+new file mode 100644
+index 0000000..5eaf6b2
+--- /dev/null
++++ b/web/src/globe/rooms.ts
+@@ -0,0 +1,91 @@
++// The house of khe.ee: its ten red rooms, four beside the front door, five over them and one under the roof.
++import * as THREE from 'three';
++
++export const MADE_OF_ROOMS = '20262027';
++/** Metres that a room is wide and high. */
++export const ROOM = 2.8;
++export const DEPTH = 6;
++export const EAVES = 6;
++export const RIDGE = 10.3;
++const FRONT = DEPTH / 2;
++/** Where each stands, in the order they were made. */
++export const SPOTS: readonly (readonly [number, number])[] = [
++  [-1, 0], [1, 0], [-2, 0], [2, 0], [-2, 1], [-1, 1], [0, 1], [1, 1], [2, 1], [0, 2],
++].map(([x = 0, y = 0]) => [x * ROOM, 0.16 + ROOM / 2 + y * (ROOM + 0.06)] as const);
++
++const DARK = new THREE.Color('#141b30');
++const group = new THREE.Group();
++const panes: { material: THREE.MeshBasicMaterial; halo: THREE.SpriteMaterial; at: number; to: number }[] = [];
++const full = new THREE.Color();
++
++function frame(): THREE.BufferGeometry {
++  const [a, b] = [ROOM / 2 - 0.05, ROOM / 2 - 0.17];
++  const shape = new THREE.Shape([[-a, -a], [a, -a], [a, a], [-a, a]].map(([x, y]) => new THREE.Vector2(x, y)));
++  shape.holes.push(new THREE.Path([[-b, -b], [-b, b], [b, b], [b, -b]].map(([x, y]) => new THREE.Vector2(x, y))));
++  return new THREE.ExtrudeGeometry(shape, { depth: 0.42, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.05, bevelSegments: 3 });
++}
++
++/** Loads the pictures; the house is drawn once they are here. */
++export async function openRooms(pictures: readonly string[]): Promise<void> {
++  const red = new THREE.MeshStandardMaterial({ color: '#c4101c', roughness: 0.32, envMapIntensity: 0.9 });
++  const [box, square] = [frame(), new THREE.PlaneGeometry(ROOM - 0.3, ROOM - 0.3)];
++  const spot = document.createElement('canvas');
++  Object.assign(spot, { width: 64, height: 64 });
++  const ctx = spot.getContext('2d');
++  if (ctx) {
++    const g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
++    g.addColorStop(0, '#ffffffff'); g.addColorStop(0.4, '#ffffff55'); g.addColorStop(1, '#ffffff00');
++    ctx.fillStyle = g;
++    ctx.fillRect(0, 0, 64, 64);
++  }
++  const round = new THREE.CanvasTexture(spot);
++  const maps = await Promise.all(pictures.map(async (src) => {
++    const image = new Image();
++    image.src = src;
++    await image.decode();
++    const map = new THREE.Texture(image);
++    map.colorSpace = THREE.SRGBColorSpace;
++    map.anisotropy = 8;
++    map.needsUpdate = true;
++    return map;
++  }));
++  maps.forEach((map, i) => {
++    const [x, y] = SPOTS[i] ?? [0, 0];
++    const material = new THREE.MeshBasicMaterial({ map, color: DARK, toneMapped: false });
++    const pane = new THREE.Mesh(square, material);
++    pane.position.set(x, y, FRONT + 0.09);
++    const around = new THREE.Mesh(box, red);
++    around.position.set(x, y, FRONT + 0.05);
++    around.castShadow = around.receiveShadow = true;
++    const halo = new THREE.SpriteMaterial({ map: round, color: '#ffc27a', transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
++    const glow = new THREE.Sprite(halo);
++    glow.position.set(x, y, FRONT + 0.8);
++    glow.scale.setScalar(ROOM * 2.1);
++    group.add(pane, around, glow);
++    panes.push({ material, halo, at: 0, to: 0 });
++  });
++}
++
++export const rooms = {
++  group,
++  /** The first `n` of them are lit. */
++  light(n: number): void {
++    panes.forEach((p, i) => { p.to = i < n ? 1 : 0; });
++  },
++  /** False once nothing changes any more. */
++  step(dt: number): boolean {
++    let moving = false;
++    panes.forEach((p, i) => {
++      if (p.at === p.to) return;
++      moving = true;
++      p.at += Math.sign(p.to - p.at) * Math.min(Math.abs(p.to - p.at), dt / 0.9);
++      // it comes on brighter than it stays
++      const k = 1 - (1 - p.at) ** 3;
++      const flash = p.to === 1 ? Math.sin(Math.PI * Math.min(1, p.at)) * 0.7 : 0;
++      full.setScalar(i === 1 ? 1.35 : 0.88);
++      p.material.color.copy(DARK).lerp(full, k).multiplyScalar(1 + flash);
++      p.halo.opacity = 0.045 * k + flash * 0.5;
++    });
++    return moving;
++  },
++};
+diff --git a/web/src/globe/scene.ts b/web/src/globe/scene.ts
+index 7ac6c79..5b6229f 100644
+--- a/web/src/globe/scene.ts
++++ b/web/src/globe/scene.ts
+@@ -1,4 +1,6 @@
+ import * as THREE from 'three';
++import { setYear, year } from './season.ts';
++import { rooms } from './rooms.ts';
+ import type { TileBuilding } from '@khelias/geo/state/types';
+ import { buildBase, buildSill, FLOOR } from './base.ts';
+ import { buildHouse, buildNeighbour, type House } from './building.ts';
+@@ -8,7 +10,7 @@ import { buildGlass } from './glass.ts';
+ import type { Blueprint } from './handmade/blueprint.ts';
+ import { dress } from './handmade/dress.ts';
+ import { watchHand } from '@khelias/geo/house/hand';
+-import { makeKit, type Kit } from './kit.ts';
++import { makeKit, type Kit, glowing } from './kit.ts';
+ import type { Kept } from './link.ts';
+ import type { Keep } from '@khelias/geo/house/parts';
+ import { picture } from '@khelias/geo/house/picture';
+@@ -76,7 +78,16 @@ export interface Standing {
+   rowLeft: Kept['rowLeft'];
+ }
+ 
++export interface Mood { sky: number; festive: boolean; whirl: boolean }
+ export interface Stage {
++  /** Puts a house in with no storm before it. */
++  place(shown: Shown): Standing;
++  mood(m: Partial<Mood>): void;
++  fill(count: number, seconds: number): void;
++  /** Brings the globe nearer or farther, `rate` a second. */
++  zoom(to: number, rate: number, from?: number): void;
++  /** Where a spot on the house, in its own metres, is on the page. */
++  where(x: number, y: number, z: number): [number, number] | null;
+   /** Snow so thick that nothing is seen through it, with `label` on the plate. It goes on until `clear`; the globe begins in it. */
+   storm(label: string): void;
+   /** Lets the snow come down on the house, whose lights come on, or before there is one on a clearing in the wood, with `label` on the plate. */
+@@ -123,6 +134,10 @@ export interface Stage {
+   roomFor(): number;
+   /** Lights these windows, or all as they were. */
+   light(lit: Kept['lit']): void;
++  /** Lights the first `n` of the ten rooms, and with them the lamps outside. */
++  rooms(n: number): void;
++  /** 0 winter, 1 spring, 2 summer, 3 autumn, 4 winter again, and in how many seconds it comes. */
++  season(to: number, seconds: number): void;
+   /** Draws a line round one of its doors, 0 the front door, until told otherwise; never in a picture. */
+   mark(door: number | null): void;
+   paint(color: string): void;
+@@ -130,22 +145,17 @@ export interface Stage {
+   picture(w: number, h: number, letter?: Letter | null): Promise<Blob | null>;
+ }
+ 
+-/** From this strength on a shake puts the lights out. */
+-const HARD = 0.45;
+ /** Glass radius in metres up to which the house has a path, a fence and a lamp. */
+ const YARD = 27;
+ /** and up to which anybody stands in its yard. */
+ const ROOMY = 30;
+ /** Glass radius in metres of the clearing that waits for a house. */
+ const CLEARING_M = 14;
+-/** Seconds after the flurry: the windows come on, then the northern lights, and those fade. */
+-const LIGHTS_S = 2.6;
+ /** The hand's swing: its length, how often it goes there and back, and how far, in glass radii and radians. */
+ const SWING = { s: 1.25, times: 3, wide: 0.075, high: 0.1, roll: 0.13 };
+ const NEAR = 1.65;
+ /** Seconds from the drift's first crack until the house stands clear. */
+ const CLEARS_S = 3.4;
+-const SKY = { from: 2.2, full: 5.2, fade: 18, end: 24 };
+ /** The second of the fireworks that a picture holds: the shells are open. */
+ const STILL_S = 219.3;
+ 
+@@ -164,7 +174,7 @@ function spotTexture(): THREE.CanvasTexture {
+ /** The parts of a house that its changes say are open. */
+ const openOf = (low: readonly LowPart[], { open }: Changes) => [...new Set((open ?? []).flatMap((o) => partAt(low, o) ?? []))];
+ 
+-function light(scene: THREE.Scene): void {
++function light(scene: THREE.Scene): () => void {
+   // the evening through the window behind, and a warm lamp in the room
+   const moon = new THREE.DirectionalLight('#a9c4ff', 2.3);
+   moon.position.set(-2.6, 2.7, -1.5);
+@@ -176,7 +186,15 @@ function light(scene: THREE.Scene): void {
+   moon.shadow.radius = 5;
+   const warm = new THREE.DirectionalLight('#ffd2a6', 0.7);
+   warm.position.set(2.6, 1.5, 3);
+-  scene.add(moon, moon.target, warm, new THREE.HemisphereLight('#8fabec', '#5a5268', 0.75));
++  const air = new THREE.HemisphereLight('#8fabec', '#5a5268', 0.75);
++  scene.add(moon, moon.target, warm, air);
++  return () => {
++    moon.color.copy(year.sun);
++    moon.intensity = 2.3 + 0.9 * year.warm;
++    warm.intensity = 0.7 + 0.7 * year.warm;
++    air.color.copy(year.air);
++    air.intensity = 0.75 + 0.55 * year.warm;
++  };
+ }
+ 
+ /** The windowsill with the globe on it, for as long as the page is open; null without WebGL. */
+@@ -199,7 +217,8 @@ export function openStage(host: HTMLElement): Stage | null {
+   // the stage stays; only a house and its yard are ever thrown away
+   const scene = new THREE.Scene();
+   const room = buildRoom(scene, renderer, FLOOR);
+-  light(scene);
++  const daylight = light(scene);
++  const going = { at: 0, to: 0, rate: 1 };
+   const globe = new THREE.Group();
+   globe.rotation.order = 'ZXY';
+   scene.add(globe);
+@@ -284,6 +303,7 @@ export function openStage(host: HTMLElement): Stage | null {
+     const door = house?.door ?? null;
+     const { yard: around, trees } = grow(placed, radius, main.etak, door, now.trees);
+     const lit = (lamp: THREE.PointLight, power: number, x = 0, y = 0, z = 0) => {
++      lamp.userData.power = power;
+       lamp.intensity = power;
+       lamp.position.set(x / radius, y / radius - GROUND, z / radius);
+     };
+@@ -416,13 +436,15 @@ export function openStage(host: HTMLElement): Stage | null {
+   let far = 5;
+   const finger = new THREE.Raycaster();
+   const size = { w: 0, h: 0 };
++  const mood: Mood = { sky: 0, festive: false, whirl: false };
++  let skyNow = 0;
+   const wake = () => {
+     if (raf === 0) raf = requestAnimationFrame(frame);
+   };
+   // the globe is turned, not the viewer, so the light plays over the house
+   const hand = watchHand(canvas, -VIEW, !reduced, wake);
+   const turn = watchTurn(-VIEW, reduced);
+-  const yaw = () => hand.yaw + turn.globe();
++  const yaw = () => hand.yaw + turn.globe() + 0.17 + (reduced ? 0 : 0.24 * Math.sin(time * 0.34 - 0.5));
+   /** The room fills the page, the globe the part of it that the words leave free: its middle and its smaller side. */
+   const free = { x: 0, y: 0, side: 390 };
+   const seen = { ...free };
+@@ -452,8 +474,10 @@ export function openStage(host: HTMLElement): Stage | null {
+   /** seconds into the swing, and the swings that have stirred the snow already */
+   let swinging = SWING.s;
+   let stirred = 0;
+-  const zoom = { at: 1, to: 1 };
++  const zoom = { at: 1, to: 1, rate: 7 };
+   /** how brightly the windows shine */
++  /** whether any room is lit, which the lamps outside follow */
++  let lived = false;
+   let glow = 0;
+   /** the flurry: how thick it is and where it is going */
+   const cloud = { thick: 1, wanted: 1 };
+@@ -461,7 +485,6 @@ export function openStage(host: HTMLElement): Stage | null {
+   let named = '';
+   let penned = true;
+   /** seconds since the flurry thinned */
+-  let evening = 0;
+   /** fireworks over the house in place of the northern lights */
+   let festive = false;
+   /** the light in the storm, and where it is going */
+@@ -515,7 +538,7 @@ export function openStage(host: HTMLElement): Stage | null {
+     const spun = turn.step(dt);
+     table.rotation.y = turn.ground();
+     const turning = hand.step(dt) || spun;
+-    if (!(Math.abs(yaw() + turn.ground() - cast.yaw) + Math.abs(roll - cast.roll) < 0.003)) {
++    if (!(Math.abs(yaw() + turn.ground() - cast.yaw) + Math.abs(roll - cast.roll) < 0.01)) {
+       renderer.shadowMap.needsUpdate = true;
+       Object.assign(cast, { yaw: yaw() + turn.ground(), roll });
+     }
+@@ -528,7 +551,7 @@ export function openStage(host: HTMLElement): Stage | null {
+     const [closer, shift] = [zoom.to - zoom.at, Math.hypot(free.x - seen.x, free.y - seen.y, free.side - seen.side)];
+     const settling = closer !== 0 || shift > 0;
+     if (settling) {
+-      const step = reduced || (Math.abs(closer) < 0.002 && shift < 0.3) ? 1 : 1 - Math.exp(-dt * 7);
++      const step = reduced || (Math.abs(closer) < 0.002 && shift < 0.3) ? 1 : 1 - Math.exp(-dt * zoom.rate);
+       zoom.at += closer * step;
+       for (const k of ['x', 'y', 'side'] as const) seen[k] += (free[k] - seen[k]) * step;
+       camera.zoom = zoom.at;
+@@ -539,7 +562,7 @@ export function openStage(host: HTMLElement): Stage | null {
+ 
+     const change = cloud.wanted - cloud.thick;
+     cloud.thick += Math.sign(change) * Math.min(Math.abs(change), dt * (change > 0 ? 2.2 : 1 / CLEARS_S));
+-    if (cloud.wanted === 1) snow.storm();
++    if (cloud.wanted === 1 || mood.whirl) snow.storm();
+     if (change < 0 && sharp === 0) sharp = ratio;
+     else if (change === 0 && cloud.thick === 0 && sharp > 0) {
+       if (ratio < sharp) renderer.setPixelRatio(ratio = sharp);
+@@ -552,15 +575,25 @@ export function openStage(host: HTMLElement): Stage | null {
+       waiting = [];
+     }
+     // first its windows through the snow, then the house, then who it is
+-    if (cloud.wanted === 0 && cloud.thick < 0.62) evening += dt;
+     if (cloud.wanted === 0 && cloud.thick < 0.42) warm.wanted = 0;
+     if (cloud.wanted === 0 && cloud.thick < 0.35) write(named, penned);
+-    const shine = Math.min(1, evening / LIGHTS_S);
+-    // out in a moment, not at a stroke
+-    glow = Math.max(shine, glow - dt * 3.5);
++    if (going.at !== going.to) {
++      const left = going.to - going.at;
++      going.at += Math.sign(left) * Math.min(Math.abs(left), going.rate * dt);
++      setYear(going.at);
++      snow.tint(year.flake, 0.06 + 0.035 * Math.min(1, year.warm * 1.4));
++      daylight();
++      kit.ice.opacity = 0.85 * year.snow.value;
++    }
++    const shine = lived && cloud.thick <= 0.62 ? 1 : 0;
++    glow += Math.sign(shine - glow) * Math.min(Math.abs(shine - glow), dt * 0.7);
+     house?.light(glow);
+-    const [rise, fall] = [(evening - SKY.from) / (SKY.full - SKY.from), (SKY.end - evening) / (SKY.end - SKY.fade)];
+-    glass.sky(Math.min(1, Math.max(0, Math.min(rise, fall))), !reduced ? time : festive ? STILL_S : 0, festive);
++    const dawning = rooms.step(dt);
++    // with nobody at home the lamps outside are low too
++    for (const lamp of [lampLight, doorLight]) lamp.intensity = Number(lamp.userData.power ?? 0) * (0.02 + 0.98 * glow);
++    for (const g of glowing) g.color.copy(g.full).multiplyScalar((0.06 + 0.94 * glow) * (g.yule ? 1 - 0.8 * year.warm : 1));
++    skyNow += Math.sign(mood.sky - skyNow) * Math.min(Math.abs(mood.sky - skyNow), dt * 0.6);
++    glass.sky(skyNow, !reduced ? time : mood.festive ? STILL_S : 0, mood.festive);
+     const falling = snow.step(dt);
+     drift?.(dt);
+     // under the full snow it is drawn only with its shadows, which also makes it ready
+@@ -569,7 +602,7 @@ export function openStage(host: HTMLElement): Stage | null {
+     for (const t of old) t.dispose();
+     old = [];
+     if (!canvas.classList.contains('drawn')) canvas.classList.add('drawn');
+-    if (falling || turning || moved || settling || cloud.wanted === 1 || change !== 0 || glow > shine || evening < SKY.end) wake();
++    if (falling || turning || moved || settling || !reduced || cloud.wanted === 1 || change !== 0 || glow !== shine || going.at !== going.to || dawning || skyNow !== mood.sky) wake();
+     else last = 0;
+   };
+ 
+@@ -610,6 +643,37 @@ export function openStage(host: HTMLElement): Stage | null {
+   };
+ 
+   return {
++    place(shown) {
++      const stands = build(shown);
++      named = shown.label;
++      penned = false;
++      cloud.thick = cloud.wanted = 0;
++      write(named, false);
++      renderer.shadowMap.needsUpdate = true;
++      wake();
++      return stands;
++    },
++    mood(m) {
++      if (m.festive !== undefined && m.festive !== mood.festive) skyNow = 0;
++      Object.assign(mood, m);
++      wake();
++    },
++    fill(count, seconds) {
++      snow.fill(count, seconds);
++      wake();
++    },
++    zoom(to, rate, from) {
++      zoom.to = to;
++      zoom.rate = rate;
++      if (from !== undefined) zoom.at = from;
++      wake();
++    },
++    where(x, y, z) {
++      if (!house) return null;
++      const p = house.group.localToWorld(new THREE.Vector3(x, y, z)).project(camera);
++      const box = canvas.getBoundingClientRect();
++      return [box.left + ((p.x + 1) / 2) * box.width, box.top + ((1 - p.y) / 2) * box.height];
++    },
+     storm(label) {
+       write(label, false);
+       cloud.wanted = 1;
+@@ -627,7 +691,6 @@ export function openStage(host: HTMLElement): Stage | null {
+       cloud.wanted = 0;
+       // without the burst its chimney would be seen to climb out of the drift
+       warm.wanted = house && !reduced ? 1 : 0;
+-      evening = 0;
+       wake();
+     },
+     ready() {
+@@ -640,7 +703,7 @@ export function openStage(host: HTMLElement): Stage | null {
+       const stands = build(shown);
+       named = shown.label;
+       festive = shown.gift && newYear(new Date()) !== null;
+-      evening = glow = 0;
++      glow = 0;
+       renderer.shadowMap.needsUpdate = true;
+       wake();
+       return stands;
+@@ -656,14 +719,12 @@ export function openStage(host: HTMLElement): Stage | null {
+     shake(strength, x, y) {
+       const s = Math.min(1, Math.max(0, strength));
+       snow.shake(s, x, y, yaw());
+-      if (!reduced && s > HARD) evening = 0;
+       wake();
+     },
+     swing() {
+       if (reduced) snow.shake(1, 0, 1, yaw());
+       else {
+         swinging = stirred = 0;
+-        evening = 0;
+       }
+       wake();
+     },
+@@ -745,6 +806,16 @@ export function openStage(host: HTMLElement): Stage | null {
+       return { changes: pinned(house?.fittings ?? { doors: [] }, now.changes, now.front), front: now.front, homes: now.homes || undefined, rowLeft: now.homes ? now.rowLeft : undefined };
+     },
+     roomFor: () => (now ? roomFor(now.main, wallsOf(now.opened.building), ((now.turn / 90) % 4) as Side, now.rowLeft) : 0),
++    rooms(n) {
++      rooms.light(n);
++      lived = n > 0;
++      wake();
++    },
++    season(to, seconds) {
++      going.to = to;
++      going.rate = Math.abs(to - going.at) / Math.max(0.05, seconds);
++      wake();
++    },
+     light(lit) {
+       if (!now) return;
+       now.lit = lit;
+diff --git b/web/src/globe/season.ts b/web/src/globe/season.ts
+new file mode 100644
+index 0000000..ce947f1
+--- /dev/null
++++ b/web/src/globe/season.ts
+@@ -0,0 +1,90 @@
++// The year going round in the globe: 0 winter, 1 spring, 2 summer, 3 autumn, 4 winter again.
++import * as THREE from 'three';
++
++type At = readonly [number, string][];
++const GRASS: At = [[0, '#7d8a4a'], [1, '#86b84a'], [2, '#4f9438'], [3, '#8f8a3c'], [4, '#7d774a']];
++const LEAF: At = [[0, '#a8d06a'], [1, '#a5d65a'], [2, '#3f9a3c'], [3, '#f0801c'], [4, '#c4501a']];
++const FLAKE: At = [[0, '#ffffff'], [0.45, '#ffffff'], [1, '#ffc4dc'], [2, '#fff0b8'], [2.6, '#ff9a34'], [3.2, '#ff8a2a'], [3.6, '#ffffff'], [4, '#ffffff']];
++const SUN: At = [[0, '#a9c4ff'], [1, '#ffe9c8'], [2, '#ffdfae'], [3, '#ffc48a'], [4, '#a9c4ff']];
++const AIR: At = [[0, '#8fabec'], [1, '#b9d2ff'], [2, '#bcd8ff'], [3, '#c9b8d8'], [4, '#8fabec']];
++
++const along = (keys: At, x: number, to: THREE.Color): THREE.Color => {
++  const i = Math.max(0, keys.findIndex(([at], k) => x <= at || k === keys.length - 1));
++  const [b, a] = [keys[i], keys[Math.max(0, i - 1)]];
++  if (!a || !b) return to;
++  const k = b[0] === a[0] ? 1 : Math.min(1, Math.max(0, (x - a[0]) / (b[0] - a[0])));
++  return to.set(a[1]).lerp(new THREE.Color(b[1]), k);
++};
++const smooth = (x: number) => { const k = Math.min(1, Math.max(0, x)); return k * k * (3 - 2 * k); };
++
++const snow = { value: 1 };
++const leaves = { value: 0 };
++const grass = { value: new THREE.Color() };
++const leaf = { value: new THREE.Color() };
++/** What a roof and a sill are under their snow. */
++export const slate = { value: new THREE.Color('#565c6b') };
++export { grass };
++export const year = { snow, leaves, flake: new THREE.Color(), sun: new THREE.Color(), air: new THREE.Color(), warm: 0 };
++
++export function setYear(x: number): void {
++  snow.value = x < 2 ? 1 - smooth(x / 0.9) : smooth((x - 3.05) / 0.95);
++  leaves.value = x < 2 ? smooth((x - 0.35) / 0.65) : 1 - smooth((x - 3.05) / 0.5);
++  along(GRASS, x, grass.value);
++  along(LEAF, x, leaf.value);
++  along(FLAKE, x, year.flake);
++  along(SUN, x, year.sun);
++  along(AIR, x, year.air);
++  year.warm = 1 - snow.value;
++}
++setYear(0);
++
++const NOISE = `float h3(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
++float n3(vec3 x){ vec3 i = floor(x); vec3 f = fract(x); f = f * f * (3.0 - 2.0 * f);
++  return mix(mix(mix(h3(i), h3(i + vec3(1,0,0)), f.x), mix(h3(i + vec3(0,1,0)), h3(i + vec3(1,1,0)), f.x), f.y),
++    mix(mix(h3(i + vec3(0,0,1)), h3(i + vec3(1,0,1)), f.x), mix(h3(i + vec3(0,1,1)), h3(i + vec3(1,1,1)), f.x), f.y), f.z); }`;
++const WHERE = `#include <begin_vertex>
++vAt = position;
++#ifdef USE_INSTANCING
++vAt = (instanceMatrix * vec4(position, 1.0)).xyz;
++#endif`;
++
++/** The snow on `material` goes in patches, and what is under it is `bare`. */
++export function thaw<M extends THREE.Material>(material: M, bare: { value: THREE.Color }, scale: number): M {
++  material.onBeforeCompile = (s) => {
++    Object.assign(s.uniforms, { uSnow: snow, uBare: bare, uScale: { value: scale } });
++    s.vertexShader = `varying vec3 vAt;\n${s.vertexShader.replace('#include <begin_vertex>', WHERE)}`;
++    s.fragmentShader = `uniform float uSnow; uniform vec3 uBare; uniform float uScale; varying vec3 vAt;\n${NOISE}\n${s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
++    float patchy = n3(vAt * uScale) * 0.6 + n3(vAt * uScale * 2.9 + 7.0) * 0.4;
++    float lies = smoothstep(patchy - 0.07, patchy + 0.07, uSnow * 1.3 - 0.15);
++    diffuseColor.rgb *= mix(uBare * (0.82 + 0.36 * n3(vAt * uScale * 11.0)), vec3(1.0), lies);`)}`;
++  };
++  material.customProgramCacheKey = () => 'thaw';
++  return material;
++}
++
++/** A spruce keeps its needles; the white on them goes. */
++export function thawNeedles(material: THREE.Material): THREE.Material {
++  material.onBeforeCompile = (s) => {
++    s.uniforms.uSnow = snow;
++    s.fragmentShader = `uniform float uSnow;\n${s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
++    float white = clamp((vColor.r - 0.035) / 0.825, 0.0, 1.0);
++    diffuseColor.rgb = mix(vec3(0.045, 0.17, 0.085) * (0.8 + 0.9 * white), diffuseColor.rgb, uSnow);`)}`;
++  };
++  material.customProgramCacheKey = () => 'thaw-needles';
++  return material;
++}
++
++/** Leaves that come out of their twigs, turn and fall. */
++export function leafMaterial(): THREE.Material {
++  const material = new THREE.MeshStandardMaterial({ roughness: 0.85, flatShading: true, envMapIntensity: 0.5 });
++  material.onBeforeCompile = (s) => {
++    Object.assign(s.uniforms, { uLeaves: leaves, uLeaf: leaf });
++    s.vertexShader = `attribute vec4 twig; uniform float uLeaves; varying float vTint;\n${s.vertexShader.replace('#include <begin_vertex>', `
++    vec3 transformed = twig.xyz + (position - twig.xyz) * smoothstep(twig.w * 0.55, twig.w * 0.55 + 0.45, uLeaves);
++    vTint = twig.w;`)}`;
++    s.fragmentShader = `uniform vec3 uLeaf; varying float vTint;\n${s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
++    diffuseColor.rgb = uLeaf * (0.72 + 0.6 * vTint) + vec3(0.06, 0.05, 0.0) * vTint;`)}`;
++  };
++  material.customProgramCacheKey = () => 'leaves';
++  return material;
++}
+diff --git a/web/src/globe/snow.ts b/web/src/globe/snow.ts
+index fc89b25..0fe50d8 100644
+--- a/web/src/globe/snow.ts
++++ b/web/src/globe/snow.ts
+@@ -3,16 +3,20 @@ import type { Keep } from '@khelias/geo/house/parts';
+ import { GROUND } from './place.ts';
+ import { seeded } from '@khelias/geo/house/random';
+ 
+-const FLAKES = 8000;
++const FLAKES = 7250;
+ const INSIDE = 0.955;
+ /** Seconds in which the water's eddies and its turning fall to a third. */
+ const CALM_S = 3.2;
+ 
+ export interface Snow {
++  /** How many flakes there are by now: more come down from the top, a smaller number is there at once. */
++  fill(count: number, seconds: number): void;
+   /** Moves the flakes; false once all of them lie still. */
+   step(dt: number): boolean;
+   /** `x` is the hand's way as the viewer sees it, `yaw` how far the globe is turned */
+   shake(strength: number, x: number, y: number, yaw: number): void;
++  /** Petals in spring and leaves in autumn. */
++  tint(color: THREE.Color, size: number): void;
+   /** Keeps the water turning and the snow up in it, for as long as this is called. */
+   storm(): void;
+   /** Throws up a drift as high as a house, all of it flakes that were not seen in it. */
+@@ -54,6 +58,18 @@ export function startSnow(parent: THREE.Object3D, sprite: THREE.Texture, gentle:
+   points.renderOrder = 4;
+   parent.add(points);
+ 
++  let alive = 0;
++  let wanted = 0;
++  let rate = 0;
++  geometry.setDrawRange(0, 0);
++  const drop = (i: number) => {
++    const k = i * 3;
++    const a = random() * Math.PI * 2;
++    const y = 0.5 + 0.42 * random();
++    const r = Math.sqrt(random()) * 0.97 * Math.sqrt(INSIDE * INSIDE - y * y);
++    at.set([r * Math.cos(a), y, r * Math.sin(a)], k);
++    speed.set([0, 0, 0], k);
++  };
+   let time = 0;
+   /** how wild the eddies are */
+   let stir = 0;
+@@ -61,6 +77,16 @@ export function startSnow(parent: THREE.Object3D, sprite: THREE.Texture, gentle:
+   let whirl = 0;
+ 
+   return {
++    tint(color, size) {
++      material.color.copy(color);
++      material.size = size;
++    },
++    fill(count, seconds) {
++      wanted = Math.min(FLAKES, count);
++      if (wanted < alive || seconds === 0) alive = wanted;
++      rate = (wanted - alive) / Math.max(0.1, seconds);
++      geometry.setDrawRange(0, Math.floor(alive));
++    },
+     storm() {
+       stir = Math.max(stir, gentle ? 0.3 : 0.95);
+       const least = gentle ? 0.2 : 0.75;
+@@ -88,8 +114,14 @@ export function startSnow(parent: THREE.Object3D, sprite: THREE.Texture, gentle:
+       whirl *= calm;
+       const follow = 1 - Math.exp(-dt * 3.2);
+       const eddy = stir * 0.34;
+-      let moving = false;
+-      for (let i = 0; i < FLAKES; i++) {
++      let moving = alive < wanted;
++      if (moving) {
++        const was = Math.floor(alive);
++        alive = Math.min(wanted, alive + rate * dt);
++        for (let i = was; i < Math.floor(alive); i++) drop(i);
++        geometry.setDrawRange(0, Math.floor(alive));
++      }
++      for (let i = 0; i < Math.floor(alive); i++) {
+         const k = i * 3;
+         // plain numbers: this runs eight thousand times a frame
+         let x = at[k] ?? 0;
+diff --git a/web/src/globe/yard.ts b/web/src/globe/yard.ts
+index 39c296c..be414e0 100644
+--- a/web/src/globe/yard.ts
++++ b/web/src/globe/yard.ts
+@@ -1,5 +1,6 @@
+ // The invented ground around the houses: the snow with its shade and light, spruces, a fence, a lamp.
+ import * as THREE from 'three';
++import { grass, leafMaterial, thaw, thawNeedles } from './season.ts';
+ import type { Kit } from './kit.ts';
+ import { many, type Keep, type Part, type Triple } from '@khelias/geo/house/parts';
+ import { picture } from '@khelias/geo/house/picture';
+@@ -59,12 +60,15 @@ function grain(): THREE.Texture {
+ }
+ 
+ /** The same in every yard, so made once: the snow's grain and three kinds of spruce. */
+-let made: { grain: THREE.Texture; spruces: THREE.BufferGeometry[]; needles: THREE.Material; bark: THREE.Material; trunk: THREE.BufferGeometry } | null = null;
++let made: { grain: THREE.Texture; spruces: THREE.BufferGeometry[]; needles: THREE.Material; bark: THREE.Material; trunk: THREE.BufferGeometry; crown: THREE.BufferGeometry; twigs: THREE.BufferGeometry; leaves: THREE.Material; birch: THREE.Material } | null = null;
+ const same = () =>
+   (made ??= {
+     grain: grain(),
+     spruces: [0, 1, 2].map(spruce),
+-    needles: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, side: THREE.DoubleSide, envMapIntensity: 0.5 }),
++    needles: thawNeedles(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, side: THREE.DoubleSide, envMapIntensity: 0.5 })),
++    ...leafy(),
++    leaves: leafMaterial(),
++    birch: new THREE.MeshStandardMaterial({ color: '#8d8078', roughness: 1 }),
+     bark: new THREE.MeshStandardMaterial({ color: '#3a2a22', roughness: 1 }),
+     trunk: new THREE.CylinderGeometry(0.5, 0.7, 1, 7),
+   });
+@@ -105,7 +109,7 @@ export function buildGround(placed: readonly PlacedBuilding[], trees: readonly T
+     g.computeVertexNormals();
+   }
+   const map = keep(shade(placed, trees, radius));
+-  const mesh = new THREE.Mesh(g, keep(new THREE.MeshStandardMaterial({ color: '#f1f5ff', map, bumpMap: same().grain, bumpScale: 0.6, roughness: 0.72, envMapIntensity: 0.55 })));
++  const mesh = new THREE.Mesh(g, keep(thaw(new THREE.MeshStandardMaterial({ color: '#f1f5ff', map, bumpMap: same().grain, bumpScale: 0.6, roughness: 0.72, envMapIntensity: 0.55 }), grass, 9)));
+   mesh.scale.setScalar(radius);
+   mesh.rotation.x = -Math.PI / 2;
+   mesh.receiveShadow = true;
+@@ -154,8 +158,57 @@ function spruce(seed: number): THREE.BufferGeometry {
+   return g;
+ }
+ 
+-export function plantTrees(parent: THREE.Object3D, trees: readonly TreeSpot[], keep: Keep): void {
+-  const { spruces, needles, bark, trunk } = same();
++/** A tree one unit high that has leaves for half of the year: its trunk with twigs, and its crown. */
++function leafy(): { crown: THREE.BufferGeometry; twigs: THREE.BufferGeometry } {
++  const random = seeded('leafy');
++  const [position, twig, wood]: [number[], number[], number[]] = [[], [], []];
++  const leaf = new THREE.OctahedronGeometry(1, 0).attributes.position;
++  const spin = new THREE.Euler();
++  const v = new THREE.Vector3();
++  for (let i = 0; leaf && i < 760; i++) {
++    const [a, u, out] = [random() * Math.PI * 2, random() * 2 - 1, 0.45 + 0.55 * random() ** 0.5];
++    const flat = Math.sqrt(1 - u * u);
++    const at = [Math.cos(a) * flat * 0.25 * out, 0.64 + u * 0.32 * out, Math.sin(a) * flat * 0.25 * out] as const;
++    const [size, tint] = [0.017 + 0.022 * random(), random()];
++    spin.set(random() * 3, random() * 3, random() * 3);
++    for (let k = 0; k < leaf.count; k++) {
++      v.fromBufferAttribute(leaf, k).multiplyScalar(size).applyEuler(spin);
++      position.push(at[0] + v.x, at[1] + v.y, at[2] + v.z);
++      twig.push(...at, tint);
++    }
++  }
++  const crown = new THREE.BufferGeometry();
++  crown.setAttribute('position', new THREE.Float32BufferAttribute(position, 3));
++  crown.setAttribute('twig', new THREE.Float32BufferAttribute(twig, 4));
++  crown.computeVertexNormals();
++  const limb = (from: THREE.Vector3, to: THREE.Vector3, r0: number, r1: number) => {
++    const g = new THREE.CylinderGeometry(r1, r0, from.distanceTo(to), 5).toNonIndexed();
++    g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), to.clone().sub(from).normalize()));
++    g.translate((from.x + to.x) / 2, (from.y + to.y) / 2, (from.z + to.z) / 2);
++    wood.push(...(g.attributes.position?.array ?? []));
++  };
++  limb(new THREE.Vector3(), new THREE.Vector3(0.01, 0.9, 0), 0.02, 0.004);
++  for (let i = 0; i < 16; i++) {
++    const [y, a] = [0.3 + 0.036 * i, i * 2.4];
++    const long = 0.24 * (1 - (y - 0.3) * 1.1);
++    const [from, to] = [new THREE.Vector3(0, y, 0), new THREE.Vector3(Math.cos(a) * long, y + long * 0.8, Math.sin(a) * long)];
++    limb(from, to, 0.008, 0.002);
++    for (const s of [0.45, 0.7]) limb(from.clone().lerp(to, s), from.clone().lerp(to, s).add(new THREE.Vector3(Math.cos(a + (s < 0.5 ? 1 : -1)) * long * 0.4, long * 0.42, Math.sin(a + (s < 0.5 ? 1 : -1)) * long * 0.4)), 0.004, 0.0015);
++  }
++  const twigs = new THREE.BufferGeometry();
++  twigs.setAttribute('position', new THREE.Float32BufferAttribute(wood, 3));
++  twigs.computeVertexNormals();
++  return { crown, twigs };
++}
++
++export function plantTrees(parent: THREE.Object3D, all: readonly TreeSpot[], keep: Keep): void {
++  const { spruces, needles, bark, trunk, crown, twigs, leaves, birch } = same();
++  // every third one is a leafy tree
++  const broad = all.filter((_, i) => i % 3 === 1);
++  const trees = all.filter((_, i) => i % 3 !== 1);
++  const stands = broad.map((t, i) => ({ at: [t.x, 0, t.z] as Triple, size: [t.height * 1.15, t.height * 1.02, t.height * 1.15] as Triple, turn: i * 1.9 }));
++  many(parent, keep, twigs, birch, stands, true);
++  many(parent, keep, crown, leaves, stands);
+   spruces.forEach((shape, kind) => {
+     const mine = trees.filter((_, i) => i % spruces.length === kind);
+     many(parent, keep, shape, needles, mine.map((t, i) => {

@@ -1,5 +1,6 @@
 {
   "include": ["src/**"],
+  "exclude": ["src/landing/2026/globe.js"],
   "content": [],
   "baseline": "khe-design-lint-baseline.json"
 }

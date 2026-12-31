@@ -31,6 +31,8 @@ Some of the content has a licence of its own, which holds instead:
   repository's MIT licence.
 - The text of the decisions and the estate index, which the build reads from
   khe-architecture and khe-homelab, is under those repositories' licences.
+- The typeface on the globe's plate, src/landing/2026/libre-caslon-text.woff2, is
+  Libre Caslon Text under the SIL Open Font License, src/landing/2026/OFL.txt.
 - The portrait (src/landing/portrait.*) belongs to whoever holds the rights to
   the photo. It is not under MIT either.
 - The logos in src/landing/architecture/services/logos/ belong to the programs'
