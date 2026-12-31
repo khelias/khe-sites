@@ -2898,9 +2898,10 @@ body.ha-frame main {
   background: var(--paper);
 }
 
-/* The demo's menu lies at the window's bottom, where the consent pill would cover it. */
+/* The demo's menu lies at the window's bottom, a first visit's button over it: the consent
+   pill goes above both. */
 body.ha-frame .khe-analytics-consent {
-  bottom: 8.5rem;
+  bottom: 13rem;
 }
 
 @media (max-width: 1100px) {
@@ -2909,7 +2910,7 @@ body.ha-frame .khe-analytics-consent {
   }
 
   body.ha-frame .khe-analytics-consent {
-    bottom: 7.5rem;
+    bottom: 12rem;
   }
 }
 
