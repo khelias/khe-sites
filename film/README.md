@@ -146,3 +146,8 @@ things are `.shelf` in `site.css`.
 
 It takes khe-kuul's installed dependencies. The rooms' pictures in `rooms/` are cut from `end-wide.webp` and the boxes
 `box-server.webp` and `box-agents.webp` in `src/landing/opening/`, and so are those beside the page.
+
+`waits.webp` stands on the page until the globe is drawn. It is the frame that the opening move begins with, so make it
+again when the globe or that move changes, with the built site served:
+
+    node film/2026/still.mjs ../khe-kuul http://127.0.0.1:8000

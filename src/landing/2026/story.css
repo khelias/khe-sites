@@ -30,9 +30,12 @@ ul { list-style: none; }
 .visually-hidden { position: fixed; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 .globe { position: fixed; left: 0; right: 0; top: var(--top); height: calc(100svh - var(--top) - var(--words)); }
-.globe canvas { position: fixed; inset: 0; width: 100vw; height: 100dvh; cursor: grab; touch-action: none; opacity: 0; transition: opacity 0.9s; }
+.globe canvas { position: fixed; inset: 0; width: 100vw; height: 100dvh; cursor: grab; touch-action: none; opacity: 0; transition: opacity 0.35s; }
 .globe canvas.drawn { opacity: 1; }
 .globe canvas:active { cursor: grabbing; }
+/* the globe's first frame, until it is drawn: the engine puts the glass in the middle of this box, as large as its smaller side */
+.waits { container-type: size; pointer-events: none; }
+.waits img { position: absolute; left: 50%; top: 50%; width: calc(2.2 * max(30svh, 100cqmin)); max-width: none; height: auto; translate: -50% -50%; }
 .shade { position: fixed; inset: auto 0 0; height: calc(var(--words) + 60px); background: linear-gradient(transparent, #150f1acc 34%, #150f1a); pointer-events: none; } /* design-lint-allow gradient: words over the globe */
 
 body > .site-header { position: fixed; inset: 0 0 auto; z-index: 2; background: none; }
@@ -106,5 +109,7 @@ nav :focus-visible, .things a:focus-visible, .all a:focus-visible { outline: 3px
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* the globe does not come from near then, as its picture is */
+  .waits { display: none; }
   * { transition: none !important; animation: none !important; }
 }
