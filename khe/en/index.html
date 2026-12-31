@@ -103,7 +103,7 @@
           </a>
         </li>
         <li class="box" style="--wide-left: 73.71; --wide-top: 16.14; --wide-width: 16.81; --tall-left: 53.36; --tall-top: 38.19; --tall-width: 38.1">
-          <a data-room="home" href="https://kuul.khe.ee/" hreflang="et">
+          <a data-room="home" href="https://kuul.khe.ee/?lang=en" data-link="globe">
             <span class="box__picture"></span>
             <span class="box__name"><span class="site-header__logo" data-khe-logo="globe" aria-hidden="true"></span><span data-i18n="globeTitle">Snow globe</span></span>
             <span class="box__kind" data-i18n="globeKicker">See your home in a globe</span>
@@ -320,6 +320,7 @@
     links: {
       study: (locale) => `${gamesOrigin}/study/?lang=${locale}`,
       adventure: (locale) => `${gamesOrigin}/adventure/?lang=${locale}`,
+      globe: (locale) => (locale === 'en' ? 'https://kuul.khe.ee/en/' : 'https://kuul.khe.ee/'),
     },
   });
 </script>
