@@ -728,8 +728,12 @@ await runReportingSourceErrors(async () => {
         throw new Error(`dist/${site}/${page} has rooms buttons for ${JSON.stringify(roomButtons)}, expected ${JSON.stringify(expectedButtons)}`);
       }
       // The phone's "Back" closes the menu (estate ADR-014 point 10), by the script that every page with it runs.
-      if (expectedButtons.length && !/\/assets\/site-locale\.js|\/architecture\/architecture\.js/.test(html)) {
-        throw new Error(`dist/${site}/${page} has the rooms menu and no site-locale.js, which makes "Back" close it`);
+      if (expectedButtons.length) {
+        const closes = /import\('\/assets\/back\.js[^']*'\)\.then\(\(\{ wireRoomsMenu \}\) => wireRoomsMenu\(\)\)/
+          .test(await readFile(join(siteDist, 'assets/site-locale.js'), 'utf8'));
+        if (!closes || !existsSync(join(siteDist, 'assets/back.js')) || !/\/assets\/site-locale\.js|\/architecture\/architecture\.js/.test(html)) {
+          throw new Error(`dist/${site}/${page} has the rooms menu, but nothing that makes "Back" close it`);
+        }
       }
       // No page here is a product page (estate ADR-035 point 11) since the stories moved to khe-stories
       // (estate ADR-031), so none has the view script or the footer's KHE.ee link.
