@@ -1,5 +1,6 @@
 // The year's story: one sentence a beat, told by the globe of globe.js (built by film/2026/).
-import { createLocaleController } from '/assets/site-locale.js?v=86a084c8ff';
+import { createLocaleController } from '/assets/site-locale.js?v=7a0919c050';
+import { createBeats } from '/2026/beats.js?v=1d5f113c1f';
 
 /* global Globe */
 const find = (name) => document.querySelector(`[data-${name}]`);
@@ -94,7 +95,8 @@ const showPictures = () => document.querySelectorAll('[data-src]').forEach((imag
 let globe = null;
 let yard = BARE;
 let plates = COPY.et.plates;
-let now = 0;
+const { told, go } = createBeats(LAST, tell);
+let now = told();
 let waiting = [];
 
 const later = (at, act) => waiting.push(setTimeout(act, at * 1000));
@@ -148,8 +150,7 @@ function layThings() {
   });
 }
 
-function go(index) {
-  const next = Math.min(LAST, Math.max(0, index));
+function tell(next) {
   if (next === now) return;
   showPictures();
   const forward = next > now;
@@ -216,7 +217,8 @@ const readPlates = () => {
 };
 new MutationObserver(readPlates).observe(document.documentElement, { attributeFilter: ['lang'] });
 
-begin(0, true);
+if (now > 0) showPictures();
+begin(now, true);
 controls();
 readPlates();
 
