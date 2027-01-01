@@ -52,6 +52,7 @@ await runReportingSourceErrors(async () => {
     await copyFile(packageFile('rooms'), join(outputDir, 'assets', 'rooms.js'));
     if (app === 'landing') await copyFile(packageFile('mark.svg'), join(outputDir, 'logo.svg'));
     await copyFile(join(root, 'src', 'shared', 'analytics-consent.js'), join(outputDir, 'assets', 'analytics-consent.js'));
+    await copyFile(join(root, 'src', 'shared', 'count-choice.js'), join(outputDir, 'assets', 'count-choice.js'));
     await writeFile(join(outputDir, 'assets', 'site-header.css'), siteHeaderCss);
     await copyFile(join(root, 'src', 'shared', 'site.css'), join(outputDir, 'assets', 'site.css'));
     await mkdir(join(outputDir, '.well-known'));
