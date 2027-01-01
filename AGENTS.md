@@ -185,8 +185,8 @@ reaches khe.ee at the next deploy here.
   `site-locale.js`). `scripts/language-pages.mjs` lists them in
   `LANGUAGE_PAGES` and, after the architecture build, writes both languages
   from one source: `<html lang>`, the empty `data-i18n` elements and the
-  `aria-label`s from the page's copy, the `data-link` hrefs, the consent
-  banner's privacy URL, a `data-i18n-placeholder`'s placeholder, the inline
+  `aria-label`s from the page's copy, the `data-link` hrefs, a
+  `data-i18n-placeholder`'s placeholder, the inline
   `COPY` cut to the page's language, and at
   the `<!-- page-meta -->` marker the title, description, self canonical,
   absolute hreflang (`x-default` Estonian), the redirect script, the Open
@@ -241,14 +241,13 @@ reaches khe.ee at the next deploy here.
   (khe-homelab's landing nginx).
 - `/2026/` (`src/landing/2026/`) is a story told full screen, one sentence a beat, at the viewer's pace. It
   departs from the family frame in three things (estate ADR-035 point 5), which check holds: the header has no
-  rooms menu, since the story ends in the ten rooms, there is no footer, and it loads no analytics. It
+  rooms menu, since the story ends in the ten rooms, and there is no footer. It
   translates in place like `/ha/`. Its globe is khe-kuul's engine at a fixed commit with a house made of the
   rooms, `film/2026/`; the built `globe.js` is outside the design check. Never edit it by hand.
 - `/workshop/` is Riiul (Shelf in English), the household's printed parts, which khe-workshop builds and
   publishes from its own `main` with its own copy of `@khelias/ui` ([estate
   ADR-056](https://github.com/khelias/khe-architecture/blob/main/decisions/056-the-workshop-publishes-its-own-rooms.md)),
-  so check fails on a built `workshop/`. It links two files from here, `/assets/analytics-consent.js`
-  and `/share/workshop.jpg`, reads the same `app_locale`, and has its own sitemap, which
+  so check fails on a built `workshop/`. It links `/share/workshop.jpg` from here, reads the same `app_locale`, and has its own sitemap, which
   `robots.txt` names. Its language folders are its own, `/workshop/en/` (ADR-001 point 5).
 - The built `/assets/site-header.css` is `@khelias/ui`'s font, header and
   footer CSS from `node_modules`, followed by `src/shared/site-header.css`, which holds only
@@ -465,24 +464,12 @@ reaches khe.ee at the next deploy here.
   block, redrawn when the package's mark changes, and draw their text as
   paths, so `rsvg-convert -w 1200 -h 630` renders the PNGs without installed
   fonts.
-- The Cloudflare Web Analytics tokens in the HTML are public beacon tokens,
-  not secrets. The beacon loads only after the visitor consents in the
-  banner, `src/shared/analytics-consent.js`, served on both origins at
-  `/assets/analytics-consent.js`. /study and /adventure load it unstamped
-  from the games root and keep no copy; lallipall.ee (khe-study) serves it from its own root
-  ([estate ADR-019](https://github.com/khelias/khe-architecture/blob/main/decisions/019-consent-banner-from-the-origin-root.md)),
-  as do khe.ee/stories/ (khe-stories), khe.ee/workshop/ (khe-workshop) and
-  khe.ee/trips/ and khe.ee/r/ (khe-retk) from the khe.ee root, where a change reaches them within the
-  30-day browser cache
-  ([estate ADR-019](https://github.com/khelias/khe-architecture/blob/main/decisions/019-consent-banner-from-the-origin-root.md) point 5),
-  so renaming or moving it, or changing its `data-analytics-token` and
-  `data-analytics-privacy-url` attributes, the `khe.analyticsConsent.v1`
-  storage key, `window.kheAnalyticsConsent`, `[data-analytics-preferences]`
-  or the pill's `.khe-analytics-consent` class, which khe-retk lifts above
-  its phone tab bar and khe-study hangs at the top, breaks them; a breaking change goes to a new path. Its colours are its own
-  `--khe-consent-*` values in both themes, which check holds equal to
-  `site-header.css`, and it reads no page token, since the games define none.
-  Its language is `<html lang>`, followed live, so a page keeps that attribute right.
+- No page loads a statistics script or asks for consent: visits are counted in
+  front of the sites ([estate ADR-061](https://github.com/khelias/khe-architecture/blob/main/decisions/061-one-statistics-tool-counts-every-public-site-at-the-edge.md)),
+  and check fails on a third-party beacon. The privacy pages' `?count=off` link is
+  `src/shared/count-choice.js`. `/assets/analytics-consent.js`, the banner's old
+  address, is an empty script on both origins for pages that other repos built
+  with it and browsers keep.
 - Demos ([estate ADR-035](https://github.com/khelias/khe-architecture/blob/main/decisions/035-family-shell-and-design-check-with-its-exceptions.md) point 11):
   `demo` on the marker adds the package's note under the page's name,
   `headerDemoNote<Room>` from `SITE_HEADER_COPY`; `/ha/`
