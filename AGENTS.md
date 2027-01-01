@@ -277,7 +277,8 @@ reaches khe.ee at the next deploy here.
   with the button `createLocaleController` imports it once the page shows a
   language other than the one it was built in, and calls `setRoomsLocale`
   from `applyLocale`, so a first locale of `et` and every switch after it
-  rewrite the names and `?lang` of every room link.
+  rewrite the names and `?lang` of every room link. It also loads
+  `/assets/back.js` there, so the phone's "Back" closes the menu (estate ADR-014 point 10).
 - The page's own code (estate ADR-035 point 6): `code=<repo>` on the header's marker links the
   repo from the header (from 768px), the rooms menu (below that) and the page's footer. `codeRepo` in
   `check.mjs` says which page has which; `/architecture/services/` has a button of its own under the header
