@@ -25,9 +25,8 @@
   <link rel="preload" href="/assets/fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="modulepreload" href="/assets/site-locale.js?v=86a084c8ff">
   <link rel="modulepreload" href="/assets/theme.js?v=e7b4c5a03a">
-  <link rel="stylesheet" href="/assets/site-header.css?v=2528a55236">
-  <link rel="stylesheet" href="/assets/site.css?v=2466b3cf6d">
-  <script defer src="/assets/analytics-consent.js?v=d4d5c995c6" data-analytics-token="58734ed4ae1e4b4e8a8f8f7d50ff74f2" data-analytics-privacy-url="/en/privacy/"></script>
+  <link rel="stylesheet" href="/assets/site-header.css?v=73d835d361">
+  <link rel="stylesheet" href="/assets/site.css?v=9c8133ee5a">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://khe.ee/architecture/decisions/022/#article","url":"https://khe.ee/architecture/decisions/022/","headline":"ADR-022: Public traffic enters only through Cloudflare Tunnel, private apps sit behind Access, with a home route while they have no backend","datePublished":"2026-11-21","inLanguage":"en","isPartOf":{"@id":"https://khe.ee/#website"}}</script>
 </head>
 <body class="architecture-page" data-page="decision">
@@ -91,7 +90,7 @@
 <ul><li>The home connection exposes nothing to scan, and Cloudflare's edge absorbs floods and bot traffic before they reach the tunnel.</li><li>A private app needs no login code of its own, and a backend gets a verified identity for free, on the Cloudflare path only.</li><li>The estate depends on one vendor for DNS, edge certificates, the tunnel and authentication. If Cloudflare is down, the public estate is unreachable from outside; the apps with a home route still open at home and over Tailscale.</li><li>On a home route the gate is being on the home network or the tailnet, not who you are.</li><li>Revisit if Cloudflare's free-tier terms change in a way that bites home use, or if a self-hosted identity provider replaces Access as the issuer.</li></ul>
     </article>
     <section class="arch-linked"><h2 data-i18n="metaSupersedes">Supersedes</h2><ul><li><a href="/architecture/decisions/011/?lang=en" data-link="decision"><span lang="en">Public traffic enters only through Cloudflare Tunnel, private apps sit behind Cloudflare Access</span></a></li></ul></section><section class="arch-linked"><h2 data-i18n="metaRelated">Related</h2><ul><li><a href="/architecture/decisions/004/?lang=en" data-link="decision"><span data-i18n="q004">How do people sign in to our own apps?</span></a></li><li><a href="/architecture/decisions/010/?lang=en" data-link="decision"><span data-i18n="q010">One computer or several?</span></a></li><li><a href="/architecture/decisions/016/?lang=en" data-link="decision"><span data-i18n="q016">What does a visitor see when the server is down?</span></a></li><li><a href="/architecture/decisions/031/?lang=en" data-link="decision"><span data-i18n="q031">Where are the bedtime stories if the app's code is public?</span></a></li><li><a href="/architecture/decisions/038/?lang=en" data-link="decision"><span data-i18n="q038">How does a child without an e-mail address get into an app?</span></a></li></ul></section>
-    <nav class="arch-neighbours" aria-label="Neighbouring decisions" data-i18n-aria="railNeighbours"><a class="arch-neighbour" href="/architecture/decisions/019/?lang=en" data-link="decision"><span class="arch-neighbour__dir" data-i18n="railPrevious">Previous</span><span class="arch-neighbour__title"><span data-i18n="q019">How many times is a visitor asked about statistics?</span></span></a><a class="arch-neighbour arch-neighbour--next" href="/architecture/decisions/023/?lang=en" data-link="decision"><span class="arch-neighbour__dir" data-i18n="railNext">Next</span><span class="arch-neighbour__title"><span data-i18n="q023">Who makes a change public?</span></span></a></nav>
+    <nav class="arch-neighbours" aria-label="Neighbouring decisions" data-i18n-aria="railNeighbours"><a class="arch-neighbour" href="/architecture/decisions/016/?lang=en" data-link="decision"><span class="arch-neighbour__dir" data-i18n="railPrevious">Previous</span><span class="arch-neighbour__title"><span data-i18n="q016">What does a visitor see when the server is down?</span></span></a><a class="arch-neighbour arch-neighbour--next" href="/architecture/decisions/023/?lang=en" data-link="decision"><span class="arch-neighbour__dir" data-i18n="railNext">Next</span><span class="arch-neighbour__title"><span data-i18n="q023">Who makes a change public?</span></span></a></nav>
   </div>
 </main>
 
@@ -108,6 +107,6 @@
   </div>
 </footer>
 
-<script type="module" src="/architecture/architecture.js?v=a45333a9b7"></script>
+<script type="module" src="/architecture/architecture.js?v=04731951cd"></script>
 </body>
 </html>

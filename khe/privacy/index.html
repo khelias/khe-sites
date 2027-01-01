@@ -32,9 +32,8 @@
   <script>try{var t=localStorage.getItem('khe-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
   <link rel="preload" href="/assets/fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="modulepreload" href="/assets/theme.js?v=e7b4c5a03a">
-  <link rel="stylesheet" href="/assets/site-header.css?v=2528a55236">
-  <link rel="stylesheet" href="/assets/site.css?v=2466b3cf6d">
-  <script defer src="/assets/analytics-consent.js?v=d4d5c995c6" data-analytics-token="58734ed4ae1e4b4e8a8f8f7d50ff74f2" data-analytics-privacy-url="/privacy/"></script>
+  <link rel="stylesheet" href="/assets/site-header.css?v=73d835d361">
+  <link rel="stylesheet" href="/assets/site.css?v=9c8133ee5a">
 </head>
 <body class="privacy-page landing-privacy">
 
@@ -83,8 +82,6 @@
 
   <h2 id="analytics" data-i18n="analyticsHeading">Analüütika</h2>
   <p data-i18n="analyticsEdge">Cloudflare loeb kõik päringud oma serverites kokku. Neist näeb saidi omanik ainult koondarve: mitu korda lehti avati, millistest riikidest tuldi ning milliste seadmetüüpidega. Selleks ei salvestata sinu seadmesse midagi ega loeta sealt midagi ning koondarvudes ei ole IP-aadresse.</p>
-  <p data-i18n="analyticsBody">Kui lubad analüütika, kogub Cloudflare Web Analytics koondatud kasutus- ja jõudlusstatistikat, näiteks külastusi, lehevaatamisi, populaarseid aadresse, viitajaid, riike, brauseri- ja seadmetüüpe ning lehe laadimisaega. See ei sea küpsiseid ja seda ei kasutata reklaamiks. Nõusoleku saad igal ajal alloleva nupuga tagasi võtta; see ei mõjuta varem tehtud mõõtmist.</p>
-  <button type="button" class="privacy-action" data-analytics-preferences data-i18n="analyticsButton">Analüütika valikud</button>
 
   <h2 id="visits" data-i18n="visitsHeading">Külastuste loendamine</h2>
   <p data-i18n="visitsBody">Loendame külastajaid ja paneme kirja avatud lehed, riigi, linna, brauseri, seadme tüübi ja saidi, kust tulid. Samamoodi loendame ka saitidel kuul.khe.ee ja taskukodu.ee.</p>
@@ -100,7 +97,6 @@
   <h2 id="storage" data-i18n="storageHeading">Brauseri salvestus</h2>
   <ul>
     <li data-i18n-html="storageLocale"><code>app_locale</code> hoiab sinu keelevalikut, et sait avaneks sinu valitud keeles.</li>
-    <li data-i18n-html="storageConsent"><code>khe.analyticsConsent.v1</code> hoiab sinu analüütikavalikut.</li>
     <li data-i18n-html="storageTheme"><code>khe-theme</code> hoiab sinu heleda või tumeda teema valikut, kui oled seda päise nupuga muutnud.</li>
     <li data-i18n-html="storageOpening"><code>khe-opening</code> jätab meelde, et oled avalehe filmi juba näinud, nii et see ei alga iga kord uuesti.</li>
     <li data-i18n-html="storageResume"><code>unejanku:v1:pos:&lt;jutt&gt;</code> jätab meelde, kus sa lehel <code>khe.ee/stories/</code> jutu kuulamise pooleli jätsid (koha sekundites, ettelugemise pikkuse ja kuulamise aja), et jutt saaks sealt jätkuda. Kui jutt mängib lõpuni, väärtus kustutatakse.</li>
@@ -121,12 +117,12 @@
   <p data-i18n-html="storiesBody">Lehe <code>khe.ee/stories/</code> jutte loeb ette arvuti isa hääle järgi; inimene neid sisse ei loe.</p>
 
   <h2 id="requests" data-i18n="requestsHeading">Kolmanda osapoole päringud</h2>
-  <p data-i18n="requestsBody">Fondid ja skriptid tulevad samast serverist. Kui analüütika on lubatud, laaditakse Cloudflare Web Analyticsi mõõteskript aadressilt static.cloudflareinsights.com ja mõõteandmed saadetakse Cloudflare'ile. Kui vajutad lehel khe.ee/stories/ nuppu „Vaata filmi“, avaneb film YouTube'i mängijas (youtube-nocookie.com) ja sinu brauser võtab ühendust Google'iga. Enne nupule vajutamist seda ei juhtu.</p>
+  <p data-i18n="requestsBody">Fondid ja skriptid tulevad samast serverist. Kui vajutad lehel khe.ee/stories/ nuppu „Vaata filmi“, avaneb film YouTube'i mängijas (youtube-nocookie.com) ja sinu brauser võtab ühendust Google'iga. Enne nupule vajutamist seda ei juhtu.</p>
 
   <h2 id="hosting" data-i18n="hostingHeading">Majutus, vastuvõtjad ja edastamine</h2>
   <ul>
     <li data-i18n="hostingServer">Sait töötab koduserveris Eestis. Kui see ei vasta, näitab Cloudflare staatiliste lehtede koopiat.</li>
-    <li data-i18n="hostingCloudflare">Avalik ligipääs käib läbi ettevõtte Cloudflare, Inc. teenuste (DNS, tunnel, TLS-ühenduse lõpp-punkt, botikaitse, külastuste loendus ja sinu nõusolekul analüütika). Cloudflare näeb päringu andmeid, näiteks IP-aadressi, URL-i ja brauseri tunnust (user agent). Cloudflare asub Ameerika Ühendriikides; andmete edastamine sinna põhineb Cloudflare'i sertifitseeringul ELi-USA andmekaitseraamistikus (EU-U.S. Data Privacy Framework).</li>
+    <li data-i18n="hostingCloudflare">Avalik ligipääs käib läbi ettevõtte Cloudflare, Inc. teenuste (DNS, tunnel, TLS-ühenduse lõpp-punkt, botikaitse ja külastuste loendus). Cloudflare näeb päringu andmeid, näiteks IP-aadressi, URL-i ja brauseri tunnust (user agent). Cloudflare asub Ameerika Ühendriikides; andmete edastamine sinna põhineb Cloudflare'i sertifitseeringul ELi-USA andmekaitseraamistikus (EU-U.S. Data Privacy Framework).</li>
     <li data-i18n="hostingLogs">Serveri juurdepääsu- ja vealogid talletavad päringute andmeid, näiteks aega, küsitud aadressi, vastuse olekut ja brauseri andmeid, ning võivad sisaldada IP-aadressi. Neid hoitakse keskselt 30 päeva, seejärel need kustutatakse. Logide põhjal loetakse ka seda, mitu inimest lehti nädalas avas ja mitu neist mängu „Üle panga“ mängis.</li>
   </ul>
 
@@ -136,8 +132,7 @@
 
   <h2 id="basis" data-i18n="basisHeading">Õiguslikud alused</h2>
   <ul>
-    <li data-i18n="basisAnalytics">Analüütika: sinu nõusolek (isikuandmete kaitse üldmääruse ehk IKÜM art 6 lg 1 punkt a).</li>
-    <li data-i18n="basisVisits">Külastuste loendamine: õigustatud huvi teada, kui palju ja milliseid lehti kasutatakse (IKÜM art 6 lg 1 punkt f).</li>
+    <li data-i18n="basisVisits">Külastuste loendamine: õigustatud huvi teada, kui palju ja milliseid lehti kasutatakse (isikuandmete kaitse üldmääruse ehk IKÜM art 6 lg 1 punkt f).</li>
     <li data-i18n="basisEdgeCounts">Külastuste koondarvud: õigustatud huvi teada, milliseid lehti loetakse (IKÜM art 6 lg 1 punkt f).</li>
     <li data-i18n="basisHosting">Majutus, Cloudflare'i turvafunktsioonid ja serveri logid: õigustatud huvi hoida sait turvaline ja kättesaadav (IKÜM art 6 lg 1 punkt f).</li>
   </ul>
@@ -147,9 +142,8 @@
     <li data-i18n-html="retentionCookie">Küpsis <code>__cf_bm</code>: umbes 30 minutit.</li>
     <li data-i18n-html="retentionChoice">Küpsis <code>khe-count</code>: aasta.</li>
     <li data-i18n="retentionLogs">Serveri logid: 30 päeva.</li>
-    <li data-i18n-html="retentionStorage">Brauseri salvestus (<code>app_locale</code>, <code>khe.analyticsConsent.v1</code>, <code>khe-theme</code>, <code>khe-opening</code>, <code>khe-trips-locale</code>, <code>khe-trips-theme</code>, <code>khe-over-the-edge</code>, <code>khe-blind-scale</code>, <code>khe-calendar</code>, <code>khe-calendar-v1</code>, <code>khe-estonia-puzzle</code>, <code>unejanku:v1:known</code>, <code>unejanku:v1:seen</code>, <code>unejanku:v1:sleep</code>): kuni sa selle kustutad; <code>unejanku:v1:pos:&lt;jutt&gt;</code>: kuni jutt mängib lõpuni või sa selle kustutad; <code>khe-view:/stories/</code>: kuni sa vahekaardi sulged.</li>
+    <li data-i18n-html="retentionStorage">Brauseri salvestus (<code>app_locale</code>, <code>khe-theme</code>, <code>khe-opening</code>, <code>khe-trips-locale</code>, <code>khe-trips-theme</code>, <code>khe-over-the-edge</code>, <code>khe-blind-scale</code>, <code>khe-calendar</code>, <code>khe-calendar-v1</code>, <code>khe-estonia-puzzle</code>, <code>unejanku:v1:known</code>, <code>unejanku:v1:seen</code>, <code>unejanku:v1:sleep</code>): kuni sa selle kustutad; <code>unejanku:v1:pos:&lt;jutt&gt;</code>: kuni jutt mängib lõpuni või sa selle kustutad; <code>khe-view:/stories/</code>: kuni sa vahekaardi sulged.</li>
     <li data-i18n="retentionOffline">Juttude lehe vahemälu: leht ja tekstid, kuni uuem versioon need asendab; salvestatud ettelugemine, kuni sa selle eemaldad, saidi andmed kustutad või jutt saidilt eemaldatakse.</li>
-    <li data-i18n="retentionAnalytics">Analüütika: saidi omanik näeb Cloudflare'is ainult koondstatistikat.</li>
     <li data-i18n="retentionEdgeCounts">Külastuste koondarvud: Cloudflare hoiab neid umbes 31 päeva.</li>
     <li data-i18n="retentionVisits">Külastuste loendamine: 25 kuud meie serveris ja umbes pool aastat kauem krüpteeritud varukoopiates, mida hoiab ka Cloudflare.</li>
   </ul>
@@ -158,7 +152,7 @@
   <p data-i18n="automatedBody">Automatiseeritud otsuseid ega profileerimist ei tehta.</p>
 
   <h2 id="rights" data-i18n="rightsHeading">Sinu õigused</h2>
-  <p data-i18n="rightsBody">Sul on õigus tutvuda oma isikuandmetega, nõuda nende parandamist, kustutamist või töötlemise piiramist ning esitada vastuväide õigustatud huvi alusel toimuva töötlemise suhtes. Analüütika nõusoleku saad igal ajal tagasi võtta nupuga „Analüütika valikud“. Õiguste kasutamiseks kirjuta ülaltoodud aadressil.</p>
+  <p data-i18n="rightsBody">Sul on õigus tutvuda oma isikuandmetega, nõuda nende parandamist, kustutamist või töötlemise piiramist ning esitada vastuväide õigustatud huvi alusel toimuva töötlemise suhtes. Õiguste kasutamiseks kirjuta ülaltoodud aadressil.</p>
   <p data-i18n-html="complaintBody">Samuti on sul õigus esitada kaebus Andmekaitse Inspektsioonile (<a href="https://www.aki.ee" target="_blank" rel="noopener">aki.ee</a>).</p>
 </main>
 
@@ -190,8 +184,6 @@
       "controllerBody": "Vastutav töötleja on Kaido Henrik Elias, kes peab saiti khe.ee eraisikuna. Andmeid puudutavate küsimuste korral ja oma õiguste kasutamiseks kirjuta aadressil <a href=\"mailto:kaidoelias@gmail.com\">kaidoelias@gmail.com</a>.",
       "analyticsHeading": "Analüütika",
       "analyticsEdge": "Cloudflare loeb kõik päringud oma serverites kokku. Neist näeb saidi omanik ainult koondarve: mitu korda lehti avati, millistest riikidest tuldi ning milliste seadmetüüpidega. Selleks ei salvestata sinu seadmesse midagi ega loeta sealt midagi ning koondarvudes ei ole IP-aadresse.",
-      "analyticsBody": "Kui lubad analüütika, kogub Cloudflare Web Analytics koondatud kasutus- ja jõudlusstatistikat, näiteks külastusi, lehevaatamisi, populaarseid aadresse, viitajaid, riike, brauseri- ja seadmetüüpe ning lehe laadimisaega. See ei sea küpsiseid ja seda ei kasutata reklaamiks. Nõusoleku saad igal ajal alloleva nupuga tagasi võtta; see ei mõjuta varem tehtud mõõtmist.",
-      "analyticsButton": "Analüütika valikud",
       "visitsHeading": "Külastuste loendamine",
       "visitsBody": "Loendame külastajaid ja paneme kirja avatud lehed, riigi, linna, brauseri, seadme tüübi ja saidi, kust tulid. Samamoodi loendame ka saitidel kuul.khe.ee ja taskukodu.ee.",
       "visitsKept": "Kui lehe avad, teeme sinu IP-aadressist ja brauseri andmetest koodi, mille järgi tunneme sama brauseri kuu jooksul ära. Kood vahetub iga kuu ja IP-aadressi me alles ei hoia, aga päris anonüümsed need andmed ei ole.",
@@ -204,7 +196,6 @@
       "cookiesBody": "khe.ee avalikud lehed salvestavad ise ainult ühe küpsise, <code>khe-count</code>, ja sedagi ainult siis, kui loobud loendamisest. Lehed avanevad läbi Cloudflare'i, mille botikaitse (ka JavaScript Detections) kontrollib päringuid, et teha vahet inimesel ja robotil. Selleks võib Cloudflare salvestada küpsise <code>__cf_bm</code>, mis aegub umbes 30 minuti pärast. See turvaküpsis on hädavajalik ega vaja nõusolekut.",
       "storageHeading": "Brauseri salvestus",
       "storageLocale": "<code>app_locale</code> hoiab sinu keelevalikut, et sait avaneks sinu valitud keeles.",
-      "storageConsent": "<code>khe.analyticsConsent.v1</code> hoiab sinu analüütikavalikut.",
       "storageTheme": "<code>khe-theme</code> hoiab sinu heleda või tumeda teema valikut, kui oled seda päise nupuga muutnud.",
       "storageOpening": "<code>khe-opening</code> jätab meelde, et oled avalehe filmi juba näinud, nii et see ei alga iga kord uuesti.",
       "storageResume": "<code>unejanku:v1:pos:&lt;jutt&gt;</code> jätab meelde, kus sa lehel <code>khe.ee/stories/</code> jutu kuulamise pooleli jätsid (koha sekundites, ettelugemise pikkuse ja kuulamise aja), et jutt saaks sealt jätkuda. Kui jutt mängib lõpuni, väärtus kustutatakse.",
@@ -222,32 +213,30 @@
       "storiesHeading": "Jutud",
       "storiesBody": "Lehe <code>khe.ee/stories/</code> jutte loeb ette arvuti isa hääle järgi; inimene neid sisse ei loe.",
       "requestsHeading": "Kolmanda osapoole päringud",
-      "requestsBody": "Fondid ja skriptid tulevad samast serverist. Kui analüütika on lubatud, laaditakse Cloudflare Web Analyticsi mõõteskript aadressilt static.cloudflareinsights.com ja mõõteandmed saadetakse Cloudflare'ile. Kui vajutad lehel khe.ee/stories/ nuppu „Vaata filmi“, avaneb film YouTube'i mängijas (youtube-nocookie.com) ja sinu brauser võtab ühendust Google'iga. Enne nupule vajutamist seda ei juhtu.",
+      "requestsBody": "Fondid ja skriptid tulevad samast serverist. Kui vajutad lehel khe.ee/stories/ nuppu „Vaata filmi“, avaneb film YouTube'i mängijas (youtube-nocookie.com) ja sinu brauser võtab ühendust Google'iga. Enne nupule vajutamist seda ei juhtu.",
       "hostingHeading": "Majutus, vastuvõtjad ja edastamine",
       "hostingServer": "Sait töötab koduserveris Eestis. Kui see ei vasta, näitab Cloudflare staatiliste lehtede koopiat.",
-      "hostingCloudflare": "Avalik ligipääs käib läbi ettevõtte Cloudflare, Inc. teenuste (DNS, tunnel, TLS-ühenduse lõpp-punkt, botikaitse, külastuste loendus ja sinu nõusolekul analüütika). Cloudflare näeb päringu andmeid, näiteks IP-aadressi, URL-i ja brauseri tunnust (user agent). Cloudflare asub Ameerika Ühendriikides; andmete edastamine sinna põhineb Cloudflare'i sertifitseeringul ELi-USA andmekaitseraamistikus (EU-U.S. Data Privacy Framework).",
+      "hostingCloudflare": "Avalik ligipääs käib läbi ettevõtte Cloudflare, Inc. teenuste (DNS, tunnel, TLS-ühenduse lõpp-punkt, botikaitse ja külastuste loendus). Cloudflare näeb päringu andmeid, näiteks IP-aadressi, URL-i ja brauseri tunnust (user agent). Cloudflare asub Ameerika Ühendriikides; andmete edastamine sinna põhineb Cloudflare'i sertifitseeringul ELi-USA andmekaitseraamistikus (EU-U.S. Data Privacy Framework).",
       "hostingLogs": "Serveri juurdepääsu- ja vealogid talletavad päringute andmeid, näiteks aega, küsitud aadressi, vastuse olekut ja brauseri andmeid, ning võivad sisaldada IP-aadressi. Neid hoitakse keskselt 30 päeva, seejärel need kustutatakse. Logide põhjal loetakse ka seda, mitu inimest lehti nädalas avas ja mitu neist mängu „Üle panga“ mängis.",
       "sharesHeading": "Reisilehed ja muud teenused",
       "sharesBody": "Aadressi <code>khe.ee/r/</code> all on privaatsed reisilehed, mida jagatakse ainult otselingiga, ja <code>khe.ee/trips/</code> on reisiatlase näidis. Mõlemad on otsingumootorite eest peidetud. Nende kaardid võivad laadida kaardipilte välisest kaarditeenusest (OpenFreeMap), mis näeb siis sinu IP-aadressi.",
       "servicesBody": "Teistel khe.ee alamdomeenidel on saidi omaniku ja tema pere privaatsed rakendused. Need ei ole avalikuks registreerimiseks avatud ja see teade neid ei hõlma.",
       "basisHeading": "Õiguslikud alused",
-      "basisAnalytics": "Analüütika: sinu nõusolek (isikuandmete kaitse üldmääruse ehk IKÜM art 6 lg 1 punkt a).",
-      "basisVisits": "Külastuste loendamine: õigustatud huvi teada, kui palju ja milliseid lehti kasutatakse (IKÜM art 6 lg 1 punkt f).",
+      "basisVisits": "Külastuste loendamine: õigustatud huvi teada, kui palju ja milliseid lehti kasutatakse (isikuandmete kaitse üldmääruse ehk IKÜM art 6 lg 1 punkt f).",
       "basisEdgeCounts": "Külastuste koondarvud: õigustatud huvi teada, milliseid lehti loetakse (IKÜM art 6 lg 1 punkt f).",
       "basisHosting": "Majutus, Cloudflare'i turvafunktsioonid ja serveri logid: õigustatud huvi hoida sait turvaline ja kättesaadav (IKÜM art 6 lg 1 punkt f).",
       "retentionHeading": "Kui kaua andmeid hoitakse",
       "retentionCookie": "Küpsis <code>__cf_bm</code>: umbes 30 minutit.",
       "retentionChoice": "Küpsis <code>khe-count</code>: aasta.",
       "retentionLogs": "Serveri logid: 30 päeva.",
-      "retentionStorage": "Brauseri salvestus (<code>app_locale</code>, <code>khe.analyticsConsent.v1</code>, <code>khe-theme</code>, <code>khe-opening</code>, <code>khe-trips-locale</code>, <code>khe-trips-theme</code>, <code>khe-over-the-edge</code>, <code>khe-blind-scale</code>, <code>khe-calendar</code>, <code>khe-calendar-v1</code>, <code>khe-estonia-puzzle</code>, <code>unejanku:v1:known</code>, <code>unejanku:v1:seen</code>, <code>unejanku:v1:sleep</code>): kuni sa selle kustutad; <code>unejanku:v1:pos:&lt;jutt&gt;</code>: kuni jutt mängib lõpuni või sa selle kustutad; <code>khe-view:/stories/</code>: kuni sa vahekaardi sulged.",
+      "retentionStorage": "Brauseri salvestus (<code>app_locale</code>, <code>khe-theme</code>, <code>khe-opening</code>, <code>khe-trips-locale</code>, <code>khe-trips-theme</code>, <code>khe-over-the-edge</code>, <code>khe-blind-scale</code>, <code>khe-calendar</code>, <code>khe-calendar-v1</code>, <code>khe-estonia-puzzle</code>, <code>unejanku:v1:known</code>, <code>unejanku:v1:seen</code>, <code>unejanku:v1:sleep</code>): kuni sa selle kustutad; <code>unejanku:v1:pos:&lt;jutt&gt;</code>: kuni jutt mängib lõpuni või sa selle kustutad; <code>khe-view:/stories/</code>: kuni sa vahekaardi sulged.",
       "retentionOffline": "Juttude lehe vahemälu: leht ja tekstid, kuni uuem versioon need asendab; salvestatud ettelugemine, kuni sa selle eemaldad, saidi andmed kustutad või jutt saidilt eemaldatakse.",
-      "retentionAnalytics": "Analüütika: saidi omanik näeb Cloudflare'is ainult koondstatistikat.",
       "retentionEdgeCounts": "Külastuste koondarvud: Cloudflare hoiab neid umbes 31 päeva.",
       "retentionVisits": "Külastuste loendamine: 25 kuud meie serveris ja umbes pool aastat kauem krüpteeritud varukoopiates, mida hoiab ka Cloudflare.",
       "automatedHeading": "Automatiseeritud otsused",
       "automatedBody": "Automatiseeritud otsuseid ega profileerimist ei tehta.",
       "rightsHeading": "Sinu õigused",
-      "rightsBody": "Sul on õigus tutvuda oma isikuandmetega, nõuda nende parandamist, kustutamist või töötlemise piiramist ning esitada vastuväide õigustatud huvi alusel toimuva töötlemise suhtes. Analüütika nõusoleku saad igal ajal tagasi võtta nupuga „Analüütika valikud“. Õiguste kasutamiseks kirjuta ülaltoodud aadressil.",
+      "rightsBody": "Sul on õigus tutvuda oma isikuandmetega, nõuda nende parandamist, kustutamist või töötlemise piiramist ning esitada vastuväide õigustatud huvi alusel toimuva töötlemise suhtes. Õiguste kasutamiseks kirjuta ülaltoodud aadressil.",
       "complaintBody": "Samuti on sul õigus esitada kaebus Andmekaitse Inspektsioonile (<a href=\"https://www.aki.ee\" target=\"_blank\" rel=\"noopener\">aki.ee</a>)."
     }
   };

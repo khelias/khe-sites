@@ -2918,31 +2918,6 @@ body.privacy-page {
   text-underline-offset: 0.2em;
 }
 
-.privacy-action {
-  min-height: 2.75rem;
-  margin: 0.15rem 0 0.4rem;
-  padding: 0 1rem;
-  border: 1px solid var(--rule-strong);
-  border-radius: 8px;
-  background: var(--surface);
-  color: var(--ink);
-  cursor: pointer;
-  font: 600 0.875rem/1 var(--sans);
-  user-select: none;
-  -webkit-user-select: none;
-  transition: border-color 0.15s, transform 0.1s ease-out;
-}
-
-.privacy-action:active {
-  transform: scale(0.97);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .privacy-action:hover {
-    border-color: var(--muted);
-  }
-}
-
 .privacy-page main ul {
   list-style: none;
 }
@@ -3005,19 +2980,9 @@ body.ha-frame main {
   background: var(--paper);
 }
 
-/* The demo's menu lies at the window's bottom, a first visit's button over it: the consent
-   pill goes above both. */
-body.ha-frame .khe-analytics-consent {
-  bottom: 13rem;
-}
-
 @media (max-width: 1100px) {
   body.ha-frame main {
     padding: 8px max(24px, env(safe-area-inset-right)) 24px max(24px, env(safe-area-inset-left));
-  }
-
-  body.ha-frame .khe-analytics-consent {
-    bottom: 12rem;
   }
 }
 
@@ -3030,9 +2995,5 @@ body.ha-frame .khe-analytics-consent {
     min-height: 0;
     border: 0;
     border-radius: 0;
-  }
-
-  body.ha-frame .khe-analytics-consent {
-    bottom: calc(5.5rem + env(safe-area-inset-bottom));
   }
 }
