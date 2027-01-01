@@ -33,7 +33,7 @@ stricter and stays.
 
 - `npm run check` - build, then static validation of the sources, the
   built pages and `DESIGN.md` against the tokens, after `khe-design-lint`
-  and the tests of `scripts/last-good-sources.mjs` and `site-locale.js`; `check:own` is those two
+  and the tests of `scripts/last-good-sources.mjs`, `site-locale.js` and the 2026 story's `beats.js`; `check:own` is those two
   and `check:sources` the rest, which CI and deploy retry on the last good
   sources (ADR-002)
 - `npm run build` - build `dist/landing` and `dist/games`
