@@ -52,3 +52,14 @@ test('a page per language still goes to the other one', () => {
   page.press();
   assert.deepEqual(page.assigned, ['/en/?lang=en']);
 });
+
+test('a language switch keeps the state of the page in the history', () => {
+  const page = stubPage();
+  const written = [];
+  window.history.state = { beat: 3 };
+  window.history.replaceState = (state) => written.push(state);
+  createLocaleController({ copy });
+  page.press();
+  assert.ok(written.length > 0);
+  assert.ok(written.every((state) => state?.beat === 3));
+});

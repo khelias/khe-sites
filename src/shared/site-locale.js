@@ -112,7 +112,7 @@ function setQueryLocale(locale) {
   const url = new URL(window.location.href);
   url.searchParams.set('lang', locale);
   url.searchParams.delete('locale');
-  window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+  window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`);
 }
 
 function setText(selector, copy, attribute) {
