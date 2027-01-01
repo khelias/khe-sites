@@ -74,7 +74,7 @@
 
 <main>
   <h1 data-i18n="heading">Privacy</h1>
-  <p class="updated" data-i18n="updated">Last updated: 2026-12-29</p>
+  <p class="updated" data-i18n="updated">Last updated: 2027-01-01</p>
 
   <p data-i18n="intro">This notice explains what personal data khe.ee handles, why, and what your rights are. khe.ee is a personal page. It has no advertising and no user accounts, and it does no profiling or cross-site tracking.</p>
 
@@ -86,8 +86,16 @@
   <p data-i18n="analyticsBody">If you allow analytics, Cloudflare Web Analytics collects aggregate usage and performance metrics such as visits, page views, top paths, referrers, countries, browser and device types, and page load timing. It sets no cookies and is not used for advertising. You can withdraw your consent at any time with the button below; withdrawing does not affect measurement made before then.</p>
   <button type="button" class="privacy-action" data-analytics-preferences data-i18n="analyticsButton">Analytics choices</button>
 
+  <h2 id="visits" data-i18n="visitsHeading">Visit counts</h2>
+  <p data-i18n="visitsBody">We count visitors and note the pages opened, the country, the city, the browser, the type of device and the site you came from. We count the same way on kuul.khe.ee and taskukodu.ee.</p>
+  <p data-i18n="visitsKept">When you open a page, we turn your IP address and your browser's details into a code that lets us recognise the same browser for a month. The code changes every month and we do not keep the IP address, but this data is not fully anonymous.</p>
+  <p data-i18n-html="visitsAsk">Counting stores nothing on your device. If you do not want us to count you, press the link below. The cookie <code>khe-count</code> keeps your choice in this browser for a year on khe.ee, games.khe.ee and kuul.khe.ee. The browser setting Do Not Track or Global Privacy Control also keeps you out.</p>
+  <p><a href="?count=off" data-count-choice="off" data-i18n="visitsOff">Do not count my visits</a></p>
+  <p hidden><span data-i18n="visitsOut">Your visits in this browser are not counted.</span> <a href="?count=on" data-count-choice="on" data-i18n="visitsOn">Count them again</a></p>
+  <p hidden data-count-failed role="status" data-i18n="visitsFailed">Your choice was not saved. Try again later.</p>
+
   <h2 id="cookies" data-i18n="cookiesHeading">Cookies and bot protection</h2>
-  <p data-i18n-html="cookiesBody">khe.ee's public pages set no cookies themselves. Public traffic passes through Cloudflare, whose bot protection, including JavaScript Detections, checks requests to tell people from automated traffic. For this, Cloudflare may set the <code>__cf_bm</code> cookie, which expires after about 30 minutes. Such a security cookie is strictly necessary and needs no consent.</p>
+  <p data-i18n-html="cookiesBody">khe.ee's public pages set one cookie of their own, <code>khe-count</code>, and only when you ask not to be counted. Public traffic passes through Cloudflare, whose bot protection, including JavaScript Detections, checks requests to tell people from automated traffic. For this, Cloudflare may set the <code>__cf_bm</code> cookie, which expires after about 30 minutes. Such a security cookie is strictly necessary and needs no consent.</p>
 
   <h2 id="storage" data-i18n="storageHeading">Browser storage</h2>
   <ul>
@@ -129,6 +137,7 @@
   <h2 id="basis" data-i18n="basisHeading">Legal bases</h2>
   <ul>
     <li data-i18n="basisAnalytics">Analytics: your consent (GDPR Art. 6(1)(a)).</li>
+    <li data-i18n="basisVisits">Visit counts: legitimate interest in knowing how much our pages are used and which ones (GDPR Art. 6(1)(f)).</li>
     <li data-i18n="basisEdgeCounts">Visit totals: legitimate interest in knowing which pages are read (GDPR Art. 6(1)(f)).</li>
     <li data-i18n="basisHosting">Hosting, Cloudflare's security features and server logs: legitimate interest in running the site securely and keeping it available (GDPR Art. 6(1)(f)).</li>
   </ul>
@@ -136,11 +145,13 @@
   <h2 id="retention" data-i18n="retentionHeading">How long data is kept</h2>
   <ul>
     <li data-i18n-html="retentionCookie"><code>__cf_bm</code> cookie: about 30 minutes.</li>
+    <li data-i18n-html="retentionChoice"><code>khe-count</code> cookie: a year.</li>
     <li data-i18n="retentionLogs">Server logs: 30 days.</li>
     <li data-i18n-html="retentionStorage">Browser storage (<code>app_locale</code>, <code>khe.analyticsConsent.v1</code>, <code>khe-theme</code>, <code>khe-opening</code>, <code>khe-trips-locale</code>, <code>khe-trips-theme</code>, <code>khe-over-the-edge</code>, <code>khe-blind-scale</code>, <code>khe-calendar</code>, <code>khe-calendar-v1</code>, <code>khe-estonia-puzzle</code>, <code>unejanku:v1:known</code>, <code>unejanku:v1:seen</code>, <code>unejanku:v1:sleep</code>): until you clear it; <code>unejanku:v1:pos:&lt;story&gt;</code>: until the story plays to the end or you clear it; <code>khe-view:/stories/</code>: until you close the tab.</li>
     <li data-i18n="retentionOffline">The stories page's cache: the page and texts until a newer version replaces them; a kept reading until you remove it, clear the site's data or the story leaves the site.</li>
     <li data-i18n="retentionAnalytics">Analytics: the site owner sees only aggregate statistics in Cloudflare.</li>
     <li data-i18n="retentionEdgeCounts">Visit totals: Cloudflare keeps them for about 31 days.</li>
+    <li data-i18n="retentionVisits">Visit counts: 25 months on our server, about half a year longer in encrypted backups, also at Cloudflare.</li>
   </ul>
 
   <h2 id="automated" data-i18n="automatedHeading">Automated decisions</h2>
@@ -164,6 +175,7 @@
   </div>
 </footer>
 
+<script type="module" src="/assets/count-choice.js?v=5bf654fee0"></script>
 <script type="module">
   import { createLocaleController } from '/assets/site-locale.js?v=86a084c8ff';
 
@@ -172,7 +184,7 @@
       "title": "Privacy | KHE",
       "description": "How khe.ee uses personal data.",
       "heading": "Privacy",
-      "updated": "Last updated: 2026-12-29",
+      "updated": "Last updated: 2027-01-01",
       "intro": "This notice explains what personal data khe.ee handles, why, and what your rights are. khe.ee is a personal page. It has no advertising and no user accounts, and it does no profiling or cross-site tracking.",
       "controllerHeading": "Controller and contact",
       "controllerBody": "The controller is Kaido Henrik Elias, who runs khe.ee as a private person. For questions about your data or to use your rights, write to <a href=\"mailto:kaidoelias@gmail.com\">kaidoelias@gmail.com</a>.",
@@ -180,8 +192,16 @@
       "analyticsEdge": "Cloudflare counts every request on its servers. From those counts the site owner sees totals only: how often pages were opened, which countries visitors came from and what kinds of devices they used. Nothing is stored on or read from your device for this, and the totals hold no IP addresses.",
       "analyticsBody": "If you allow analytics, Cloudflare Web Analytics collects aggregate usage and performance metrics such as visits, page views, top paths, referrers, countries, browser and device types, and page load timing. It sets no cookies and is not used for advertising. You can withdraw your consent at any time with the button below; withdrawing does not affect measurement made before then.",
       "analyticsButton": "Analytics choices",
+      "visitsHeading": "Visit counts",
+      "visitsBody": "We count visitors and note the pages opened, the country, the city, the browser, the type of device and the site you came from. We count the same way on kuul.khe.ee and taskukodu.ee.",
+      "visitsKept": "When you open a page, we turn your IP address and your browser's details into a code that lets us recognise the same browser for a month. The code changes every month and we do not keep the IP address, but this data is not fully anonymous.",
+      "visitsAsk": "Counting stores nothing on your device. If you do not want us to count you, press the link below. The cookie <code>khe-count</code> keeps your choice in this browser for a year on khe.ee, games.khe.ee and kuul.khe.ee. The browser setting Do Not Track or Global Privacy Control also keeps you out.",
+      "visitsOff": "Do not count my visits",
+      "visitsOut": "Your visits in this browser are not counted.",
+      "visitsOn": "Count them again",
+      "visitsFailed": "Your choice was not saved. Try again later.",
       "cookiesHeading": "Cookies and bot protection",
-      "cookiesBody": "khe.ee's public pages set no cookies themselves. Public traffic passes through Cloudflare, whose bot protection, including JavaScript Detections, checks requests to tell people from automated traffic. For this, Cloudflare may set the <code>__cf_bm</code> cookie, which expires after about 30 minutes. Such a security cookie is strictly necessary and needs no consent.",
+      "cookiesBody": "khe.ee's public pages set one cookie of their own, <code>khe-count</code>, and only when you ask not to be counted. Public traffic passes through Cloudflare, whose bot protection, including JavaScript Detections, checks requests to tell people from automated traffic. For this, Cloudflare may set the <code>__cf_bm</code> cookie, which expires after about 30 minutes. Such a security cookie is strictly necessary and needs no consent.",
       "storageHeading": "Browser storage",
       "storageLocale": "<code>app_locale</code> keeps your language choice, so the site opens in the language you picked.",
       "storageConsent": "<code>khe.analyticsConsent.v1</code> keeps your analytics choice.",
@@ -212,15 +232,18 @@
       "servicesBody": "Other khe.ee subdomains host private applications for the site owner and family. They are not open to public registration, and this notice does not cover them.",
       "basisHeading": "Legal bases",
       "basisAnalytics": "Analytics: your consent (GDPR Art. 6(1)(a)).",
+      "basisVisits": "Visit counts: legitimate interest in knowing how much our pages are used and which ones (GDPR Art. 6(1)(f)).",
       "basisEdgeCounts": "Visit totals: legitimate interest in knowing which pages are read (GDPR Art. 6(1)(f)).",
       "basisHosting": "Hosting, Cloudflare's security features and server logs: legitimate interest in running the site securely and keeping it available (GDPR Art. 6(1)(f)).",
       "retentionHeading": "How long data is kept",
       "retentionCookie": "<code>__cf_bm</code> cookie: about 30 minutes.",
+      "retentionChoice": "<code>khe-count</code> cookie: a year.",
       "retentionLogs": "Server logs: 30 days.",
       "retentionStorage": "Browser storage (<code>app_locale</code>, <code>khe.analyticsConsent.v1</code>, <code>khe-theme</code>, <code>khe-opening</code>, <code>khe-trips-locale</code>, <code>khe-trips-theme</code>, <code>khe-over-the-edge</code>, <code>khe-blind-scale</code>, <code>khe-calendar</code>, <code>khe-calendar-v1</code>, <code>khe-estonia-puzzle</code>, <code>unejanku:v1:known</code>, <code>unejanku:v1:seen</code>, <code>unejanku:v1:sleep</code>): until you clear it; <code>unejanku:v1:pos:&lt;story&gt;</code>: until the story plays to the end or you clear it; <code>khe-view:/stories/</code>: until you close the tab.",
       "retentionOffline": "The stories page's cache: the page and texts until a newer version replaces them; a kept reading until you remove it, clear the site's data or the story leaves the site.",
       "retentionAnalytics": "Analytics: the site owner sees only aggregate statistics in Cloudflare.",
       "retentionEdgeCounts": "Visit totals: Cloudflare keeps them for about 31 days.",
+      "retentionVisits": "Visit counts: 25 months on our server, about half a year longer in encrypted backups, also at Cloudflare.",
       "automatedHeading": "Automated decisions",
       "automatedBody": "There is no automated decision-making or profiling.",
       "rightsHeading": "Your rights",
