@@ -38,7 +38,7 @@
 
 <main>
   <h1 data-i18n="heading">Privacy</h1>
-  <p class="updated" data-i18n="updated">Last updated: 2026-12-31</p>
+  <p class="updated" data-i18n="updated">Last updated: 2027-01-01</p>
 
   <p data-i18n="intro">This notice explains what personal data games.khe.ee and lallipall.ee handle, why, and what your rights are. The site has no advertising and no user accounts, and it does no profiling or tracking for advertising.</p>
 
@@ -51,8 +51,16 @@
   <button type="button" class="privacy-action" data-analytics-preferences data-i18n="analyticsButton">Analytics choices</button>
   <p data-i18n="analyticsStudy">On Lallipall's page for parents, a parent can allow the game to send this site's server the game's name, the level or track, the minutes and whether the round was finished. No name, age, answers or IP address is stored with them. The parent can withdraw this there at any time. This shows us which games are played and where players give up, so we can make the games better.</p>
 
+  <h2 id="visits" data-i18n="visitsHeading">Visit counts</h2>
+  <p data-i18n="visitsBody">We count visitors and note the pages opened, the country, the city, the browser, the type of device and the site you came from.</p>
+  <p data-i18n="visitsKept">When you open a page, we turn your IP address and your browser's details into a code that lets us recognise the same browser for a month. The code changes every month and we do not keep the IP address, but this data is not fully anonymous.</p>
+  <p data-i18n-html="visitsAsk">Counting stores nothing on your device. If you do not want us to count you, press the link below. The cookie <code>khe-count</code> keeps your choice in this browser for a year on khe.ee, games.khe.ee and kuul.khe.ee. Lallipall has its own links: <a href="https://lallipall.ee/?count=off">do not count me</a> and <a href="https://lallipall.ee/?count=on">count me again</a>.</p>
+  <p><a href="?count=off" data-count-choice="off" data-i18n="visitsOff">Do not count my visits</a></p>
+  <p hidden><span data-i18n="visitsOut">Your visits in this browser are not counted.</span> <a href="?count=on" data-count-choice="on" data-i18n="visitsOn">Count them again</a></p>
+  <p hidden data-count-failed role="status" data-i18n="visitsFailed">Your choice was not saved. Try again later.</p>
+
   <h2 data-i18n="cookiesHeading">Cookies and bot protection</h2>
-  <p data-i18n-html="cookiesBody">The games pages set no cookies themselves. Public traffic passes through Cloudflare, whose bot protection, including JavaScript Detections, checks requests to tell people from automated traffic. For this, Cloudflare may set the <code>__cf_bm</code> cookie, which expires after about 30 minutes. Such a security cookie is strictly necessary and needs no consent.</p>
+  <p data-i18n-html="cookiesBody">The games pages set one cookie of their own, <code>khe-count</code>, and only when you ask not to be counted. Public traffic passes through Cloudflare, whose bot protection, including JavaScript Detections, checks requests to tell people from automated traffic. For this, Cloudflare may set the <code>__cf_bm</code> cookie, which expires after about 30 minutes. Such a security cookie is strictly necessary and needs no consent.</p>
 
   <h2 data-i18n="storageHeading">Browser storage</h2>
   <ul>
@@ -82,6 +90,7 @@
   <h2 data-i18n="basisHeading">Legal bases</h2>
   <ul>
     <li data-i18n="basisAnalytics">Analytics: your consent (GDPR Art. 6(1)(a)).</li>
+    <li data-i18n="basisVisits">Visit counts: legitimate interest in knowing how much our pages are used and which ones (GDPR Art. 6(1)(f)).</li>
     <li data-i18n="basisStudy">Lallipall's round counts: a parent's consent (GDPR Art. 6(1)(a)).</li>
     <li data-i18n="basisEdgeCounts">Visit totals: legitimate interest in knowing which pages are read (GDPR Art. 6(1)(f)).</li>
     <li data-i18n="basisHosting">Hosting, Cloudflare's security features, server logs and usage limits: legitimate interest in running the site securely, keeping it available and preventing abuse (GDPR Art. 6(1)(f)).</li>
@@ -91,6 +100,7 @@
   <h2 data-i18n="retentionHeading">How long data is kept</h2>
   <ul>
     <li data-i18n-html="retentionCookie"><code>__cf_bm</code> cookie: about 30 minutes.</li>
+    <li data-i18n-html="retentionChoice"><code>khe-count</code> cookie: a year.</li>
     <li data-i18n="retentionLogs">Server logs: 30 days.</li>
     <li data-i18n="retentionStudy">Lallipall's round lines: 30 days.</li>
     <li data-i18n="retentionCounters">Usage counters: about an hour, in memory only.</li>
@@ -100,6 +110,7 @@
     <li data-i18n="retentionOffline">The games' cache: until a newer version replaces it or you clear the site's data.</li>
     <li data-i18n="retentionAnalytics">Analytics: the site owner sees only aggregate statistics in Cloudflare.</li>
     <li data-i18n="retentionEdgeCounts">Visit totals: Cloudflare keeps them for about 31 days.</li>
+    <li data-i18n="retentionVisits">Visit counts: 25 months on our server, about half a year longer in encrypted backups, also at Cloudflare.</li>
   </ul>
 
   <h2 data-i18n="automatedHeading">Automated decisions</h2>
@@ -112,6 +123,7 @@
 
 <!-- site-footer -->
 
+<script type="module" src="/assets/count-choice.js"></script>
 <script type="module">
   import { createLocaleController } from '/assets/site-locale.js';
 
@@ -120,7 +132,7 @@
       title: 'Privaatsus | KHE',
       description: 'KHE mängude privaatsusteave analüütika, brauseri kohaliku salvestuse, AI Seikluse mängu ja majutuse kohta.',
       heading: 'Privaatsus',
-      updated: 'Uuendatud: 2026-12-31',
+      updated: 'Uuendatud: 2027-01-01',
       intro: 'Siin on kirjas, milliseid isikuandmeid games.khe.ee ja lallipall.ee töötlevad, miks ja millised õigused sul on. Saitidel ei ole reklaame ega kasutajakontosid ning need ei profileeri sind ega jälgi sind reklaami eesmärgil.',
       controllerHeading: 'Vastutav töötleja ja kontakt',
       controllerBody: 'Vastutav töötleja on Kaido Henrik Elias, kes peab saite games.khe.ee ja lallipall.ee eraisikuna. Andmeid puudutavate küsimuste korral ja oma õiguste kasutamiseks kirjuta aadressil <a href="mailto:kaidoelias@gmail.com">kaidoelias@gmail.com</a>.',
@@ -129,8 +141,16 @@
       analyticsBody: 'Kui lubad analüütika, kogub Cloudflare Web Analytics koondatud kasutus- ja jõudlusstatistikat, näiteks külastusi, lehevaatamisi, populaarseid aadresse, viitajaid, riike, brauseri- ja seadmetüüpe ning lehe laadimisaega. See ei sea küpsiseid ja seda ei kasutata reklaamiks. Nõusoleku saad igal ajal alloleva nupuga tagasi võtta; see ei mõjuta varem tehtud mõõtmist.',
       analyticsButton: 'Analüütika valikud',
       analyticsStudy: 'Lapsevanem saab Lallipalli lehel „Lapsevanemale“ lubada, et mäng saadab selle saidi serverisse iga vooru kohta mängu nime, taseme või raja, minutid ja selle, kas voor sai läbi. Nime, vanust, vastuseid ega IP-aadressi nende juurde ei salvestata. Loa saab samas kohas igal ajal tagasi võtta. Nii näeme, milliseid mänge mängitakse ja kus alla antakse, et mänge paremaks teha.',
+      visitsHeading: 'Külastuste loendamine',
+      visitsBody: 'Loendame külastajaid ja paneme kirja avatud lehed, riigi, linna, brauseri, seadme tüübi ja saidi, kust tulid.',
+      visitsKept: 'Kui lehe avad, teeme sinu IP-aadressist ja brauseri andmetest koodi, mille järgi tunneme sama brauseri kuu jooksul ära. Kood vahetub iga kuu ja IP-aadressi me alles ei hoia, aga päris anonüümsed need andmed ei ole.',
+      visitsAsk: 'Loendamiseks me sinu seadmesse midagi ei salvesta. Kui sa ei taha, et sind loendaksime, vajuta allolevale lingile. Küpsis <code>khe-count</code> jätab valiku selles brauseris aastaks meelde saitidel khe.ee, games.khe.ee ja kuul.khe.ee. Lallipallil on selleks oma lingid: <a href="https://lallipall.ee/?count=off">ära loenda mind</a> ja <a href="https://lallipall.ee/?count=on">loenda mind jälle</a>.',
+      visitsOff: 'Ära loenda minu külastusi',
+      visitsOut: 'Selles brauseris me sinu külastusi ei loenda.',
+      visitsOn: 'Loenda mind jälle',
+      visitsFailed: 'Valik ei salvestunud. Proovi hiljem uuesti.',
       cookiesHeading: 'Küpsised ja botikaitse',
-      cookiesBody: 'Mängulehed ise küpsiseid ei sea. Avalik liiklus käib läbi Cloudflare\'i, mille botikaitse, sealhulgas JavaScript Detections, kontrollib päringuid, et eristada inimesi automaatsest liiklusest. Selleks võib Cloudflare seada küpsise <code>__cf_bm</code>, mis aegub umbes 30 minuti pärast. Selline turvaküpsis on rangelt vajalik ega nõua nõusolekut.',
+      cookiesBody: 'Mängulehed salvestavad ise ainult ühe küpsise, <code>khe-count</code>, ja sedagi ainult siis, kui loobud loendamisest. Lehed avanevad läbi Cloudflare\'i, mille botikaitse (ka JavaScript Detections) kontrollib päringuid, et teha vahet inimesel ja robotil. Selleks võib Cloudflare salvestada küpsise <code>__cf_bm</code>, mis aegub umbes 30 minuti pärast. See turvaküpsis on hädavajalik ega vaja nõusolekut.',
       storageHeading: 'Brauseri salvestus',
       storageLocale: '<code>app_locale</code> hoiab sinu keelevalikut, et see kehtiks nii mängude avalehel kui ka mängudes.',
       storageConsent: 'Analüütikavalik salvestatakse väljale <code>khe.analyticsConsent.v1</code>.',
@@ -151,12 +171,14 @@
       hostingLogs: 'Serveri juurdepääsu- ja vealogid talletavad päringute andmeid, näiteks aega, küsitud aadressi, vastuse olekut ja brauseri andmeid, ning võivad sisaldada IP-aadressi. Neid hoitakse keskselt 30 päeva, seejärel need kustutatakse. Logide põhjal loetakse ka seda, mitu inimest lehti nädalas avas.',
       basisHeading: 'Õiguslikud alused',
       basisAnalytics: 'Analüütika: sinu nõusolek (isikuandmete kaitse üldmääruse ehk IKÜM art 6 lg 1 punkt a).',
+      basisVisits: 'Külastuste loendamine: õigustatud huvi teada, kui palju ja milliseid lehti kasutatakse (IKÜM art 6 lg 1 punkt f).',
       basisStudy: 'Lallipalli voorude arvestus: lapsevanema nõusolek (IKÜM art 6 lg 1 punkt a).',
       basisEdgeCounts: 'Külastuste koondarvud: õigustatud huvi teada, milliseid lehti loetakse (IKÜM art 6 lg 1 punkt f).',
       basisHosting: 'Majutus, Cloudflare\'i turvafunktsioonid, serveri logid ja kasutuspiirangud: õigustatud huvi hoida sait turvaline ja kättesaadav ning vältida kuritarvitamist (IKÜM art 6 lg 1 punkt f).',
       basisAdventure: 'AI Seiklus: õigustatud huvi pakkuda mängu, mille mängijad ise käivitavad (IKÜM art 6 lg 1 punkt f).',
       retentionHeading: 'Kui kaua andmeid hoitakse',
       retentionCookie: 'Küpsis <code>__cf_bm</code>: umbes 30 minutit.',
+      retentionChoice: 'Küpsis <code>khe-count</code>: aasta.',
       retentionLogs: 'Serveri logid: 30 päeva.',
       retentionStudy: 'Lallipalli voorude read: 30 päeva.',
       retentionCounters: 'Kasutusloendurid: umbes tund, ainult mälus.',
@@ -166,6 +188,7 @@
       retentionOffline: 'Mängude vahemälu: kuni uuem versioon selle asendab või sa saidi andmed kustutad.',
       retentionAnalytics: 'Analüütika: saidi omanik näeb Cloudflare\'is ainult koondstatistikat.',
       retentionEdgeCounts: 'Külastuste koondarvud: Cloudflare hoiab neid umbes 31 päeva.',
+      retentionVisits: 'Külastuste loendamine: 25 kuud meie serveris ja umbes pool aastat kauem krüpteeritud varukoopiates, mida hoiab ka Cloudflare.',
       automatedHeading: 'Automatiseeritud otsused',
       automatedBody: 'Automatiseeritud otsuseid ega profileerimist ei tehta.',
       rightsHeading: 'Sinu õigused',
@@ -176,7 +199,7 @@
       title: 'Privacy | KHE',
       description: 'Privacy notice for KHE Games, including analytics, browser local storage, the AI Adventure game, and hosting.',
       heading: 'Privacy',
-      updated: 'Last updated: 2026-12-31',
+      updated: 'Last updated: 2027-01-01',
       intro: 'This notice explains what personal data games.khe.ee and lallipall.ee handle, why, and what your rights are. The site has no advertising and no user accounts, and it does no profiling or tracking for advertising.',
       controllerHeading: 'Controller and contact',
       controllerBody: 'The controller is Kaido Henrik Elias, who runs games.khe.ee and lallipall.ee as a private person. For questions about your data or to use your rights, write to <a href="mailto:kaidoelias@gmail.com">kaidoelias@gmail.com</a>.',
@@ -185,8 +208,16 @@
       analyticsBody: 'If you allow analytics, Cloudflare Web Analytics collects aggregate usage and performance metrics such as visits, page views, top paths, referrers, countries, browser and device types, and page load timing. It sets no cookies and is not used for advertising. You can withdraw your consent at any time with the button below; withdrawing does not affect measurement made before then.',
       analyticsButton: 'Analytics choices',
       analyticsStudy: 'On Lallipall\'s page for parents, a parent can allow the game to send this site\'s server the game\'s name, the level or track, the minutes and whether the round was finished. No name, age, answers or IP address is stored with them. The parent can withdraw this there at any time. This shows us which games are played and where players give up, so we can make the games better.',
+      visitsHeading: 'Visit counts',
+      visitsBody: 'We count visitors and note the pages opened, the country, the city, the browser, the type of device and the site you came from.',
+      visitsKept: 'When you open a page, we turn your IP address and your browser\'s details into a code that lets us recognise the same browser for a month. The code changes every month and we do not keep the IP address, but this data is not fully anonymous.',
+      visitsAsk: 'Counting stores nothing on your device. If you do not want us to count you, press the link below. The cookie <code>khe-count</code> keeps your choice in this browser for a year on khe.ee, games.khe.ee and kuul.khe.ee. Lallipall has its own links: <a href="https://lallipall.ee/?count=off">do not count me</a> and <a href="https://lallipall.ee/?count=on">count me again</a>.',
+      visitsOff: 'Do not count my visits',
+      visitsOut: 'Your visits in this browser are not counted.',
+      visitsOn: 'Count them again',
+      visitsFailed: 'Your choice was not saved. Try again later.',
       cookiesHeading: 'Cookies and bot protection',
-      cookiesBody: 'The games pages set no cookies themselves. Public traffic passes through Cloudflare, whose bot protection, including JavaScript Detections, checks requests to tell people from automated traffic. For this, Cloudflare may set the <code>__cf_bm</code> cookie, which expires after about 30 minutes. Such a security cookie is strictly necessary and needs no consent.',
+      cookiesBody: 'The games pages set one cookie of their own, <code>khe-count</code>, and only when you ask not to be counted. Public traffic passes through Cloudflare, whose bot protection, including JavaScript Detections, checks requests to tell people from automated traffic. For this, Cloudflare may set the <code>__cf_bm</code> cookie, which expires after about 30 minutes. Such a security cookie is strictly necessary and needs no consent.',
       storageHeading: 'Browser storage',
       storageLocale: 'The language choice is stored under <code>app_locale</code>, so it carries between the launcher and the games.',
       storageConsent: 'The analytics choice is stored under <code>khe.analyticsConsent.v1</code>.',
@@ -207,12 +238,14 @@
       hostingLogs: 'The server\'s access and error logs record requests, such as the time, requested address, response status and browser details, and may include the IP address. They are kept centrally for 30 days and then deleted. The logs are also used to count how many people opened the pages each week.',
       basisHeading: 'Legal bases',
       basisAnalytics: 'Analytics: your consent (GDPR Art. 6(1)(a)).',
+      basisVisits: 'Visit counts: legitimate interest in knowing how much our pages are used and which ones (GDPR Art. 6(1)(f)).',
       basisStudy: 'Lallipall\'s round counts: a parent\'s consent (GDPR Art. 6(1)(a)).',
       basisEdgeCounts: 'Visit totals: legitimate interest in knowing which pages are read (GDPR Art. 6(1)(f)).',
       basisHosting: 'Hosting, Cloudflare\'s security features, server logs and usage limits: legitimate interest in running the site securely, keeping it available and preventing abuse (GDPR Art. 6(1)(f)).',
       basisAdventure: 'AI Adventure: legitimate interest in providing the game that the players start (GDPR Art. 6(1)(f)).',
       retentionHeading: 'How long data is kept',
       retentionCookie: '<code>__cf_bm</code> cookie: about 30 minutes.',
+      retentionChoice: '<code>khe-count</code> cookie: a year.',
       retentionLogs: 'Server logs: 30 days.',
       retentionStudy: 'Lallipall\'s round lines: 30 days.',
       retentionCounters: 'Usage counters: about an hour, in memory only.',
@@ -222,6 +255,7 @@
       retentionOffline: 'The games\' cache: until a newer version replaces it or you clear the site\'s data.',
       retentionAnalytics: 'Analytics: the site owner sees only aggregate statistics in Cloudflare.',
       retentionEdgeCounts: 'Visit totals: Cloudflare keeps them for about 31 days.',
+      retentionVisits: 'Visit counts: 25 months on our server, about half a year longer in encrypted backups, also at Cloudflare.',
       automatedHeading: 'Automated decisions',
       automatedBody: 'There is no automated decision-making or profiling.',
       rightsHeading: 'Your rights',
