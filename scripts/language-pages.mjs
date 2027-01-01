@@ -194,8 +194,7 @@ function localize(html, page, locale, copy) {
     .replace(/<[a-z][^>]*\sdata-i18n-placeholder="([^"]+)"[^>]*>/g, (tag, key) => tag.replace(/\splaceholder="[^"]*"/, ` placeholder="${escapeHtml(text(key))}"`))
     .replace(/<a\b[^>]*\sdata-link="([^"]+)"[^>]*>/g, (tag, key) => (Object.hasOwn(PAGE_LINKS, key)
       ? tag.replace(/\shref="[^"]*"/, ` href="${pageHref(key, locale)}"`)
-      : withLang(tag, locale)))
-    .replace(/(\sdata-analytics-privacy-url=")[^"]*"/, `$1${localePath(PAGE_LINKS.privacy, locale)}"`);
+      : withLang(tag, locale)));
 }
 
 function sitemapEntries() {

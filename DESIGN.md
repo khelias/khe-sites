@@ -157,9 +157,7 @@ light `paper`), so its text keeps the darker `trips-text`.
 
 ## Colors
 
-The frontmatter holds the light theme. Dark values live only in the CSS, and
-the consent banner (`src/shared/analytics-consent.js`) carries its own copy of
-the four it uses in both themes, so it renders on the game pages too. The
+The frontmatter holds the light theme. Dark values live only in the CSS. The
 `obsidian` tokens are the showcase band's, used by the workshop's room
 (khe-workshop) and, here, the gate's band and the file excerpts on
 `/agents/inside/` ("The layers"): dark in both themes, so
@@ -517,7 +515,7 @@ source number in a gutter of their own, set with `position: relative` and
 - 4px: the focus ring's corner
 - 8px: the mark, controls and anything pressable
 - 12px: pictures
-- 999px: the language switcher, the consent pill and their buttons
+- 999px: the language switcher and its buttons
 
 ## Elevation & Depth
 
@@ -526,9 +524,8 @@ shadow, so its contrast never depends on what scrolls under it. Sections and
 rows are separated by space and a `rule` or `rule-strong` hairline; depth
 comes from the rendered light of the landing's boxes, the server's room and
 the rooms on `/agents/`, not from shadow.
-The exceptions float over the page on `surface` with a `rule-strong` edge
-and a soft shadow: the rooms menu, and the consent banner, a pill at the
-bottom centre with its question and two equal buttons.
+The exception floats over the page on `surface` with a `rule-strong` edge
+and a soft shadow: the rooms menu.
 
 ## Motion and touch
 

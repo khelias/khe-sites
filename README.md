@@ -34,8 +34,8 @@ The architecture pages are built from their public sources, the decisions
 and estate index in [khe-architecture](https://github.com/khelias/khe-architecture)
 and the stacks in [khe-homelab](https://github.com/khelias/khe-homelab), so
 they follow them without anyone copying text across; only each decision's
-question and answer is written here. Analytics are
-Cloudflare Web Analytics, loaded only after the visitor consents.
+question and answer is written here. The pages load no
+statistics script: visits are counted in front of them ([estate ADR-061](https://github.com/khelias/khe-architecture/blob/main/decisions/061-one-statistics-tool-counts-every-public-site-at-the-edge.md)).
 
 ## Run it
 

@@ -1,7 +1,7 @@
 # ADR-001: khe.ee pages are one static page per language, Estonian at the root
 
 - **Status:** Accepted (2026-11-27)
-- **Related:** [estate ADR-056](https://github.com/khelias/khe-architecture/blob/main/decisions/056-the-workshop-publishes-its-own-rooms.md) (the workshop room's own language folders), [estate ADR-019](https://github.com/khelias/khe-architecture/blob/main/decisions/019-consent-banner-from-the-origin-root.md) (the `/privacy` link other repos keep), [estate ADR-016](https://github.com/khelias/khe-architecture/blob/main/decisions/016-static-fallback-at-the-edge.md) (the edge fallback that mirrors the redirect)
+- **Related:** [estate ADR-056](https://github.com/khelias/khe-architecture/blob/main/decisions/056-the-workshop-publishes-its-own-rooms.md) (the workshop room's own language folders), [estate ADR-016](https://github.com/khelias/khe-architecture/blob/main/decisions/016-static-fallback-at-the-edge.md) (the edge fallback that mirrors the redirect)
 
 ## Context
 

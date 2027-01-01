@@ -194,7 +194,6 @@ await runReportingSourceErrors(async () => {
 
   const requiredMarkers = [
     '/assets/site-locale.js',
-    '/assets/analytics-consent.js',
     '/assets/site-header.css',
     '/assets/site.css',
   ];
@@ -274,34 +273,8 @@ await runReportingSourceErrors(async () => {
   if (Object.keys(light).sort().join() !== Object.keys(forcedDark).sort().join()) {
     throw new Error('site-header.css: :root[data-theme="dark"] names other tokens than the light :root');
   }
-  // The consent banner renders on game pages without the family tokens, so it reads only its own
-  // --khe-consent-* copy of them, equal to site-header.css in each theme (estate ADR-019).
-  const consentName = 'analytics-consent.js';
-  const consentCss = (await readFile(join(root, 'src/shared', consentName), 'utf8')).match(/style\.textContent = `([^`]*)`/)?.[1];
-  if (!consentCss) throw new Error(`${consentName} has no style.textContent template`);
-  const foreignVar = consentCss.match(/var\((--(?!khe-consent-)[\w-]+)/);
-  if (foreignVar) throw new Error(`${consentName} reads ${foreignVar[1]}; the banner uses only its own --khe-consent-* values`);
-  const consentLight = tokenBlock('.khe-analytics-consent', consentCss, consentName);
-  const consentDark = tokenBlock(':root[data-theme="dark"] .khe-analytics-consent', consentCss, consentName);
-  const consentNames = Object.keys(consentLight);
-  if (!consentNames.length || consentNames.some((name) => !name.startsWith('khe-consent-'))) {
-    throw new Error(`${consentName}: .khe-analytics-consent sets ${consentNames.join(', ') || 'nothing'}, not only --khe-consent-* values`);
-  }
-  for (const [theme, own, family] of [['light', consentLight, light], ['dark', consentDark, forcedDark]]) {
-    const expected = Object.fromEntries(consentNames.map((name) => [name, family[name.slice('khe-consent-'.length)]]));
-    if (!sameTokens(own, expected)) {
-      throw new Error(`${consentName}: the ${theme} values ${JSON.stringify(own)} are not site-header.css's ${JSON.stringify(expected)}`);
-    }
-  }
-  // It floats like the rooms menu, so it carries the same shadow.
   const packageCss = Object.fromEntries(await Promise.all(['font', 'site-header', 'site-footer']
     .map(async (name) => [name, await readFile(fileURLToPath(import.meta.resolve(`@khelias/ui/${name}.css`)), 'utf8')])));
-  const menuShadow = packageCss['site-header'].match(/--khe-header-menu-shadow:\s*([^;]+);/)?.[1];
-  const consentShadow = consentCss.match(/box-shadow:\s*([^;]+);/)?.[1];
-  if (!menuShadow || consentShadow !== menuShadow) {
-    throw new Error(`${consentName}: box-shadow ${consentShadow} is not @khelias/ui's --khe-header-menu-shadow ${menuShadow}`);
-  }
-  assertDarkPaired(consentCss, consentName);
   // The header's and the footer's colours are @khelias/ui's values (estate ADR-035 point 4); each is a colour of DESIGN.md's table in its theme.
   const designTable = Object.fromEntries([...design.matchAll(/^\| ([\w-]+) \| (#[0-9a-f]{6}) \| (#[0-9a-f]{6}) \|/gim)]
     .map(([, name, lightValue, darkValue]) => [name, [lightValue.toLowerCase(), darkValue.toLowerCase()]]));
@@ -728,7 +701,7 @@ await runReportingSourceErrors(async () => {
       const head = html.slice(0, html.indexOf('</head>'));
       const initAt = head.indexOf(`<script>${themeInitScript(THEME_STORAGE_KEY)}</script>`);
       const firstStylesheet = head.search(/<link rel="stylesheet"/);
-      if (html.includes('/assets/analytics-consent.js') === story) throw new Error(`dist/${site}/${page} ${story ? 'loads' : 'lacks'} the analytics consent`);
+      if (/analytics-consent|cloudflareinsights|data-cf-beacon/.test(html)) throw new Error(`dist/${site}/${page} loads third-party statistics (estate ADR-061)`);
       const front = site === 'landing' && LOCALES.some((locale) => page === pageFile(LANGUAGE_PAGES[0], locale));
       const expectedFooters = house || story ? 0 : 1;
       if (footers !== expectedFooters) throw new Error(`dist/${site}/${page} has ${footers} site footers, expected ${expectedFooters}`);
