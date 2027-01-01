@@ -69,7 +69,7 @@
 </main>
 
 <script type="module">
-  import { createLocaleController } from '/assets/site-locale.js?v=7a0919c050';
+  import { createLocaleController } from '/assets/site-locale.js?v=ead78e88b9';
 
   const description = document.querySelector('meta[name="description"]');
 
@@ -99,9 +99,10 @@
   if (new URLSearchParams(window.location.search).has('light')) query.set('light', '');
   frame.addEventListener('load', () => {
     const inner = frame.contentWindow;
-    const follow = () => history.replaceState(null, '', inner.location.hash || window.location.pathname + window.location.search);
-    inner.addEventListener('hashchange', follow);
-    follow();
+    const follow = (state) => history.replaceState(state, '', inner.location.hash || window.location.pathname + window.location.search);
+    // A step inside the demo is an entry of its own, so the mark of a closed rooms menu stays on the one below.
+    inner.addEventListener('hashchange', () => follow(null));
+    follow(history.state);
   });
   window.addEventListener('hashchange', () => {
     const inner = frame.contentWindow;

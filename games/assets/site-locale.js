@@ -244,6 +244,7 @@ export function createLocaleController({
   if (document.querySelector('.site-header__theme')) {
     import('/assets/theme.js?v=e7b4c5a03a').then(({ wireThemeToggle }) => wireThemeToggle({ storageKey: THEME_STORAGE_KEY }));
   }
+  if (hasRooms) import('/assets/back.js?v=efdaaf93f6').then(({ wireRoomsMenu }) => wireRoomsMenu());
 
   return { applyLocale };
 }

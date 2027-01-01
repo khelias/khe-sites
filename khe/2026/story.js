@@ -1,5 +1,5 @@
 // The year's story: one sentence a beat, told by the globe of globe.js (built by film/2026/).
-import { createLocaleController } from '/assets/site-locale.js?v=7a0919c050';
+import { createLocaleController } from '/assets/site-locale.js?v=ead78e88b9';
 import { createBeats } from '/2026/beats.js?v=1d5f113c1f';
 
 /* global Globe */

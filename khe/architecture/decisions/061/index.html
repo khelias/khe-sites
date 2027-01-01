@@ -23,7 +23,7 @@
   <meta name="twitter:description" content="One statistics tool counts every public site, at the edge">
   <meta name="twitter:image" content="https://khe.ee/og-image.png">
   <link rel="preload" href="/assets/fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="modulepreload" href="/assets/site-locale.js?v=7a0919c050">
+  <link rel="modulepreload" href="/assets/site-locale.js?v=ead78e88b9">
   <link rel="modulepreload" href="/assets/theme.js?v=e7b4c5a03a">
   <link rel="stylesheet" href="/assets/site-header.css?v=73d835d361">
   <link rel="stylesheet" href="/assets/site.css?v=9c8133ee5a">
@@ -85,7 +85,7 @@
 <h2 id="alternatives-considered">Alternatives considered</h2>
 <ul><li><strong>The tool's own script, behind the consent banner:</strong> the least code, but those who decline are missing, and everybody is asked.</li><li><strong>Reading the web server's logs:</strong> no code at the edge, but the sites on Workers have no such log.</li><li><strong>A third-party service:</strong> nothing to run, and visitors' data leaves the estate.</li><li><strong>GoatCounter, Plausible:</strong> compared in <code>khe-homelab</code>'s <a href="https://github.com/khelias/khe-homelab/blob/main/docs/service-choices.md#visitor-statistics---umami">service choices</a>.</li></ul>
 <h2 id="consequences">Consequences</h2>
-<ul><li>People who would have declined are now counted, without an address kept. The privacy page tells them so, and how to be left out.</li><li>No visitor is counted before that page is live.</li><li>The sites on Workers now send a count to the homelab. They do not depend on it: with the homelab down they open as before, uncounted.</li><li>A Worker in front of a site spends the free daily quota. Cloudflare says a route that fails open then acts as if no Worker were there; for a site that is itself a Worker on a custom domain it does not say so outright, and we have not seen it happen.</li><li>With the beacon goes the one thing it alone measured: how fast pages load on real devices.</li><li>Home visits to <code>khe.ee</code> skip Cloudflare and are not counted. One person on two devices is two, and a robot that runs a whole browser is a person.</li><li>Revisit when the EU's exemption becomes law: the tool's own script may then be the simpler way. Revisit point 5 if Estonia's authority or a court says that counting by the address needs consent; the routes come off in a minute.</li></ul>
+<ul><li>People who would have declined are now counted, without an address kept. The privacy page tells them so, and how to be left out.</li><li>No visitor is counted before that page is live.</li><li>The sites on Workers now send a count to the homelab. They do not depend on it: with the homelab down they open as before, uncounted.</li><li>A Worker in front of a site spends the free daily quota. Cloudflare says a route that fails open then acts as if no Worker were there; for a site that is itself a Worker on a custom domain it does not say so outright, and we have not seen it happen.</li><li>With the beacon goes the one thing it alone measured: how fast pages load on real devices.</li><li>Visits from the house itself are not counted on any site: the numbers are for strangers. One person on two devices is two, and a robot that runs a whole browser is a person.</li><li>Revisit when the EU's exemption becomes law: the tool's own script may then be the simpler way. Revisit point 5 if Estonia's authority or a court says that counting by the address needs consent; the routes come off in a minute.</li></ul>
     </article>
     <section class="arch-linked"><h2 data-i18n="metaSupersedes">Supersedes</h2><ul><li><a href="/architecture/decisions/019/?lang=en" data-link="decision"><span lang="en">khe-sites owns the analytics consent banner, and the games load it from the origin root</span></a></li></ul></section><section class="arch-linked"><h2 data-i18n="metaRelated">Related</h2><ul><li><a href="/architecture/decisions/010/?lang=en" data-link="decision"><span data-i18n="q010">One computer or several?</span></a></li><li><a href="/architecture/decisions/016/?lang=en" data-link="decision"><span data-i18n="q016">What does a visitor see when the server is down?</span></a></li><li><a href="/architecture/decisions/022/?lang=en" data-link="decision"><span data-i18n="q022">How does the internet reach the home server?</span></a></li></ul></section>
     <nav class="arch-neighbours" aria-label="Neighbouring decisions" data-i18n-aria="railNeighbours"><a class="arch-neighbour" href="/architecture/decisions/060/?lang=en" data-link="decision"><span class="arch-neighbour__dir" data-i18n="railPrevious">Previous</span><span class="arch-neighbour__title"><span data-i18n="q060">How do the snow globe and Taskukodu know what house stands at an address?</span></span></a></nav>
@@ -105,6 +105,6 @@
   </div>
 </footer>
 
-<script type="module" src="/architecture/architecture.js?v=4ed975634f"></script>
+<script type="module" src="/architecture/architecture.js?v=62d7c77a70"></script>
 </body>
 </html>
